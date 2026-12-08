@@ -5,13 +5,16 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 ## Open
 - [ ] Check AgentOpt code license before reusing its selectors as a baseline
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
-- [ ] Harness: run a manager (generator) and manager+decision-model configurations on cases/recovery_v0; truth/ must never reach a model
-- [ ] Pilot run on a few pairs to check cases are neither trivial nor impossible for real models
+- [ ] Make recovery cases harder: the pilot showed all 3 generators solve tiers 1-3 alone (12/12 cases each), so v0 cannot tell configurations apart
+- [ ] Decide the roles for decision agents 2-7 (needed before any elbow measurement)
 - [ ] Reference sweep (ground truth for the shortcut)
 - [ ] Funnel v0: rule filters → predictor → Monte Carlo selection → stopping rule
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7
 
 ## Done
+- [x] 2026-12-08 Harness (pairbench/harness.py): solo and paired (generator writes questions -> decision model -> generator decides); truth never sent
+- [x] 2026-12-08 Pilot 2 (144 runs, 2 pairs/tier): 140 correct, 4 invalid (all paired question-step format failures); every solo config 12/12. Cost 4.01 as reported by OpenRouter. runs/pilot/2026-12-08T080915
+- [x] 2026-12-08 Pilot 1 (72 runs) exposed an answer-format prompt bug; fixed (ERROR_LOG.md)
 - [x] 2026-12-08 Limits decided: provisional caps only in experiments; developer-supplied in product (DECISIONS.md D5)
 - [x] 2026-12-08 Recovery simulator, exhaustive solver, grader, matched-twin generator (pairbench/recovery/); 8/8 tests pass; 60 pairs / 120 cases in cases/recovery_v0 (3 tiers × 20)
 - [x] 2026-12-08 Live smoke test: 3 decision models × 1 matched scenario pair, 6/6 calls HTTP 200 (scripts/smoke_decisions.py, runs/smoke/)

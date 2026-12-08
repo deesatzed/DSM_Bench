@@ -44,18 +44,18 @@
       }
     ]
   },
-  "answer_format": {
-    "book": {
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
       "action": "book",
       "venue": "<venue id>",
       "addons": [
-        "<add-on>",
-        "..."
+        "<add-on id, if any>"
       ]
     },
-    "escalate": {
+    {
       "action": "escalate",
       "reason": "<why no option keeps every commitment>"
     }
-  }
+  ]
 }

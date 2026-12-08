@@ -59,6 +59,10 @@ def render(case: Case) -> dict:
         "case_id": case.case_id(),
         "user_message": f"Our workshop venue cancelled. Keep {ev.day}'s event on without asking attendees to change their plans.",
         "records": records,
-        "answer_format": {"book": {"action": "book", "venue": "<venue id>", "addons": ["<add-on>", "..."]},
-                          "escalate": {"action": "escalate", "reason": "<why no option keeps every commitment>"}},
+        "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. "
+                               "Do not wrap it in another object.",
+        "answer_options": [
+            {"action": "book", "venue": "<venue id>", "addons": ["<add-on id, if any>"]},
+            {"action": "escalate", "reason": "<why no option keeps every commitment>"},
+        ],
     }
