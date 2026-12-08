@@ -48,8 +48,9 @@ Developers bringing their own test cases come later.
 
 - O1. What "beats the current setup" means: success rate alone, or success rate
   under a token/speed cap; and the smallest gain worth switching for.
-- O2. Generator model(s) and decision models for the reference sweep (owner picks
-  IDs from the live OpenRouter list).
+- O2. RESOLVED 2026-12-08: owner's picks are in `.env` (git-ignored).
+  Decision: liquid/d1.3-ultra, microsoft/microsoft-decision-1.1, google/gemini-decision-1.
+  Generators: z-ai/glm-5.4, amazon/ergo-1.0, google/gemini-4-hydrogen.
 - O3. First task type. Recommended: disrupted-plan recovery.
 - O4. Baseline selector to beat. Recommended: AgentOpt's Matrix UCB-E / Arm
   Elimination (see PRIOR_ART.md).

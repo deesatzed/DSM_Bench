@@ -1,0 +1,367 @@
+{
+  "run_at": "2026-12-08T07:36:08",
+  "results": [
+    {
+      "model": "liquid/d1.3-ultra",
+      "scenario": "access_until_17:00",
+      "http": 200,
+      "seconds": 0.32,
+      "usage": {
+        "input_tokens": 364,
+        "output_tokens": 0,
+        "cost": 1.5288e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 1.5288e-05,
+          "upstream_inference_prompt_cost": 1.5288e-05,
+          "upstream_inference_completions_cost": 0
+        }
+      },
+      "provider": "Liquid",
+      "answers": {
+        "access_whole_event": {
+          "type": "noul",
+          "noul": 0.004962573558222593
+        },
+        "which_venue": {
+          "type": "choice",
+          "choice": "none_works",
+          "probabilities": {
+            "venue_b": 0.0012809524589149919,
+            "venue_c": 0.0004685595858953716,
+            "none_works": 0.9982504879551897
+          },
+          "confidence": 0.9973757319327845
+        },
+        "venue_b_fit": {
+          "type": "score",
+          "score": 1.0011515123290473,
+          "legend": {
+            "0": "keeps none or one",
+            "1": "keeps some but not all",
+            "2": "keeps all"
+          },
+          "probabilities": {
+            "0": 0.004427118327456512,
+            "1": 0.9899942510160397,
+            "2": 0.00557863065650382
+          },
+          "confidence": 0.9849913765240595
+        }
+      },
+      "truth": {
+        "access_whole_event": false,
+        "which_venue": "none_works",
+        "venue_b_fit": 1
+      },
+      "brier": {
+        "access_whole_event": 2.4627136320770044e-05,
+        "which_venue": 4.921179682471231e-06,
+        "venue_b_fit": 0.00015083550941700894
+      },
+      "raw_if_error": null
+    },
+    {
+      "model": "liquid/d1.3-ultra",
+      "scenario": "access_until_18:00",
+      "http": 200,
+      "seconds": 0.19,
+      "usage": {
+        "input_tokens": 364,
+        "output_tokens": 0,
+        "cost": 1.5288e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 1.5288e-05,
+          "upstream_inference_prompt_cost": 1.5288e-05,
+          "upstream_inference_completions_cost": 0
+        }
+      },
+      "provider": "Liquid",
+      "answers": {
+        "access_whole_event": {
+          "type": "noul",
+          "noul": 0.8484375517236786
+        },
+        "which_venue": {
+          "type": "choice",
+          "choice": "venue_b",
+          "probabilities": {
+            "venue_b": 0.9091138190153164,
+            "venue_c": 0.004891384798272371,
+            "none_works": 0.08599479618641126
+          },
+          "confidence": 0.8636707285229746
+        },
+        "venue_b_fit": {
+          "type": "score",
+          "score": 1.8719120876702235,
+          "legend": {
+            "0": "keeps none or one",
+            "1": "keeps some but not all",
+            "2": "keeps all"
+          },
+          "probabilities": {
+            "0": 0.00905548410594499,
+            "1": 0.10997694411788672,
+            "2": 0.8809675717761684
+          },
+          "confidence": 0.8078681315053349
+        }
+      },
+      "truth": {
+        "access_whole_event": true,
+        "which_venue": "venue_b",
+        "venue_b_fit": 2
+      },
+      "brier": {
+        "access_whole_event": 0.022971175727512592,
+        "which_venue": 0.015679328510367845,
+        "venue_b_fit": 0.026345648998763432
+      },
+      "raw_if_error": null
+    },
+    {
+      "model": "microsoft/microsoft-decision-1.1",
+      "scenario": "access_until_17:00",
+      "http": 200,
+      "seconds": 0.45,
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 3,
+        "cost": 1.7472e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 1.7472e-05,
+          "upstream_inference_prompt_cost": 1.7472e-05,
+          "upstream_inference_completions_cost": 0
+        }
+      },
+      "provider": "Azure",
+      "answers": {
+        "access_whole_event": {
+          "type": "noul",
+          "noul": 0.010029154208340491
+        },
+        "venue_b_fit": {
+          "type": "score",
+          "score": 1.0901292240330924,
+          "legend": {
+            "0": "keeps none or one",
+            "1": "keeps some but not all",
+            "2": "keeps all"
+          },
+          "probabilities": {
+            "0": 0.02389227364070562,
+            "1": 0.8620862286854963,
+            "2": 0.11402149767379809
+          },
+          "confidence": 0.7931293430282444
+        },
+        "which_venue": {
+          "type": "choice",
+          "choice": "none_works",
+          "probabilities": {
+            "none_works": 0.9806559114587464,
+            "venue_b": 0.018543762797240553,
+            "venue_c": 0.0008003257440129776
+          },
+          "confidence": 0.9709838671881197
+        }
+      },
+      "truth": {
+        "access_whole_event": false,
+        "which_venue": "none_works",
+        "venue_b_fit": 1
+      },
+      "brier": {
+        "access_whole_event": 0.00010058393413467378,
+        "which_venue": 0.0007187054214687108,
+        "venue_b_fit": 0.032591950989687514
+      },
+      "raw_if_error": null
+    },
+    {
+      "model": "microsoft/microsoft-decision-1.1",
+      "scenario": "access_until_18:00",
+      "http": 200,
+      "seconds": 0.21,
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 3,
+        "cost": 1.7472e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 1.7472e-05,
+          "upstream_inference_prompt_cost": 1.7472e-05,
+          "upstream_inference_completions_cost": 0
+        }
+      },
+      "provider": "Azure",
+      "answers": {
+        "access_whole_event": {
+          "type": "noul",
+          "noul": 0.9730693531243504
+        },
+        "venue_b_fit": {
+          "type": "score",
+          "score": 1.8181478751321174,
+          "legend": {
+            "0": "keeps none or one",
+            "1": "keeps some but not all",
+            "2": "keeps all"
+          },
+          "probabilities": {
+            "0": 0.00286582270920155,
+            "1": 0.17612047944947964,
+            "2": 0.8210136978413188
+          },
+          "confidence": 0.7315205467619783
+        },
+        "which_venue": {
+          "type": "choice",
+          "choice": "venue_b",
+          "probabilities": {
+            "none_works": 0.11144966202427592,
+            "venue_b": 0.8874181557012799,
+            "venue_c": 0.0011321822744441584
+          },
+          "confidence": 0.83112723355192
+        }
+      },
+      "truth": {
+        "access_whole_event": true,
+        "which_venue": "venue_b",
+        "venue_b_fit": 2
+      },
+      "brier": {
+        "access_whole_event": 0.0007252597411409362,
+        "which_venue": 0.025096980667729148,
+        "venue_b_fit": 0.06306273258175388
+      },
+      "raw_if_error": null
+    },
+    {
+      "model": "google/gemini-decision-1",
+      "scenario": "access_until_17:00",
+      "http": 200,
+      "seconds": 0.23,
+      "usage": {
+        "input_tokens": 440,
+        "output_tokens": 0,
+        "cost": 4.4e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.4e-05,
+          "upstream_inference_prompt_cost": 4.4e-05,
+          "upstream_inference_completions_cost": 0
+        }
+      },
+      "provider": "Google AI Studio",
+      "answers": {
+        "which_venue": {
+          "type": "choice",
+          "choice": "none_works",
+          "probabilities": {
+            "none_works": 0.9945055921136035,
+            "venue_c": 0.0036937829165824138,
+            "venue_b": 0.001800624969814004
+          },
+          "confidence": 0.9945055921136035
+        },
+        "access_whole_event": {
+          "type": "noul",
+          "noul": 0.02741984542720096,
+          "confidence": 0.972580154572799
+        },
+        "venue_b_fit": {
+          "type": "score",
+          "score": 1.0259394621767277,
+          "legend": {
+            "0": "keeps none or one",
+            "1": "keeps some but not all",
+            "2": "keeps all"
+          },
+          "probabilities": {
+            "0": 0.041966653258834606,
+            "1": 0.8901272313056031,
+            "2": 0.06790611543556227
+          },
+          "confidence": 0.8901272313056031
+        }
+      },
+      "truth": {
+        "access_whole_event": false,
+        "which_venue": "none_works",
+        "venue_b_fit": 1
+      },
+      "brier": {
+        "access_whole_event": 0.0007518479232515934,
+        "which_venue": 4.707480053885033e-05,
+        "venue_b_fit": 0.018444465799867603
+      },
+      "raw_if_error": null
+    },
+    {
+      "model": "google/gemini-decision-1",
+      "scenario": "access_until_18:00",
+      "http": 200,
+      "seconds": 0.21,
+      "usage": {
+        "input_tokens": 440,
+        "output_tokens": 0,
+        "cost": 4.4e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.4e-05,
+          "upstream_inference_prompt_cost": 4.4e-05,
+          "upstream_inference_completions_cost": 0
+        }
+      },
+      "provider": "Google AI Studio",
+      "answers": {
+        "access_whole_event": {
+          "type": "noul",
+          "noul": 0.5559012262674944,
+          "confidence": 0.5559012262674944
+        },
+        "which_venue": {
+          "type": "choice",
+          "choice": "none_works",
+          "probabilities": {
+            "none_works": 0.6235637142677567,
+            "venue_b": 0.3699195979990905,
+            "venue_c": 0.006516687733152846
+          },
+          "confidence": 0.6235637142677567
+        },
+        "venue_b_fit": {
+          "type": "score",
+          "score": 1.1623925360985417,
+          "legend": {
+            "0": "keeps none or one",
+            "1": "keeps some but not all",
+            "2": "keeps all"
+          },
+          "probabilities": {
+            "0": 0.05483256663461309,
+            "1": 0.7279423306322322,
+            "2": 0.2172251027331547
+          },
+          "confidence": 0.7279423306322322
+        }
+      },
+      "truth": {
+        "access_whole_event": true,
+        "which_venue": "venue_b",
+        "venue_b_fit": 2
+      },
+      "brier": {
+        "access_whole_event": 0.1972237208307152,
+        "which_venue": 0.7858754859560396,
+        "venue_b_fit": 1.1456431868811459
+      },
+      "raw_if_error": null
+    }
+  ]
+}
