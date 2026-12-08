@@ -1,0 +1,63 @@
+{
+  "case": {
+    "tier": 1,
+    "seed": 3,
+    "event": {
+      "day": "Wednesday",
+      "start": 840,
+      "end": 1080,
+      "attendees": 30,
+      "wheelchair_users": 2,
+      "av_required": false,
+      "max_km": null,
+      "budget_cap": 2100
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 35,
+        "avail_start": 780,
+        "avail_end": 1020,
+        "step_free_start": 780,
+        "step_free_end": 1020,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 6.1,
+        "cost": 1600,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_b",
+        "capacity": 60,
+        "avail_start": 810,
+        "avail_end": 1140,
+        "step_free_start": 810,
+        "step_free_end": 990,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 3.5,
+        "cost": 1500,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_c",
+        "capacity": 35,
+        "avail_start": 780,
+        "avail_end": 1110,
+        "step_free_start": 780,
+        "step_free_end": 1020,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 4.5,
+        "cost": 1950,
+        "unconfirmed": []
+      }
+    ],
+    "updates": []
+  },
+  "component": "A5_double_negation",
+  "feasible_plans": []
+}

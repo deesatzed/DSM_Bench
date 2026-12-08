@@ -1,0 +1,40 @@
+{
+  "case_id": "pr-ff0cf73771",
+  "user_message": "Our workshop venue cancelled. Keep Monday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Monday, 12:00 to 18:00, 60 registered.",
+    "commitments": [
+      "Seat all 60 registered attendees.",
+      "Keep the Monday 12:00-18:00 slot.",
+      "Step-free access for the whole event (3 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2700 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts.",
+    "venue_notes": [
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 11:30. The room is available until 18:00. The room seats 70. Lift cover starts at 11:30. The lift is staffed until 16:30; after that the upper floor is stairs only. Projector and sound are built in. It's 7.9 km from the cancelled venue. Hire is $2300."
+      },
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 11:30. The room is available until 17:30. The room seats 60. Lift cover starts at 11:30. Lift guy clocks off at five thirty, after that it's stairs or nothing. Projector and sound are built in. It's 5.9 km from the cancelled venue. Hire is $2200."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 10:00. The room is available until 19:00. The room seats 65. Lift cover starts at 10:00. Lift guy clocks off at seven, after that it's stairs or nothing. Projector and sound are built in. It's 4.1 km from the cancelled venue. Hire is $2500."
+      }
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

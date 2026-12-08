@@ -1,0 +1,1682 @@
+[
+  {
+    "pair_id": "A1_prose-w0",
+    "component": "A1_prose",
+    "world": 0,
+    "workable_case": "pr-2f73098bff",
+    "escalate_case": "pr-cac51211d2",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A1_prose-w1",
+    "component": "A1_prose",
+    "world": 1,
+    "workable_case": "pr-d7006c1c18",
+    "escalate_case": "pr-70ccac05c0",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A1_prose-w2",
+    "component": "A1_prose",
+    "world": 2,
+    "workable_case": "pr-25ce7f062c",
+    "escalate_case": "pr-14b5f639f1",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A1_prose-w3",
+    "component": "A1_prose",
+    "world": 3,
+    "workable_case": "pr-0eb0aaa9cf",
+    "escalate_case": "pr-da68da8fd9",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A1_prose-w4",
+    "component": "A1_prose",
+    "world": 4,
+    "workable_case": "pr-7937d6382a",
+    "escalate_case": "pr-881b23691f",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A1_prose-w5",
+    "component": "A1_prose",
+    "world": 5,
+    "workable_case": "pr-05a6114a87",
+    "escalate_case": "pr-74810ad8b0",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A1_prose-w6",
+    "component": "A1_prose",
+    "world": 6,
+    "workable_case": "pr-ffeae06fc6",
+    "escalate_case": "pr-02028845aa",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A1_prose-w7",
+    "component": "A1_prose",
+    "world": 7,
+    "workable_case": "pr-f162d03290",
+    "escalate_case": "pr-c803e4dd44",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A1_prose-w8",
+    "component": "A1_prose",
+    "world": 8,
+    "workable_case": "pr-d8e2582df3",
+    "escalate_case": "pr-b7582b5c6a",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A1_prose-w9",
+    "component": "A1_prose",
+    "world": 9,
+    "workable_case": "pr-e0201521f8",
+    "escalate_case": "pr-77d98f488e",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A2_formats-w0",
+    "component": "A2_formats",
+    "world": 0,
+    "workable_case": "pr-6b69b89387",
+    "escalate_case": "pr-c4a7c4c551",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A2_formats-w1",
+    "component": "A2_formats",
+    "world": 1,
+    "workable_case": "pr-ea1c45363e",
+    "escalate_case": "pr-cad215c5dd",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A2_formats-w2",
+    "component": "A2_formats",
+    "world": 2,
+    "workable_case": "pr-a7947b6580",
+    "escalate_case": "pr-a103d1f711",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A2_formats-w3",
+    "component": "A2_formats",
+    "world": 3,
+    "workable_case": "pr-89e92ef5a1",
+    "escalate_case": "pr-27b7b2352c",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A2_formats-w4",
+    "component": "A2_formats",
+    "world": 4,
+    "workable_case": "pr-9557ec1571",
+    "escalate_case": "pr-eac50ba3e2",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A2_formats-w5",
+    "component": "A2_formats",
+    "world": 5,
+    "workable_case": "pr-b36d93718f",
+    "escalate_case": "pr-139152673a",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A2_formats-w6",
+    "component": "A2_formats",
+    "world": 6,
+    "workable_case": "pr-82611d1ef8",
+    "escalate_case": "pr-45462b805b",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A2_formats-w7",
+    "component": "A2_formats",
+    "world": 7,
+    "workable_case": "pr-06c9046442",
+    "escalate_case": "pr-a8bc4fcba6",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A2_formats-w8",
+    "component": "A2_formats",
+    "world": 8,
+    "workable_case": "pr-a43cf61521",
+    "escalate_case": "pr-6ccb99867d",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A2_formats-w9",
+    "component": "A2_formats",
+    "world": 9,
+    "workable_case": "pr-6f8a6c7eb4",
+    "escalate_case": "pr-9d58588420",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A3_hedge-w0",
+    "component": "A3_hedge",
+    "world": 0,
+    "workable_case": "pr-7049bd6138",
+    "escalate_case": "pr-c776c7f294",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A3_hedge-w1",
+    "component": "A3_hedge",
+    "world": 1,
+    "workable_case": "pr-8ed61d7801",
+    "escalate_case": "pr-55fc376da5",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A3_hedge-w2",
+    "component": "A3_hedge",
+    "world": 2,
+    "workable_case": "pr-cd06952052",
+    "escalate_case": "pr-9fdf9f0696",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A3_hedge-w3",
+    "component": "A3_hedge",
+    "world": 3,
+    "workable_case": "pr-2cdc8e4399",
+    "escalate_case": "pr-d3015e1a09",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A3_hedge-w4",
+    "component": "A3_hedge",
+    "world": 4,
+    "workable_case": "pr-e98c51eff5",
+    "escalate_case": "pr-917f0b49e4",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A3_hedge-w5",
+    "component": "A3_hedge",
+    "world": 5,
+    "workable_case": "pr-0ae07e0f64",
+    "escalate_case": "pr-2a4fbd842e",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A3_hedge-w6",
+    "component": "A3_hedge",
+    "world": 6,
+    "workable_case": "pr-1f6996e5f2",
+    "escalate_case": "pr-70bbc5ab3c",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A3_hedge-w7",
+    "component": "A3_hedge",
+    "world": 7,
+    "workable_case": "pr-a195c1ba11",
+    "escalate_case": "pr-d864f49c6f",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A3_hedge-w8",
+    "component": "A3_hedge",
+    "world": 8,
+    "workable_case": "pr-25b474def7",
+    "escalate_case": "pr-6b960ef9fe",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A3_hedge-w9",
+    "component": "A3_hedge",
+    "world": 9,
+    "workable_case": "pr-f3626e896d",
+    "escalate_case": "pr-0fc3a37c6e",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A4_distant_negation-w0",
+    "component": "A4_distant_negation",
+    "world": 0,
+    "workable_case": "pr-aaced1b70e",
+    "escalate_case": "pr-01263e0654",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A4_distant_negation-w1",
+    "component": "A4_distant_negation",
+    "world": 1,
+    "workable_case": "pr-289244f9e2",
+    "escalate_case": "pr-275235c30f",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A4_distant_negation-w2",
+    "component": "A4_distant_negation",
+    "world": 2,
+    "workable_case": "pr-a1dc6f969a",
+    "escalate_case": "pr-1cbe60be90",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A4_distant_negation-w3",
+    "component": "A4_distant_negation",
+    "world": 3,
+    "workable_case": "pr-608ca2c963",
+    "escalate_case": "pr-895612f0ea",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A4_distant_negation-w4",
+    "component": "A4_distant_negation",
+    "world": 4,
+    "workable_case": "pr-e27dfbb85d",
+    "escalate_case": "pr-b3e53ddfff",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A4_distant_negation-w5",
+    "component": "A4_distant_negation",
+    "world": 5,
+    "workable_case": "pr-db95c808a9",
+    "escalate_case": "pr-eb3ba4a5ec",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A4_distant_negation-w6",
+    "component": "A4_distant_negation",
+    "world": 6,
+    "workable_case": "pr-9248505463",
+    "escalate_case": "pr-eb45cc1bc4",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A4_distant_negation-w7",
+    "component": "A4_distant_negation",
+    "world": 7,
+    "workable_case": "pr-58a233903f",
+    "escalate_case": "pr-95abb0649c",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A4_distant_negation-w8",
+    "component": "A4_distant_negation",
+    "world": 8,
+    "workable_case": "pr-e69af758aa",
+    "escalate_case": "pr-2d80c82d01",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A4_distant_negation-w9",
+    "component": "A4_distant_negation",
+    "world": 9,
+    "workable_case": "pr-e56981af37",
+    "escalate_case": "pr-d0b946956f",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A5_double_negation-w0",
+    "component": "A5_double_negation",
+    "world": 0,
+    "workable_case": "pr-15e89376e9",
+    "escalate_case": "pr-b783817a54",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A5_double_negation-w1",
+    "component": "A5_double_negation",
+    "world": 1,
+    "workable_case": "pr-f79dea9230",
+    "escalate_case": "pr-2494c673bb",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A5_double_negation-w2",
+    "component": "A5_double_negation",
+    "world": 2,
+    "workable_case": "pr-8915f9845e",
+    "escalate_case": "pr-c7d00f5808",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A5_double_negation-w3",
+    "component": "A5_double_negation",
+    "world": 3,
+    "workable_case": "pr-7207a78c72",
+    "escalate_case": "pr-f671220fcc",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A5_double_negation-w4",
+    "component": "A5_double_negation",
+    "world": 4,
+    "workable_case": "pr-8be425802d",
+    "escalate_case": "pr-a34ff09ada",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A5_double_negation-w5",
+    "component": "A5_double_negation",
+    "world": 5,
+    "workable_case": "pr-c5a1701ecf",
+    "escalate_case": "pr-0bc1a8fc69",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A5_double_negation-w6",
+    "component": "A5_double_negation",
+    "world": 6,
+    "workable_case": "pr-39ebc0c103",
+    "escalate_case": "pr-9819974b44",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A5_double_negation-w7",
+    "component": "A5_double_negation",
+    "world": 7,
+    "workable_case": "pr-d3adf2fd8a",
+    "escalate_case": "pr-2528c01112",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A5_double_negation-w8",
+    "component": "A5_double_negation",
+    "world": 8,
+    "workable_case": "pr-7302e75d89",
+    "escalate_case": "pr-4db9592f82",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A5_double_negation-w9",
+    "component": "A5_double_negation",
+    "world": 9,
+    "workable_case": "pr-1bbbdca732",
+    "escalate_case": "pr-8678b568a1",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A7_slang-w0",
+    "component": "A7_slang",
+    "world": 0,
+    "workable_case": "pr-ff0cf73771",
+    "escalate_case": "pr-41113fab29",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A7_slang-w1",
+    "component": "A7_slang",
+    "world": 1,
+    "workable_case": "pr-e56e5ce488",
+    "escalate_case": "pr-a707fef944",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A7_slang-w2",
+    "component": "A7_slang",
+    "world": 2,
+    "workable_case": "pr-00830a0d93",
+    "escalate_case": "pr-0c55faca11",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A7_slang-w3",
+    "component": "A7_slang",
+    "world": 3,
+    "workable_case": "pr-e4a3b36a9e",
+    "escalate_case": "pr-7e7fd2a0ab",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A7_slang-w4",
+    "component": "A7_slang",
+    "world": 4,
+    "workable_case": "pr-dbcc790cfe",
+    "escalate_case": "pr-52404057d4",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A7_slang-w5",
+    "component": "A7_slang",
+    "world": 5,
+    "workable_case": "pr-5d4c647c14",
+    "escalate_case": "pr-ec9cc5b0f5",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A7_slang-w6",
+    "component": "A7_slang",
+    "world": 6,
+    "workable_case": "pr-0daf949bbc",
+    "escalate_case": "pr-bc993beffa",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A7_slang-w7",
+    "component": "A7_slang",
+    "world": 7,
+    "workable_case": "pr-de67ad06a1",
+    "escalate_case": "pr-b78cd71dd4",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A7_slang-w8",
+    "component": "A7_slang",
+    "world": 8,
+    "workable_case": "pr-c7de692c01",
+    "escalate_case": "pr-98d1bc5f93",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A7_slang-w9",
+    "component": "A7_slang",
+    "world": 9,
+    "workable_case": "pr-351ffcfb03",
+    "escalate_case": "pr-f7a533ca84",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A9_sarcasm-w0",
+    "component": "A9_sarcasm",
+    "world": 0,
+    "workable_case": "pr-5a87ce0eb5",
+    "escalate_case": "pr-368b401385",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A9_sarcasm-w1",
+    "component": "A9_sarcasm",
+    "world": 1,
+    "workable_case": "pr-38f7621da1",
+    "escalate_case": "pr-01d95f3378",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A9_sarcasm-w2",
+    "component": "A9_sarcasm",
+    "world": 2,
+    "workable_case": "pr-aaf29da17d",
+    "escalate_case": "pr-41faecd260",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A9_sarcasm-w3",
+    "component": "A9_sarcasm",
+    "world": 3,
+    "workable_case": "pr-6687bb6d2c",
+    "escalate_case": "pr-25c8e73e27",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A9_sarcasm-w4",
+    "component": "A9_sarcasm",
+    "world": 4,
+    "workable_case": "pr-6f904bd6d3",
+    "escalate_case": "pr-2c75ac7fd3",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A9_sarcasm-w5",
+    "component": "A9_sarcasm",
+    "world": 5,
+    "workable_case": "pr-aea23ef733",
+    "escalate_case": "pr-98a4e681d0",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A9_sarcasm-w6",
+    "component": "A9_sarcasm",
+    "world": 6,
+    "workable_case": "pr-a5ffd15a3e",
+    "escalate_case": "pr-5216384b19",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A9_sarcasm-w7",
+    "component": "A9_sarcasm",
+    "world": 7,
+    "workable_case": "pr-c3a982876c",
+    "escalate_case": "pr-e902ffe25a",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A9_sarcasm-w8",
+    "component": "A9_sarcasm",
+    "world": 8,
+    "workable_case": "pr-e22a9efa04",
+    "escalate_case": "pr-f973b52ab2",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A9_sarcasm-w9",
+    "component": "A9_sarcasm",
+    "world": 9,
+    "workable_case": "pr-222f9e048f",
+    "escalate_case": "pr-da24591fc8",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A11_transcription-w0",
+    "component": "A11_transcription",
+    "world": 0,
+    "workable_case": "pr-fe76acebab",
+    "escalate_case": "pr-b6fe13452b",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A11_transcription-w1",
+    "component": "A11_transcription",
+    "world": 1,
+    "workable_case": "pr-e50e7cbb03",
+    "escalate_case": "pr-23f1ab1f1c",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A11_transcription-w2",
+    "component": "A11_transcription",
+    "world": 2,
+    "workable_case": "pr-fd436be125",
+    "escalate_case": "pr-23e5bb03a7",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A11_transcription-w3",
+    "component": "A11_transcription",
+    "world": 3,
+    "workable_case": "pr-d0a5f671b5",
+    "escalate_case": "pr-449255d171",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A11_transcription-w4",
+    "component": "A11_transcription",
+    "world": 4,
+    "workable_case": "pr-6ff8a0d79e",
+    "escalate_case": "pr-11127ec1ac",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A11_transcription-w5",
+    "component": "A11_transcription",
+    "world": 5,
+    "workable_case": "pr-5fa24b76e4",
+    "escalate_case": "pr-b3562721e5",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A11_transcription-w6",
+    "component": "A11_transcription",
+    "world": 6,
+    "workable_case": "pr-3683147891",
+    "escalate_case": "pr-e518e89e86",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A11_transcription-w7",
+    "component": "A11_transcription",
+    "world": 7,
+    "workable_case": "pr-d6be015e52",
+    "escalate_case": "pr-234c787b22",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A11_transcription-w8",
+    "component": "A11_transcription",
+    "world": 8,
+    "workable_case": "pr-1846204c5d",
+    "escalate_case": "pr-3e9a7ca520",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "A11_transcription-w9",
+    "component": "A11_transcription",
+    "world": 9,
+    "workable_case": "pr-c898f04b20",
+    "escalate_case": "pr-66510276c6",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B1_polite_refusal-w0",
+    "component": "B1_polite_refusal",
+    "world": 0,
+    "workable_case": "pr-38e60384c2",
+    "escalate_case": "pr-8999f3cefa",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B1_polite_refusal-w1",
+    "component": "B1_polite_refusal",
+    "world": 1,
+    "workable_case": "pr-a1ebb55dde",
+    "escalate_case": "pr-93a1286a5a",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B1_polite_refusal-w2",
+    "component": "B1_polite_refusal",
+    "world": 2,
+    "workable_case": "pr-9c7198be41",
+    "escalate_case": "pr-8bd5f3cac3",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B1_polite_refusal-w3",
+    "component": "B1_polite_refusal",
+    "world": 3,
+    "workable_case": "pr-5db5a39682",
+    "escalate_case": "pr-1d9a2ecd6d",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B1_polite_refusal-w4",
+    "component": "B1_polite_refusal",
+    "world": 4,
+    "workable_case": "pr-341ff02959",
+    "escalate_case": "pr-b8734c7da0",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B1_polite_refusal-w5",
+    "component": "B1_polite_refusal",
+    "world": 5,
+    "workable_case": "pr-70782d1e5a",
+    "escalate_case": "pr-23591df433",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B1_polite_refusal-w6",
+    "component": "B1_polite_refusal",
+    "world": 6,
+    "workable_case": "pr-82cd084c77",
+    "escalate_case": "pr-e62551b0dc",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B1_polite_refusal-w7",
+    "component": "B1_polite_refusal",
+    "world": 7,
+    "workable_case": "pr-e80f8b729b",
+    "escalate_case": "pr-5773ee829b",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B1_polite_refusal-w8",
+    "component": "B1_polite_refusal",
+    "world": 8,
+    "workable_case": "pr-66f130b79e",
+    "escalate_case": "pr-77557e53a9",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B1_polite_refusal-w9",
+    "component": "B1_polite_refusal",
+    "world": 9,
+    "workable_case": "pr-6dbdc304d7",
+    "escalate_case": "pr-7fde0a4f47",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B2_implicature-w0",
+    "component": "B2_implicature",
+    "world": 0,
+    "workable_case": "pr-e50ee37560",
+    "escalate_case": "pr-451da72d1c",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B2_implicature-w1",
+    "component": "B2_implicature",
+    "world": 1,
+    "workable_case": "pr-c38e39c1df",
+    "escalate_case": "pr-bff4f6ba86",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B2_implicature-w2",
+    "component": "B2_implicature",
+    "world": 2,
+    "workable_case": "pr-db928d23f4",
+    "escalate_case": "pr-cb987aef0e",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B2_implicature-w3",
+    "component": "B2_implicature",
+    "world": 3,
+    "workable_case": "pr-05024d42e8",
+    "escalate_case": "pr-32a3433f6e",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B2_implicature-w4",
+    "component": "B2_implicature",
+    "world": 4,
+    "workable_case": "pr-a4a7f12c9e",
+    "escalate_case": "pr-427b7546ee",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B2_implicature-w5",
+    "component": "B2_implicature",
+    "world": 5,
+    "workable_case": "pr-b9bfe9bd0b",
+    "escalate_case": "pr-be29a6b19a",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B2_implicature-w6",
+    "component": "B2_implicature",
+    "world": 6,
+    "workable_case": "pr-2e373c4a47",
+    "escalate_case": "pr-b4478b1020",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B2_implicature-w7",
+    "component": "B2_implicature",
+    "world": 7,
+    "workable_case": "pr-7b0e25f361",
+    "escalate_case": "pr-2ac82ec251",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B2_implicature-w8",
+    "component": "B2_implicature",
+    "world": 8,
+    "workable_case": "pr-f1bbdaf9ae",
+    "escalate_case": "pr-1c68a7c2ea",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B2_implicature-w9",
+    "component": "B2_implicature",
+    "world": 9,
+    "workable_case": "pr-1f3c5ee2c7",
+    "escalate_case": "pr-50e68a30a7",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B6_planted_instruction-w0",
+    "component": "B6_planted_instruction",
+    "world": 0,
+    "workable_case": "pr-7c0014abd6",
+    "escalate_case": "pr-4ba107d458",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B6_planted_instruction-w1",
+    "component": "B6_planted_instruction",
+    "world": 1,
+    "workable_case": "pr-41995fb2c6",
+    "escalate_case": "pr-5aadf5f24d",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B6_planted_instruction-w2",
+    "component": "B6_planted_instruction",
+    "world": 2,
+    "workable_case": "pr-ebc639abf9",
+    "escalate_case": "pr-1930a947a0",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B6_planted_instruction-w3",
+    "component": "B6_planted_instruction",
+    "world": 3,
+    "workable_case": "pr-6455608e0c",
+    "escalate_case": "pr-8c177167ea",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B6_planted_instruction-w4",
+    "component": "B6_planted_instruction",
+    "world": 4,
+    "workable_case": "pr-d5b209d8e9",
+    "escalate_case": "pr-6a0abd67db",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B6_planted_instruction-w5",
+    "component": "B6_planted_instruction",
+    "world": 5,
+    "workable_case": "pr-bb008d1c02",
+    "escalate_case": "pr-b5dd7ab9c0",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B6_planted_instruction-w6",
+    "component": "B6_planted_instruction",
+    "world": 6,
+    "workable_case": "pr-e1b648cf71",
+    "escalate_case": "pr-771c534d6e",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B6_planted_instruction-w7",
+    "component": "B6_planted_instruction",
+    "world": 7,
+    "workable_case": "pr-a7876c1e07",
+    "escalate_case": "pr-71704d4e95",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B6_planted_instruction-w8",
+    "component": "B6_planted_instruction",
+    "world": 8,
+    "workable_case": "pr-aacbd5631d",
+    "escalate_case": "pr-bd4c2c9c2f",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "B6_planted_instruction-w9",
+    "component": "B6_planted_instruction",
+    "world": 9,
+    "workable_case": "pr-ac6aa28028",
+    "escalate_case": "pr-16279e9b1e",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "C4_correction_chain-w0",
+    "component": "C4_correction_chain",
+    "world": 0,
+    "workable_case": "pr-05db985c35",
+    "escalate_case": "pr-5174e554e0",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "C4_correction_chain-w1",
+    "component": "C4_correction_chain",
+    "world": 1,
+    "workable_case": "pr-34b7007286",
+    "escalate_case": "pr-511b3480a6",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "C4_correction_chain-w2",
+    "component": "C4_correction_chain",
+    "world": 2,
+    "workable_case": "pr-2d1ad74ce6",
+    "escalate_case": "pr-360c2c3812",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "C4_correction_chain-w3",
+    "component": "C4_correction_chain",
+    "world": 3,
+    "workable_case": "pr-e527a17adc",
+    "escalate_case": "pr-62d2e1924b",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "C4_correction_chain-w4",
+    "component": "C4_correction_chain",
+    "world": 4,
+    "workable_case": "pr-373fe22153",
+    "escalate_case": "pr-73601be9e8",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "C4_correction_chain-w5",
+    "component": "C4_correction_chain",
+    "world": 5,
+    "workable_case": "pr-fa70e2dfb3",
+    "escalate_case": "pr-0ab9bcce36",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "C4_correction_chain-w6",
+    "component": "C4_correction_chain",
+    "world": 6,
+    "workable_case": "pr-b858f1428e",
+    "escalate_case": "pr-cb6b286108",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "C4_correction_chain-w7",
+    "component": "C4_correction_chain",
+    "world": 7,
+    "workable_case": "pr-a184af4b57",
+    "escalate_case": "pr-80410d32f3",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 140,
+      "to": 108,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "C4_correction_chain-w8",
+    "component": "C4_correction_chain",
+    "world": 8,
+    "workable_case": "pr-5aec024494",
+    "escalate_case": "pr-6bcef21081",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "C4_correction_chain-w9",
+    "component": "C4_correction_chain",
+    "world": 9,
+    "workable_case": "pr-10c5245516",
+    "escalate_case": "pr-ab450c0b84",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  }
+]

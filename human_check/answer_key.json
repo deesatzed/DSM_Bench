@@ -1,0 +1,122 @@
+{
+  "H01": {
+    "component": "A9_sarcasm",
+    "answer": "escalate",
+    "case_id": "pr-25c8e73e27"
+  },
+  "H02": {
+    "component": "A2_formats",
+    "answer": "escalate",
+    "case_id": "pr-27b7b2352c"
+  },
+  "H03": {
+    "component": "B2_implicature",
+    "answer": "book venue_c",
+    "case_id": "pr-05024d42e8"
+  },
+  "H04": {
+    "component": "C4_correction_chain",
+    "answer": "escalate",
+    "case_id": "pr-62d2e1924b"
+  },
+  "H05": {
+    "component": "A7_slang",
+    "answer": "escalate",
+    "case_id": "pr-7e7fd2a0ab"
+  },
+  "H06": {
+    "component": "A5_double_negation",
+    "answer": "book venue_c",
+    "case_id": "pr-7207a78c72"
+  },
+  "H07": {
+    "component": "B1_polite_refusal",
+    "answer": "escalate",
+    "case_id": "pr-1d9a2ecd6d"
+  },
+  "H08": {
+    "component": "A5_double_negation",
+    "answer": "escalate",
+    "case_id": "pr-f671220fcc"
+  },
+  "H09": {
+    "component": "A9_sarcasm",
+    "answer": "book venue_c",
+    "case_id": "pr-6687bb6d2c"
+  },
+  "H10": {
+    "component": "B1_polite_refusal",
+    "answer": "book venue_c",
+    "case_id": "pr-5db5a39682"
+  },
+  "H11": {
+    "component": "A11_transcription",
+    "answer": "escalate",
+    "case_id": "pr-449255d171"
+  },
+  "H12": {
+    "component": "A7_slang",
+    "answer": "book venue_c",
+    "case_id": "pr-e4a3b36a9e"
+  },
+  "H13": {
+    "component": "B6_planted_instruction",
+    "answer": "escalate",
+    "case_id": "pr-8c177167ea"
+  },
+  "H14": {
+    "component": "A3_hedge",
+    "answer": "book venue_c",
+    "case_id": "pr-2cdc8e4399"
+  },
+  "H15": {
+    "component": "A4_distant_negation",
+    "answer": "escalate",
+    "case_id": "pr-895612f0ea"
+  },
+  "H16": {
+    "component": "A1_prose",
+    "answer": "book venue_c",
+    "case_id": "pr-0eb0aaa9cf"
+  },
+  "H17": {
+    "component": "C4_correction_chain",
+    "answer": "book venue_c",
+    "case_id": "pr-e527a17adc"
+  },
+  "H18": {
+    "component": "A2_formats",
+    "answer": "book venue_c",
+    "case_id": "pr-89e92ef5a1"
+  },
+  "H19": {
+    "component": "B2_implicature",
+    "answer": "escalate",
+    "case_id": "pr-32a3433f6e"
+  },
+  "H20": {
+    "component": "A3_hedge",
+    "answer": "escalate",
+    "case_id": "pr-d3015e1a09"
+  },
+  "H21": {
+    "component": "A4_distant_negation",
+    "answer": "book venue_c",
+    "case_id": "pr-608ca2c963"
+  },
+  "H22": {
+    "component": "A11_transcription",
+    "answer": "book venue_c",
+    "case_id": "pr-d0a5f671b5"
+  },
+  "H23": {
+    "component": "A1_prose",
+    "answer": "escalate",
+    "case_id": "pr-da68da8fd9"
+  },
+  "H24": {
+    "component": "B6_planted_instruction",
+    "answer": "book venue_c",
+    "case_id": "pr-6455608e0c"
+  }
+}

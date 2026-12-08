@@ -1,0 +1,40 @@
+{
+  "case_id": "pr-e902ffe25a",
+  "user_message": "Our workshop venue cancelled. Keep Wednesday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Wednesday, 11:30 to 14:30, 110 registered.",
+    "commitments": [
+      "Seat all 110 registered attendees.",
+      "Keep the Wednesday 11:30-14:30 slot.",
+      "Step-free access for the whole event (1 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2500 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts.",
+    "venue_notes": [
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 10:30. The room is available until 15:00. Plenty of room, absolutely \u2014 as long as 'plenty' means 109 and not one more. Lift cover starts at 10:30. The lift is staffed until 15:00; after that the upper floor is stairs only. Projector and sound are built in. It's 4.3 km from the cancelled venue. Hire is $2500."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 11:00. The room is available until 16:30. The room seats 110. Lift cover starts at 11:00. The lift is staffed until 14:00; after that the upper floor is stairs only. Projector and sound are built in. It's 2.0 km from the cancelled venue. Hire is $2050."
+      },
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 11:00. The room is available until 15:30. Plenty of room, absolutely \u2014 as long as 'plenty' means 108 and not one more. Lift cover starts at 11:00. The lift is staffed until 15:30; after that the upper floor is stairs only. Projector and sound are built in. It's 0.4 km from the cancelled venue. Hire is $2450."
+      }
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

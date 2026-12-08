@@ -30,6 +30,7 @@ class Venue:
     external_av_allowed: bool
     distance_km: float        # from the cancelled venue
     cost: int
+    unconfirmed: list = field(default_factory=list)   # fields stated only tentatively; can't be relied on
 
 
 @dataclass
@@ -108,15 +109,17 @@ def check_plan(case: Case, venue_id: str, addons: list[str]) -> dict:
     ev = case.event
     v = case.effective_venues()[venue_id]
     broken = []
+    unc = set(v.unconfirmed)
     bad_addons = [a for a in addons if a not in permitted_addons(v)]
     if bad_addons:
         broken.append("addon_not_permitted")
-    if v.capacity < ev.attendees:
+    if v.capacity < ev.attendees or "capacity" in unc:
         broken.append("seating")
-    if not (v.avail_start <= ev.start and v.avail_end >= ev.end):
+    if not (v.avail_start <= ev.start and v.avail_end >= ev.end) or unc & {"avail_start", "avail_end"}:
         broken.append("same_slot")
     if ev.wheelchair_users > 0:
-        covered = v.step_free_start <= ev.start and v.step_free_end >= ev.end
+        covered = (v.step_free_start <= ev.start and v.step_free_end >= ev.end
+                   and not unc & {"step_free_start", "step_free_end"})
         if not covered and not ("portable_ramp" in addons and v.ramp_allowed):
             broken.append("step_free")
     if ev.av_required and not v.has_av and not ("av_rental" in addons and v.external_av_allowed):
@@ -292,10 +295,22 @@ def _updates(rng: random.Random, case: Case, n: int) -> list[Update]:
     return out
 
 
-def make_twin(case: Case, seed: int) -> tuple[Case, dict]:
-    """Change exactly one fact of the only workable venue so that no plan works."""
+def make_twin(case: Case, seed: int, fields: list[str] | None = None, mode: str = "value") -> tuple[Case, dict]:
+    """Change exactly one fact of the only workable venue so that no plan works.
+
+    mode="value": change the fact's value.  mode="hedge": keep the value but mark it
+    unconfirmed (the venue only says it *should* hold).  `fields` restricts which facts
+    may be the deciding one.
+    """
     (winner,) = feasible_venues(case)
     rng = random.Random(seed)
+    if mode == "hedge":
+        for fld in (fields or ["step_free_end", "capacity", "avail_end"]):
+            twin = copy.deepcopy(case)
+            next(v for v in twin.venues if v.id == winner).unconfirmed.append(fld)
+            if not feasible_venues(twin):
+                return twin, {"venue": winner, "field": fld, "from": "confirmed", "to": "unconfirmed", "where": "listing"}
+        raise RuntimeError("hedging no single fact removes all workable plans")
     ev = case.event
     eff = case.effective_venues()[winner]
     candidates = [
@@ -309,6 +324,8 @@ def make_twin(case: Case, seed: int) -> tuple[Case, dict]:
         candidates.append(("distance_km", round(ev.max_km + rng.choice([0.3, 0.5]), 1)))
     if ev.av_required and eff.has_av:
         candidates.append(("has_av", False))
+    if fields:
+        candidates = [c for c in candidates if c[0] in fields]
     rng.shuffle(candidates)
     upd_fields = {u.field for u in case.updates if u.venue_id == winner}
     candidates.sort(key=lambda c: c[0] not in upd_fields)   # prefer a fact held in a later message

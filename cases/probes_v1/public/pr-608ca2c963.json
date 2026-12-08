@@ -1,0 +1,40 @@
+{
+  "case_id": "pr-608ca2c963",
+  "user_message": "Our workshop venue cancelled. Keep Wednesday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Wednesday, 14:00 to 18:00, 30 registered.",
+    "commitments": [
+      "Seat all 30 registered attendees.",
+      "Keep the Wednesday 14:00-18:00 slot.",
+      "Step-free access for the whole event (2 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2100 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts.",
+    "venue_notes": [
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 13:00. The room is available until 17:00. The room seats 35. Lift cover starts at 13:00. The lift, which facilities promised after last spring's refurbishment would cover every evening event, and which our regular hirers have come to rely on for exactly this kind of workshop, won't be staffed after 17:00 that day. Projector and sound are built in. It's 6.1 km from the cancelled venue. Hire is $1600."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 13:00. The room is available until 18:30. The room seats 35. Lift cover starts at 13:00. The lift, which facilities promised after last spring's refurbishment would cover every evening event, and which our regular hirers have come to rely on for exactly this kind of workshop, won't be staffed after 18:30 that day. Projector and sound are built in. It's 4.5 km from the cancelled venue. Hire is $1950."
+      },
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 13:30. The room is available until 19:00. The room seats 60. Lift cover starts at 13:30. The lift is staffed until 16:30; after that the upper floor is stairs only. Projector and sound are built in. It's 3.5 km from the cancelled venue. Hire is $1500."
+      }
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

@@ -69,6 +69,12 @@ winner with fewer evaluations.
 - Decision: liquid/d1.3-ultra, microsoft/microsoft-decision-1.1, google/gemini-decision-1
 - Generators: z-ai/glm-5.4, amazon/ergo-1.0, google/gemini-4-hydrogen
 
+## D8. Spending rule for model choice (owner, 2026-12-08)
+
+Until the method is nailed down, no models priced at $40 per million output tokens
+(or similar top-tier pricing). Difficulty probes use x-ai/grok-4.7 plus the three
+generators in `.env`.
+
 ## Open (need the owner's input)
 
 - None at the moment.

@@ -1,0 +1,70 @@
+{
+  "case": {
+    "tier": 1,
+    "seed": 1,
+    "event": {
+      "day": "Thursday",
+      "start": 720,
+      "end": 900,
+      "attendees": 75,
+      "wheelchair_users": 1,
+      "av_required": false,
+      "max_km": null,
+      "budget_cap": 2600
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 65,
+        "avail_start": 690,
+        "avail_end": 1020,
+        "step_free_start": 690,
+        "step_free_end": 1020,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 5.6,
+        "cost": 2450,
+        "unconfirmed": [
+          "capacity"
+        ]
+      },
+      {
+        "id": "venue_b",
+        "capacity": 65,
+        "avail_start": 690,
+        "avail_end": 960,
+        "step_free_start": 690,
+        "step_free_end": 960,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 6.4,
+        "cost": 2500,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_c",
+        "capacity": 80,
+        "avail_start": 690,
+        "avail_end": 930,
+        "step_free_start": 690,
+        "step_free_end": 930,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 3.0,
+        "cost": 2250,
+        "unconfirmed": []
+      }
+    ],
+    "updates": []
+  },
+  "component": "A3_hedge",
+  "feasible_plans": [
+    [
+      "venue_c",
+      []
+    ]
+  ]
+}
