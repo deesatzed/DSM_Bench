@@ -104,3 +104,23 @@ measured difficulty (see Test plan).
 - Who does the human check of sample items.
 - Whether to include locale-dependent items (A8). Recommended: yes, with the locale
   stated in the case.
+
+## Result: batch 1 probes (2026-12-08)
+
+960 solo runs: 12 components x 10 pairs x 2 twins x 4 models (amazon/ergo-1.0,
+google/gemini-4-hydrogen, x-ai/grok-4.7, z-ai/glm-5.4). 959 correct.
+Every component in isolation scored 10/10 pairs on every model, except one A7 pair
+on ergo-1.0 (9/10). Cost as reported by OpenRouter: 5.03 in total.
+
+Conclusion: one linguistic component on one deciding fact, in a 3-venue world, is
+not hard for these models. The presumed difficulty ratings were wrong in isolation.
+
+The one miss shows a design flaw, not a hard component. "Need you out by 18:30"
+for an event ending at 18:30 is a boundary case a careful human might also read as
+failing, because there's no time to leave. Fix: keep "be out by" values off the
+exact event end, or state a changeover rule.
+
+Next candidates for real difficulty (not yet tested): scale (more venues, longer
+threads); several components at once on several facts; many facts that must all
+hold together; batch 2 reasoning components (arithmetic, multi-hop, combined
+plans, insufficient evidence).
