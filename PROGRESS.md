@@ -5,7 +5,8 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 ## Open
 - [ ] Check AgentOpt code license before reusing its selectors as a baseline
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
-- [ ] Make recovery cases harder: the pilot showed all 3 generators solve tiers 1-3 alone (12/12 cases each), so v0 cannot tell configurations apart
+- [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
+- [ ] Build template banks + single-component probes; run on owner-picked high-end models
 - [ ] Decide the roles for decision agents 2-7 (needed before any elbow measurement)
 - [ ] Reference sweep (ground truth for the shortcut)
 - [ ] Funnel v0: rule filters → predictor → Monte Carlo selection → stopping rule
