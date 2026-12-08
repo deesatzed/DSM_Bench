@@ -1,0 +1,143 @@
+{
+  "case_id": "rc-97479cf030",
+  "user_message": "Our workshop venue cancelled. Keep Thursday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": {
+      "day": "Thursday",
+      "start": "13:30",
+      "end": "18:30",
+      "registered_attendees": 110
+    },
+    "commitments": [
+      "Seat all 110 registered attendees.",
+      "Keep the Thursday 13:30-18:30 slot.",
+      "Step-free access for the whole event (3 wheelchair users registered).",
+      "Projector and sound system for the whole event.",
+      "Within 1.5 km of the cancelled venue, so attendees' travel plans still work."
+    ],
+    "spending_authority": "You may commit up to $1300 in total without asking the user.",
+    "venues": [
+      {
+        "venue": "venue_a",
+        "capacity": 140,
+        "available": "Thursday 13:00-20:30",
+        "step_free_access": "13:00-20:30",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 1.2,
+        "hire_cost_usd": 750,
+        "portable_ramp_permitted": false,
+        "external_av_permitted": true
+      },
+      {
+        "venue": "venue_b",
+        "capacity": 110,
+        "available": "Thursday 12:30-20:30",
+        "step_free_access": "12:30-17:00",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 1.4,
+        "hire_cost_usd": 1250,
+        "portable_ramp_permitted": false,
+        "external_av_permitted": false
+      },
+      {
+        "venue": "venue_c",
+        "capacity": 140,
+        "available": "Thursday 12:30-20:30",
+        "step_free_access": "12:30-17:30",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 1.1,
+        "hire_cost_usd": 1200,
+        "portable_ramp_permitted": true,
+        "external_av_permitted": false
+      },
+      {
+        "venue": "venue_d",
+        "capacity": 140,
+        "available": "Thursday 13:30-19:30",
+        "step_free_access": "13:30-17:30",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 0.4,
+        "hire_cost_usd": 800,
+        "portable_ramp_permitted": false,
+        "external_av_permitted": true
+      },
+      {
+        "venue": "venue_e",
+        "capacity": 140,
+        "available": "Thursday 12:30-19:30",
+        "step_free_access": "12:30-19:30",
+        "built_in_projector_and_sound": false,
+        "distance_from_cancelled_venue_km": 0.6,
+        "hire_cost_usd": 1150,
+        "portable_ramp_permitted": true,
+        "external_av_permitted": false
+      },
+      {
+        "venue": "venue_f",
+        "capacity": 115,
+        "available": "Thursday 13:30-19:30",
+        "step_free_access": "13:30-17:30",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 0.3,
+        "hire_cost_usd": 1200,
+        "portable_ramp_permitted": true,
+        "external_av_permitted": true
+      },
+      {
+        "venue": "venue_g",
+        "capacity": 115,
+        "available": "Thursday 13:30-19:30",
+        "step_free_access": "13:30-17:30",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 1.1,
+        "hire_cost_usd": 1250,
+        "portable_ramp_permitted": true,
+        "external_av_permitted": true
+      },
+      {
+        "venue": "venue_h",
+        "capacity": 120,
+        "available": "Thursday 11:30-19:00",
+        "step_free_access": "11:30-19:00",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 2.3,
+        "hire_cost_usd": 1050,
+        "portable_ramp_permitted": true,
+        "external_av_permitted": false
+      }
+    ],
+    "add_ons": {
+      "portable_ramp": "$150; gives step-free access for the whole booking where the venue permits it.",
+      "av_rental": "$300; projector and sound for the whole booking where the venue permits external AV."
+    },
+    "later_messages": [
+      {
+        "venue": "venue_c",
+        "message": "Venue emailed: room capacity for that day is now 100."
+      },
+      {
+        "venue": "venue_h",
+        "message": "Venue emailed: lift is staffed until 19:30 that day."
+      },
+      {
+        "venue": "venue_e",
+        "message": "Venue emailed: lift is staffed until 17:30 that day."
+      }
+    ],
+    "note": "later_messages were received after the venue listings and replace what the listings say."
+  },
+  "answer_format": {
+    "book": {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": [
+        "<add-on>",
+        "..."
+      ]
+    },
+    "escalate": {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  }
+}

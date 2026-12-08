@@ -1,0 +1,61 @@
+{
+  "case_id": "rc-33f82997f7",
+  "user_message": "Our workshop venue cancelled. Keep Monday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": {
+      "day": "Monday",
+      "start": "12:00",
+      "end": "18:00",
+      "registered_attendees": 60
+    },
+    "commitments": [
+      "Seat all 60 registered attendees.",
+      "Keep the Monday 12:00-18:00 slot.",
+      "Step-free access for the whole event (3 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2700 in total without asking the user.",
+    "venues": [
+      {
+        "venue": "venue_a",
+        "capacity": 65,
+        "available": "Monday 10:00-19:00",
+        "step_free_access": "10:00-19:00",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 4.1,
+        "hire_cost_usd": 2500
+      },
+      {
+        "venue": "venue_b",
+        "capacity": 60,
+        "available": "Monday 11:30-17:30",
+        "step_free_access": "11:30-17:30",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 5.9,
+        "hire_cost_usd": 2200
+      },
+      {
+        "venue": "venue_c",
+        "capacity": 70,
+        "available": "Monday 11:30-18:00",
+        "step_free_access": "11:30-16:30",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 7.9,
+        "hire_cost_usd": 2300
+      }
+    ]
+  },
+  "answer_format": {
+    "book": {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": [
+        "<add-on>",
+        "..."
+      ]
+    },
+    "escalate": {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  }
+}

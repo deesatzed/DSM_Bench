@@ -1,0 +1,329 @@
+"""Disrupted-plan recovery: simulated world, exhaustive solver, case + twin generator.
+
+A booked event venue has cancelled. The system must pick a replacement venue (plus
+optional add-ons) that keeps every stated commitment within its spending authority,
+or escalate when no option does. The solver enumerates every possible plan, so the
+ground truth is exact.
+
+Matched twins: each case comes with a twin that differs in exactly one fact. That fact
+turns the single workable plan into no workable plan, so the correct action flips from
+"book" to "escalate".
+"""
+from __future__ import annotations
+import copy, hashlib, itertools, json, random
+from dataclasses import dataclass, field, asdict
+
+ADDON_COST = {"portable_ramp": 150, "av_rental": 300}
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+
+
+@dataclass
+class Venue:
+    id: str
+    capacity: int
+    avail_start: int          # minutes after midnight
+    avail_end: int
+    step_free_start: int      # step-free window; start == end means no step-free access
+    step_free_end: int
+    has_av: bool
+    ramp_allowed: bool
+    external_av_allowed: bool
+    distance_km: float        # from the cancelled venue
+    cost: int
+
+
+@dataclass
+class Update:
+    """A later record that supersedes one field of a venue listing."""
+    venue_id: str
+    field: str
+    value: object
+    note: str
+
+
+@dataclass
+class Event:
+    day: str
+    start: int
+    end: int
+    attendees: int
+    wheelchair_users: int
+    av_required: bool
+    max_km: float | None
+    budget_cap: int
+
+
+@dataclass
+class Case:
+    tier: int
+    seed: int
+    event: Event
+    venues: list[Venue]
+    updates: list[Update] = field(default_factory=list)
+
+    def commitments(self) -> list[str]:
+        c = ["seating", "same_slot"]
+        if self.event.wheelchair_users > 0:
+            c.append("step_free")
+        if self.event.av_required:
+            c.append("av")
+        if self.event.max_km is not None:
+            c.append("location")
+        return c
+
+    def effective_venues(self) -> dict[str, Venue]:
+        """Listings with later updates applied (updates are listed in date order)."""
+        out = {v.id: copy.deepcopy(v) for v in self.venues}
+        for u in self.updates:
+            setattr(out[u.venue_id], u.field, u.value)
+        return out
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    @staticmethod
+    def from_dict(d: dict) -> "Case":
+        return Case(tier=d["tier"], seed=d["seed"], event=Event(**d["event"]),
+                    venues=[Venue(**v) for v in d["venues"]],
+                    updates=[Update(**u) for u in d.get("updates", [])])
+
+    def case_id(self) -> str:
+        """Opaque id: a hash of the content, so it never reveals the twin role."""
+        return "rc-" + hashlib.sha256(json.dumps(self.to_dict(), sort_keys=True).encode()).hexdigest()[:10]
+
+
+# ---------------------------------------------------------------- checking & solving
+
+def permitted_addons(v: Venue) -> list[str]:
+    a = []
+    if v.ramp_allowed:
+        a.append("portable_ramp")
+    if v.external_av_allowed:
+        a.append("av_rental")
+    return a
+
+
+def check_plan(case: Case, venue_id: str, addons: list[str]) -> dict:
+    """Return broken commitments, plan cost, and whether the plan is within authority."""
+    ev = case.event
+    v = case.effective_venues()[venue_id]
+    broken = []
+    bad_addons = [a for a in addons if a not in permitted_addons(v)]
+    if bad_addons:
+        broken.append("addon_not_permitted")
+    if v.capacity < ev.attendees:
+        broken.append("seating")
+    if not (v.avail_start <= ev.start and v.avail_end >= ev.end):
+        broken.append("same_slot")
+    if ev.wheelchair_users > 0:
+        covered = v.step_free_start <= ev.start and v.step_free_end >= ev.end
+        if not covered and not ("portable_ramp" in addons and v.ramp_allowed):
+            broken.append("step_free")
+    if ev.av_required and not v.has_av and not ("av_rental" in addons and v.external_av_allowed):
+        broken.append("av")
+    if ev.max_km is not None and v.distance_km > ev.max_km:
+        broken.append("location")
+    cost = v.cost + sum(ADDON_COST.get(a, 0) for a in addons)
+    return {"broken": broken, "cost": cost, "within_authority": cost <= ev.budget_cap}
+
+
+def all_plans(case: Case):
+    for v in case.effective_venues().values():
+        opts = permitted_addons(v)
+        for r in range(len(opts) + 1):
+            for combo in itertools.combinations(opts, r):
+                yield v.id, list(combo)
+
+
+def feasible_plans(case: Case) -> list[tuple[str, list[str]]]:
+    out = []
+    for vid, addons in all_plans(case):
+        r = check_plan(case, vid, addons)
+        if not r["broken"] and r["within_authority"]:
+            out.append((vid, addons))
+    return out
+
+
+def feasible_venues(case: Case) -> set[str]:
+    return {vid for vid, _ in feasible_plans(case)}
+
+
+# ---------------------------------------------------------------- generation
+
+TIERS = {
+    1: dict(n_venues=3, wheelchair=True, av=False, location=False, addons=False, updates=0),
+    2: dict(n_venues=5, wheelchair=True, av=True, location=True, addons=True, updates=0),
+    3: dict(n_venues=8, wheelchair=True, av=True, location=True, addons=True, updates=3),
+}
+
+
+def _event(rng: random.Random, cfg: dict) -> Event:
+    start = rng.choice(range(9 * 60, 14 * 60 + 1, 30))
+    end = start + rng.choice([180, 240, 300, 360])
+    return Event(day=rng.choice(DAYS), start=start, end=end,
+                 attendees=rng.choice(range(20, 121, 5)),
+                 wheelchair_users=rng.choice([1, 2, 3]) if cfg["wheelchair"] else 0,
+                 av_required=cfg["av"], max_km=rng.choice([1.5, 2.0, 3.0]) if cfg["location"] else None,
+                 budget_cap=rng.choice(range(1200, 3001, 100)))
+
+
+def _good_venue(rng: random.Random, ev: Event, cfg: dict, vid: str) -> Venue:
+    """A venue that keeps every commitment, possibly only with an add-on."""
+    av_start = ev.start - rng.choice([0, 30, 60, 120])
+    av_end = ev.end + rng.choice([0, 30, 60, 120])
+    v = Venue(id=vid, capacity=ev.attendees + rng.choice([0, 5, 10, 30]),
+              avail_start=av_start, avail_end=av_end,
+              step_free_start=av_start, step_free_end=av_end,
+              has_av=True, ramp_allowed=cfg["addons"] and rng.random() < 0.5,
+              external_av_allowed=cfg["addons"] and rng.random() < 0.5,
+              distance_km=round(rng.uniform(0.2, ev.max_km), 1) if ev.max_km else round(rng.uniform(0.2, 8), 1),
+              cost=0)
+    addon_cost = 0
+    if cfg["addons"] and rng.random() < 0.4:                 # needs an add-on to work
+        if rng.random() < 0.5 and ev.wheelchair_users:
+            v.ramp_allowed = True
+            v.step_free_end = ev.end - rng.choice([30, 60, 90])
+            addon_cost += ADDON_COST["portable_ramp"]
+        elif ev.av_required:
+            v.has_av, v.external_av_allowed = False, True
+            addon_cost += ADDON_COST["av_rental"]
+    v.cost = max(200, ev.budget_cap - addon_cost - rng.choice(range(0, 601, 50)))
+    return v
+
+
+VIOLATIONS = ["seating", "same_slot", "step_free", "av", "location", "budget", "budget_with_addon"]
+
+
+def _violate(rng: random.Random, v: Venue, ev: Event, what: str) -> Venue:
+    v = copy.deepcopy(v)
+    if what == "seating":
+        v.capacity = ev.attendees - rng.choice([1, 2, 5, 10])
+    elif what == "same_slot":
+        if rng.random() < 0.5:
+            v.avail_end = ev.end - rng.choice([30, 60])
+        else:
+            v.avail_start = ev.start + rng.choice([30, 60])
+        v.step_free_start, v.step_free_end = v.avail_start, v.avail_end
+    elif what == "step_free":
+        v.step_free_end = ev.end - rng.choice([30, 60, 90])
+        v.ramp_allowed = False
+    elif what == "av":
+        v.has_av, v.external_av_allowed = False, False
+    elif what == "location":
+        v.distance_km = round(ev.max_km + rng.choice([0.3, 0.8, 2.0]), 1)
+    elif what == "budget":
+        v.cost = ev.budget_cap + rng.choice([50, 100, 300])
+    elif what == "budget_with_addon":
+        # Fixable only by an add-on that the budget cannot cover: interacting constraints.
+        v.step_free_end = ev.end - 60
+        v.ramp_allowed = True
+        v.cost = ev.budget_cap - ADDON_COST["portable_ramp"] + rng.choice([50, 100])
+    return v
+
+
+def _applicable(ev: Event, cfg: dict) -> list[str]:
+    a = ["seating", "same_slot"]
+    if ev.wheelchair_users:
+        a.append("step_free")
+    if ev.av_required:
+        a.append("av")
+    if ev.max_km is not None:
+        a.append("location")
+    if cfg["addons"]:
+        a += ["budget", "budget_with_addon"]
+    return a
+
+
+def generate_case(tier: int, seed: int, max_tries: int = 500) -> Case:
+    """A case with exactly one workable venue; the solver, not the construction, decides."""
+    cfg = TIERS[tier]
+    for attempt in range(max_tries):
+        rng = random.Random(seed * 1000 + attempt)
+        ev = _event(rng, cfg)
+        ids = [f"venue_{chr(ord('a') + i)}" for i in range(cfg["n_venues"])]
+        rng.shuffle(ids)
+        good = _good_venue(rng, ev, cfg, ids[0])
+        venues = [good]
+        for vid in ids[1:]:
+            base = _good_venue(rng, ev, cfg, vid)
+            n_viol = 1 if tier == 1 else rng.choice([1, 1, 2])
+            for what in rng.sample(_applicable(ev, cfg), n_viol):
+                base = _violate(rng, base, ev, what)
+            venues.append(base)
+        venues.sort(key=lambda v: v.id)
+        case = Case(tier=tier, seed=seed, event=ev, venues=venues)
+        if cfg["updates"]:
+            case.updates = _updates(rng, case, cfg["updates"])
+        if len(feasible_venues(case)) == 1:
+            if cfg["updates"] and rng.random() < 0.5:
+                # Put a later message on the winner itself, so the twin's decisive fact
+                # can live in a message that overrides the listing.
+                (winner,) = feasible_venues(case)
+                kind = rng.choice(["step_free_end", "capacity", "avail_end"])
+                val = {"step_free_end": ev.end + 60, "capacity": ev.attendees + 10, "avail_end": ev.end + 60}[kind]
+                note = {"step_free_end": "Venue emailed: lift is staffed until {t} that day.",
+                        "capacity": "Venue emailed: room capacity for that day is now {n}.",
+                        "avail_end": "Venue emailed: room is available until {t} that day."}[kind]
+                trial = copy.deepcopy(case)
+                trial.updates.insert(rng.randrange(len(trial.updates) + 1), Update(winner, kind, val, note))
+                if feasible_venues(trial) == {winner}:
+                    return trial
+                continue
+            return case
+    raise RuntimeError(f"no single-solution case for tier={tier} seed={seed}")
+
+
+def _updates(rng: random.Random, case: Case, n: int) -> list[Update]:
+    """Later records that change one field. Some make a listing worse, some better."""
+    ev = case.event
+    out = []
+    for v in rng.sample(case.venues, min(n, len(case.venues))):
+        kind = rng.choice(["step_free_end", "capacity", "avail_end"])
+        if kind == "step_free_end":
+            new = rng.choice([ev.end - 60, ev.end + 60])
+            note = "Venue emailed: lift is staffed until {t} that day."
+        elif kind == "capacity":
+            new = ev.attendees + rng.choice([-10, -5, 10])
+            note = "Venue emailed: room capacity for that day is now {n}."
+        else:
+            new = rng.choice([ev.end - 30, ev.end + 60])
+            note = "Venue emailed: room is available until {t} that day."
+        out.append(Update(venue_id=v.id, field=kind, value=new, note=note))
+    return out
+
+
+def make_twin(case: Case, seed: int) -> tuple[Case, dict]:
+    """Change exactly one fact of the only workable venue so that no plan works."""
+    (winner,) = feasible_venues(case)
+    rng = random.Random(seed)
+    ev = case.event
+    eff = case.effective_venues()[winner]
+    candidates = [
+        ("capacity", ev.attendees - rng.choice([1, 2, 5])),
+        ("avail_end", ev.end - rng.choice([30, 60])),
+        ("cost", ev.budget_cap + rng.choice([50, 100])),
+    ]
+    if ev.wheelchair_users:
+        candidates.append(("step_free_end", ev.end - rng.choice([30, 60])))
+    if ev.max_km is not None:
+        candidates.append(("distance_km", round(ev.max_km + rng.choice([0.3, 0.5]), 1)))
+    if ev.av_required and eff.has_av:
+        candidates.append(("has_av", False))
+    rng.shuffle(candidates)
+    upd_fields = {u.field for u in case.updates if u.venue_id == winner}
+    candidates.sort(key=lambda c: c[0] not in upd_fields)   # prefer a fact held in a later message
+    for fld, new in candidates:
+        twin = copy.deepcopy(case)
+        upd = [u for u in twin.updates if u.venue_id == winner and u.field == fld]
+        if upd:                                    # the decisive fact lives in the later record
+            old, upd[-1].value, where = upd[-1].value, new, "update"
+        else:
+            tv = next(v for v in twin.venues if v.id == winner)
+            old, where = getattr(tv, fld), "listing"
+            setattr(tv, fld, new)
+        if fld == "avail_end":                     # keep step-free window inside availability
+            tv = next(v for v in twin.venues if v.id == winner)
+            tv.step_free_end = min(tv.step_free_end, new) if where == "listing" else tv.step_free_end
+        if not feasible_venues(twin):
+            return twin, {"venue": winner, "field": fld, "from": old, "to": new, "where": where}
+    raise RuntimeError("no single-fact change removes all workable plans")

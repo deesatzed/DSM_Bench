@@ -1,0 +1,64 @@
+{
+  "case": {
+    "tier": 1,
+    "seed": 13,
+    "event": {
+      "day": "Wednesday",
+      "start": 570,
+      "end": 750,
+      "attendees": 60,
+      "wheelchair_users": 3,
+      "av_required": false,
+      "max_km": null,
+      "budget_cap": 2300
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 90,
+        "avail_start": 510,
+        "avail_end": 690,
+        "step_free_start": 510,
+        "step_free_end": 690,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 3.7,
+        "cost": 2300
+      },
+      {
+        "id": "venue_b",
+        "capacity": 70,
+        "avail_start": 570,
+        "avail_end": 870,
+        "step_free_start": 570,
+        "step_free_end": 690,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 4.5,
+        "cost": 1950
+      },
+      {
+        "id": "venue_c",
+        "capacity": 65,
+        "avail_start": 510,
+        "avail_end": 810,
+        "step_free_start": 510,
+        "step_free_end": 810,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 4.3,
+        "cost": 1850
+      }
+    ],
+    "updates": []
+  },
+  "feasible_plans": [
+    [
+      "venue_c",
+      []
+    ]
+  ]
+}

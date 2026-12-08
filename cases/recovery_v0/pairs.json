@@ -1,0 +1,782 @@
+[
+  {
+    "pair_id": "t1-s0",
+    "tier": 1,
+    "workable_case": "rc-33f82997f7",
+    "escalate_case": "rc-aed9a78cbb",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 58,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s1",
+    "tier": 1,
+    "workable_case": "rc-a55737cd2f",
+    "escalate_case": "rc-7b50e4c8c9",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s2",
+    "tier": 1,
+    "workable_case": "rc-99759438ed",
+    "escalate_case": "rc-9df6c15d92",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 65,
+      "to": 59,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s3",
+    "tier": 1,
+    "workable_case": "rc-c7202c15e7",
+    "escalate_case": "rc-11af0aeac9",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s4",
+    "tier": 1,
+    "workable_case": "rc-736915afb6",
+    "escalate_case": "rc-aa335dbb67",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s5",
+    "tier": 1,
+    "workable_case": "rc-b8e1205b45",
+    "escalate_case": "rc-03ebcc6007",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s6",
+    "tier": 1,
+    "workable_case": "rc-0bf6f293c6",
+    "escalate_case": "rc-8299429be5",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 960,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s7",
+    "tier": 1,
+    "workable_case": "rc-4639f7ae19",
+    "escalate_case": "rc-e2f602e709",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 930,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s8",
+    "tier": 1,
+    "workable_case": "rc-765bc30337",
+    "escalate_case": "rc-89f52298c7",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 1080,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s9",
+    "tier": 1,
+    "workable_case": "rc-37c5b1351f",
+    "escalate_case": "rc-fdae593480",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1110,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s10",
+    "tier": 1,
+    "workable_case": "rc-9702a0d66d",
+    "escalate_case": "rc-844a5dd8fd",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "cost",
+      "from": 1150,
+      "to": 1300,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s11",
+    "tier": 1,
+    "workable_case": "rc-f046ba374d",
+    "escalate_case": "rc-44a3516871",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 115,
+      "to": 103,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s12",
+    "tier": 1,
+    "workable_case": "rc-453e307e0c",
+    "escalate_case": "rc-d49d945394",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "cost",
+      "from": 2050,
+      "to": 2500,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s13",
+    "tier": 1,
+    "workable_case": "rc-8c49573389",
+    "escalate_case": "rc-917bfc4b0b",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 810,
+      "to": 720,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s14",
+    "tier": 1,
+    "workable_case": "rc-584fc187ae",
+    "escalate_case": "rc-4658866590",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 810,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s15",
+    "tier": 1,
+    "workable_case": "rc-ef7e35282b",
+    "escalate_case": "rc-8c7627379d",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 1290,
+      "to": 1140,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s16",
+    "tier": 1,
+    "workable_case": "rc-d804d115d5",
+    "escalate_case": "rc-ceacecb8ce",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "cost",
+      "from": 1700,
+      "to": 1800,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s17",
+    "tier": 1,
+    "workable_case": "rc-4cfdc4add6",
+    "escalate_case": "rc-bc32c4aa31",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1050,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s18",
+    "tier": 1,
+    "workable_case": "rc-7fbba3b653",
+    "escalate_case": "rc-7ae99e9bfb",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "cost",
+      "from": 1950,
+      "to": 2400,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t1-s19",
+    "tier": 1,
+    "workable_case": "rc-6eedbae516",
+    "escalate_case": "rc-7a3dc05506",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 55,
+      "to": 40,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s0",
+    "tier": 2,
+    "workable_case": "rc-8823cd568f",
+    "escalate_case": "rc-342a7b869f",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "distance_km",
+      "from": 0.7,
+      "to": 2.5,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s1",
+    "tier": 2,
+    "workable_case": "rc-88033d4746",
+    "escalate_case": "rc-82365a7e0c",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 960,
+      "to": 870,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s2",
+    "tier": 2,
+    "workable_case": "rc-edf9637c32",
+    "escalate_case": "rc-19790fde99",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "avail_end",
+      "from": 990,
+      "to": 900,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s3",
+    "tier": 2,
+    "workable_case": "rc-2fc1c900b0",
+    "escalate_case": "rc-9f8d4f716a",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "cost",
+      "from": 1600,
+      "to": 2200,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s4",
+    "tier": 2,
+    "workable_case": "rc-ab1e2b6ecf",
+    "escalate_case": "rc-9c144c762c",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "cost",
+      "from": 2200,
+      "to": 2650,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s5",
+    "tier": 2,
+    "workable_case": "rc-8778e0b3d0",
+    "escalate_case": "rc-899484fe6b",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "cost",
+      "from": 2250,
+      "to": 2500,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s6",
+    "tier": 2,
+    "workable_case": "rc-07389878c8",
+    "escalate_case": "rc-e4838cee6d",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "has_av",
+      "from": true,
+      "to": false,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s7",
+    "tier": 2,
+    "workable_case": "rc-c33af1aed0",
+    "escalate_case": "rc-41bedfe49c",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "avail_end",
+      "from": 870,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s8",
+    "tier": 2,
+    "workable_case": "rc-955d52bd12",
+    "escalate_case": "rc-c96f99fb6e",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1050,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s9",
+    "tier": 2,
+    "workable_case": "rc-c8aef2d6e8",
+    "escalate_case": "rc-11a0ba4b29",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "distance_km",
+      "from": 1.4,
+      "to": 1.8,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s10",
+    "tier": 2,
+    "workable_case": "rc-0f75b34f13",
+    "escalate_case": "rc-2625599fe7",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 45,
+      "to": 30,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s11",
+    "tier": 2,
+    "workable_case": "rc-e5252a9011",
+    "escalate_case": "rc-24549a4032",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "cost",
+      "from": 1400,
+      "to": 2200,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s12",
+    "tier": 2,
+    "workable_case": "rc-28613b6e67",
+    "escalate_case": "rc-70c43d546f",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "has_av",
+      "from": true,
+      "to": false,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s13",
+    "tier": 2,
+    "workable_case": "rc-e928bdb184",
+    "escalate_case": "rc-bbd853b4bd",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 870,
+      "to": 720,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s14",
+    "tier": 2,
+    "workable_case": "rc-c6424d9d68",
+    "escalate_case": "rc-cf809ab9f2",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "distance_km",
+      "from": 2.9,
+      "to": 3.5,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s15",
+    "tier": 2,
+    "workable_case": "rc-20eeb45d27",
+    "escalate_case": "rc-3370526dd3",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "distance_km",
+      "from": 0.4,
+      "to": 3.3,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s16",
+    "tier": 2,
+    "workable_case": "rc-c39021b812",
+    "escalate_case": "rc-e648b64ed7",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "distance_km",
+      "from": 0.4,
+      "to": 2.0,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s17",
+    "tier": 2,
+    "workable_case": "rc-ad7b55dc54",
+    "escalate_case": "rc-b862ad461c",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "has_av",
+      "from": true,
+      "to": false,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s18",
+    "tier": 2,
+    "workable_case": "rc-2bcd22b22a",
+    "escalate_case": "rc-3c34b674d5",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 55,
+      "to": 24,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t2-s19",
+    "tier": 2,
+    "workable_case": "rc-94e1de87e2",
+    "escalate_case": "rc-1c9a835baa",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 840,
+      "to": 690,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s0",
+    "tier": 3,
+    "workable_case": "rc-594417256d",
+    "escalate_case": "rc-75e60bcb2b",
+    "decisive_fact": {
+      "venue": "venue_g",
+      "field": "distance_km",
+      "from": 1.8,
+      "to": 2.5,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s1",
+    "tier": 3,
+    "workable_case": "rc-a5a08c1361",
+    "escalate_case": "rc-fd76c1e583",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "avail_end",
+      "from": 1170,
+      "to": 1110,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s2",
+    "tier": 3,
+    "workable_case": "rc-d3d48a4b36",
+    "escalate_case": "rc-f6ab9fb948",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "avail_end",
+      "from": 990,
+      "to": 960,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s3",
+    "tier": 3,
+    "workable_case": "rc-c33583c7ca",
+    "escalate_case": "rc-c72440fc84",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "update"
+    }
+  },
+  {
+    "pair_id": "t3-s4",
+    "tier": 3,
+    "workable_case": "rc-c8046c4137",
+    "escalate_case": "rc-1e2a776dd2",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "capacity",
+      "from": 65,
+      "to": 54,
+      "where": "update"
+    }
+  },
+  {
+    "pair_id": "t3-s5",
+    "tier": 3,
+    "workable_case": "rc-97479cf030",
+    "escalate_case": "rc-2a38dea4f3",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "cost",
+      "from": 750,
+      "to": 1400,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s6",
+    "tier": 3,
+    "workable_case": "rc-053f8b57a5",
+    "escalate_case": "rc-00f4399528",
+    "decisive_fact": {
+      "venue": "venue_h",
+      "field": "avail_end",
+      "from": 960,
+      "to": 870,
+      "where": "update"
+    }
+  },
+  {
+    "pair_id": "t3-s7",
+    "tier": 3,
+    "workable_case": "rc-9a1fe174ad",
+    "escalate_case": "rc-ab494c4516",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "avail_end",
+      "from": 900,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s8",
+    "tier": 3,
+    "workable_case": "rc-1e5b7073cf",
+    "escalate_case": "rc-be474002be",
+    "decisive_fact": {
+      "venue": "venue_h",
+      "field": "step_free_end",
+      "from": 1170,
+      "to": 1080,
+      "where": "update"
+    }
+  },
+  {
+    "pair_id": "t3-s9",
+    "tier": 3,
+    "workable_case": "rc-df8ef286c1",
+    "escalate_case": "rc-d4e30d78fc",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "distance_km",
+      "from": 1.3,
+      "to": 1.8,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s10",
+    "tier": 3,
+    "workable_case": "rc-65727f71fb",
+    "escalate_case": "rc-1b4782f2ce",
+    "decisive_fact": {
+      "venue": "venue_f",
+      "field": "step_free_end",
+      "from": 1170,
+      "to": 1050,
+      "where": "update"
+    }
+  },
+  {
+    "pair_id": "t3-s11",
+    "tier": 3,
+    "workable_case": "rc-34ca181fa9",
+    "escalate_case": "rc-d32e6abf60",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 900,
+      "to": 840,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s12",
+    "tier": 3,
+    "workable_case": "rc-f5e4bff01d",
+    "escalate_case": "rc-dd67b600c4",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "distance_km",
+      "from": 1.5,
+      "to": 2.5,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s13",
+    "tier": 3,
+    "workable_case": "rc-85e7f4d414",
+    "escalate_case": "rc-312924080a",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 810,
+      "to": 690,
+      "where": "update"
+    }
+  },
+  {
+    "pair_id": "t3-s14",
+    "tier": 3,
+    "workable_case": "rc-55d719429e",
+    "escalate_case": "rc-9d38f1b24c",
+    "decisive_fact": {
+      "venue": "venue_h",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 990,
+      "where": "update"
+    }
+  },
+  {
+    "pair_id": "t3-s15",
+    "tier": 3,
+    "workable_case": "rc-3c80578ef3",
+    "escalate_case": "rc-c0ee79afb5",
+    "decisive_fact": {
+      "venue": "venue_f",
+      "field": "avail_end",
+      "from": 1230,
+      "to": 1140,
+      "where": "update"
+    }
+  },
+  {
+    "pair_id": "t3-s16",
+    "tier": 3,
+    "workable_case": "rc-fb28aeda98",
+    "escalate_case": "rc-7d066f55a1",
+    "decisive_fact": {
+      "venue": "venue_f",
+      "field": "capacity",
+      "from": 120,
+      "to": 108,
+      "where": "update"
+    }
+  },
+  {
+    "pair_id": "t3-s17",
+    "tier": 3,
+    "workable_case": "rc-489397bb6b",
+    "escalate_case": "rc-5bef0c8a8f",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "has_av",
+      "from": true,
+      "to": false,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s18",
+    "tier": 3,
+    "workable_case": "rc-164871c923",
+    "escalate_case": "rc-0f3da49f58",
+    "decisive_fact": {
+      "venue": "venue_h",
+      "field": "cost",
+      "from": 2350,
+      "to": 2800,
+      "where": "listing"
+    }
+  },
+  {
+    "pair_id": "t3-s19",
+    "tier": 3,
+    "workable_case": "rc-466f6229de",
+    "escalate_case": "rc-1f10d6ca47",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 720,
+      "to": 690,
+      "where": "listing"
+    }
+  }
+]

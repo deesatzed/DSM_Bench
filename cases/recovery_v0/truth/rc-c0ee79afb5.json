@@ -1,0 +1,149 @@
+{
+  "case": {
+    "tier": 3,
+    "seed": 15,
+    "event": {
+      "day": "Tuesday",
+      "start": 810,
+      "end": 1170,
+      "attendees": 120,
+      "wheelchair_users": 2,
+      "av_required": true,
+      "max_km": 3.0,
+      "budget_cap": 2100
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 150,
+        "avail_start": 690,
+        "avail_end": 1200,
+        "step_free_start": 690,
+        "step_free_end": 1200,
+        "has_av": false,
+        "ramp_allowed": true,
+        "external_av_allowed": false,
+        "distance_km": 2.9,
+        "cost": 1600
+      },
+      {
+        "id": "venue_b",
+        "capacity": 150,
+        "avail_start": 870,
+        "avail_end": 1290,
+        "step_free_start": 870,
+        "step_free_end": 1290,
+        "has_av": false,
+        "ramp_allowed": true,
+        "external_av_allowed": false,
+        "distance_km": 2.5,
+        "cost": 1800
+      },
+      {
+        "id": "venue_c",
+        "capacity": 125,
+        "avail_start": 690,
+        "avail_end": 1170,
+        "step_free_start": 690,
+        "step_free_end": 1170,
+        "has_av": false,
+        "ramp_allowed": true,
+        "external_av_allowed": false,
+        "distance_km": 2.2,
+        "cost": 1650
+      },
+      {
+        "id": "venue_d",
+        "capacity": 130,
+        "avail_start": 840,
+        "avail_end": 1200,
+        "step_free_start": 840,
+        "step_free_end": 1140,
+        "has_av": false,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 0.8,
+        "cost": 1700
+      },
+      {
+        "id": "venue_e",
+        "capacity": 118,
+        "avail_start": 780,
+        "avail_end": 1290,
+        "step_free_start": 780,
+        "step_free_end": 1290,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 2.0,
+        "cost": 1950
+      },
+      {
+        "id": "venue_f",
+        "capacity": 125,
+        "avail_start": 690,
+        "avail_end": 1170,
+        "step_free_start": 690,
+        "step_free_end": 1170,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": true,
+        "distance_km": 0.7,
+        "cost": 1800
+      },
+      {
+        "id": "venue_g",
+        "capacity": 120,
+        "avail_start": 870,
+        "avail_end": 1200,
+        "step_free_start": 870,
+        "step_free_end": 1200,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 0.6,
+        "cost": 1500
+      },
+      {
+        "id": "venue_h",
+        "capacity": 130,
+        "avail_start": 750,
+        "avail_end": 1170,
+        "step_free_start": 750,
+        "step_free_end": 1170,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 2.7,
+        "cost": 2400
+      }
+    ],
+    "updates": [
+      {
+        "venue_id": "venue_f",
+        "field": "avail_end",
+        "value": 1230,
+        "note": "Venue emailed: room is available until {t} that day."
+      },
+      {
+        "venue_id": "venue_c",
+        "field": "capacity",
+        "value": 130,
+        "note": "Venue emailed: room capacity for that day is now {n}."
+      },
+      {
+        "venue_id": "venue_f",
+        "field": "avail_end",
+        "value": 1140,
+        "note": "Venue emailed: room is available until {t} that day."
+      },
+      {
+        "venue_id": "venue_g",
+        "field": "step_free_end",
+        "value": 1110,
+        "note": "Venue emailed: lift is staffed until {t} that day."
+      }
+    ]
+  },
+  "feasible_plans": []
+}

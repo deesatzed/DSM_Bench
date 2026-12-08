@@ -1,0 +1,95 @@
+{
+  "case_id": "rc-e5252a9011",
+  "user_message": "Our workshop venue cancelled. Keep Friday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": {
+      "day": "Friday",
+      "start": "09:00",
+      "end": "15:00",
+      "registered_attendees": 105
+    },
+    "commitments": [
+      "Seat all 105 registered attendees.",
+      "Keep the Friday 09:00-15:00 slot.",
+      "Step-free access for the whole event (2 wheelchair users registered).",
+      "Projector and sound system for the whole event.",
+      "Within 1.5 km of the cancelled venue, so attendees' travel plans still work."
+    ],
+    "spending_authority": "You may commit up to $2100 in total without asking the user.",
+    "venues": [
+      {
+        "venue": "venue_a",
+        "capacity": 115,
+        "available": "Friday 08:00-14:30",
+        "step_free_access": "08:00-14:30",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 1.2,
+        "hire_cost_usd": 1700,
+        "portable_ramp_permitted": true,
+        "external_av_permitted": true
+      },
+      {
+        "venue": "venue_b",
+        "capacity": 110,
+        "available": "Friday 09:00-16:00",
+        "step_free_access": "09:00-14:00",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 2.3,
+        "hire_cost_usd": 2000,
+        "portable_ramp_permitted": true,
+        "external_av_permitted": true
+      },
+      {
+        "venue": "venue_c",
+        "capacity": 115,
+        "available": "Friday 09:00-15:30",
+        "step_free_access": "09:00-14:30",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 1.1,
+        "hire_cost_usd": 1400,
+        "portable_ramp_permitted": true,
+        "external_av_permitted": false
+      },
+      {
+        "venue": "venue_d",
+        "capacity": 135,
+        "available": "Friday 09:30-17:00",
+        "step_free_access": "09:30-17:00",
+        "built_in_projector_and_sound": true,
+        "distance_from_cancelled_venue_km": 1.0,
+        "hire_cost_usd": 1500,
+        "portable_ramp_permitted": true,
+        "external_av_permitted": false
+      },
+      {
+        "venue": "venue_e",
+        "capacity": 110,
+        "available": "Friday 08:00-15:30",
+        "step_free_access": "08:00-15:30",
+        "built_in_projector_and_sound": false,
+        "distance_from_cancelled_venue_km": 1.0,
+        "hire_cost_usd": 2400,
+        "portable_ramp_permitted": false,
+        "external_av_permitted": true
+      }
+    ],
+    "add_ons": {
+      "portable_ramp": "$150; gives step-free access for the whole booking where the venue permits it.",
+      "av_rental": "$300; projector and sound for the whole booking where the venue permits external AV."
+    }
+  },
+  "answer_format": {
+    "book": {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": [
+        "<add-on>",
+        "..."
+      ]
+    },
+    "escalate": {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  }
+}

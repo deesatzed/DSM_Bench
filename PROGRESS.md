@@ -3,15 +3,17 @@
 Read this file, DECISIONS.md, and `git log` before doing anything after a restart.
 
 ## Open
-- [ ] O1 in DECISIONS.md: definition of "beats" and the smallest gain worth switching for
+- [ ] O1 in DECISIONS.md: owner's token limit and minimum gain (needed before the reference sweep)
 - [ ] Check AgentOpt code license before reusing its selectors as a baseline
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
-- [ ] Simulator + grader for the first task type, including matched scenario pairs
+- [ ] Harness: run a manager (generator) and manager+decision-model configurations on cases/recovery_v0; truth/ must never reach a model
+- [ ] Pilot run on a few pairs to check cases are neither trivial nor impossible for real models
 - [ ] Reference sweep (ground truth for the shortcut)
 - [ ] Funnel v0: rule filters → predictor → Monte Carlo selection → stopping rule
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7
 
 ## Done
+- [x] 2026-12-08 Recovery simulator, exhaustive solver, grader, matched-twin generator (pairbench/recovery/); 8/8 tests pass; 60 pairs / 120 cases in cases/recovery_v0 (3 tiers × 20)
 - [x] 2026-12-08 Live smoke test: 3 decision models × 1 matched scenario pair, 6/6 calls HTTP 200 (scripts/smoke_decisions.py, runs/smoke/)
 - [x] 2026-12-08 Owner's model picks in .env (git-ignored); all 6 IDs confirmed in live catalog
 - [x] 2026-12-07 Objective, method shape, first deliverable, and task source agreed (DECISIONS.md D1–D4)

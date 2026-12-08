@@ -44,13 +44,27 @@ configurations?
 Our own simulated task types first, because the ground truth is known.
 Developers bringing their own test cases come later.
 
+## D5. Success measure (agreed 2026-12-08)
+
+Primary score is the matched-pair success rate: a pair counts only when both twin
+cases are answered correctly. A configuration is eligible only within a token limit
+the owner sets. It "beats" the current setup only by at least a minimum gain the
+owner sets. Both numbers are still unset; they must be set before the reference
+sweep (see Open).
+
+## D6. First task type: disrupted-plan recovery (agreed 2026-12-08)
+
+## D7. Baseline to beat: AgentOpt selectors (agreed 2026-12-08)
+
+Matrix UCB-E and Arm Elimination (PRIOR_ART.md). Our funnel must find the reference
+winner with fewer evaluations.
+
+## Model picks (2026-12-08, owner's, in git-ignored `.env`)
+
+- Decision: liquid/d1.3-ultra, microsoft/microsoft-decision-1.1, google/gemini-decision-1
+- Generators: z-ai/glm-5.4, amazon/ergo-1.0, google/gemini-4-hydrogen
+
 ## Open (need the owner's input)
 
-- O1. What "beats the current setup" means: success rate alone, or success rate
-  under a token/speed cap; and the smallest gain worth switching for.
-- O2. RESOLVED 2026-12-08: owner's picks are in `.env` (git-ignored).
-  Decision: liquid/d1.3-ultra, microsoft/microsoft-decision-1.1, google/gemini-decision-1.
-  Generators: z-ai/glm-5.4, amazon/ergo-1.0, google/gemini-4-hydrogen.
-- O3. First task type. Recommended: disrupted-plan recovery.
-- O4. Baseline selector to beat. Recommended: AgentOpt's Matrix UCB-E / Arm
-  Elimination (see PRIOR_ART.md).
+- O1. The token limit and the minimum gain worth switching for (D5). Needed before
+  the reference sweep.
