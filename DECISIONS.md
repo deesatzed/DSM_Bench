@@ -47,10 +47,15 @@ Developers bringing their own test cases come later.
 ## D5. Success measure (agreed 2026-12-08)
 
 Primary score is the matched-pair success rate: a pair counts only when both twin
-cases are answered correctly. A configuration is eligible only within a token limit
-the owner sets. It "beats" the current setup only by at least a minimum gain the
-owner sets. Both numbers are still unset; they must be set before the reference
-sweep (see Open).
+cases are answered correctly.
+
+Token limit and minimum gain (owner, 2026-12-08):
+- In our experiments there is no real limit. Provisional caps exist only to stop
+  runaway calls; they are labelled in the code and raised when an experiment needs it.
+- Every run records actual tokens, cost and time, so any limit can be applied afterwards.
+- In the product, the token or cost limit and the minimum gain worth switching for
+  are inputs each developer gives per task. They depend on the task and on model prices.
+  Results are reported across a range of thresholds rather than one fixed value.
 
 ## D6. First task type: disrupted-plan recovery (agreed 2026-12-08)
 
@@ -66,5 +71,4 @@ winner with fewer evaluations.
 
 ## Open (need the owner's input)
 
-- O1. The token limit and the minimum gain worth switching for (D5). Needed before
-  the reference sweep.
+- None at the moment.

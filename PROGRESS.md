@@ -3,7 +3,6 @@
 Read this file, DECISIONS.md, and `git log` before doing anything after a restart.
 
 ## Open
-- [ ] O1 in DECISIONS.md: owner's token limit and minimum gain (needed before the reference sweep)
 - [ ] Check AgentOpt code license before reusing its selectors as a baseline
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
 - [ ] Harness: run a manager (generator) and manager+decision-model configurations on cases/recovery_v0; truth/ must never reach a model
@@ -13,6 +12,7 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7
 
 ## Done
+- [x] 2026-12-08 Limits decided: provisional caps only in experiments; developer-supplied in product (DECISIONS.md D5)
 - [x] 2026-12-08 Recovery simulator, exhaustive solver, grader, matched-twin generator (pairbench/recovery/); 8/8 tests pass; 60 pairs / 120 cases in cases/recovery_v0 (3 tiers × 20)
 - [x] 2026-12-08 Live smoke test: 3 decision models × 1 matched scenario pair, 6/6 calls HTTP 200 (scripts/smoke_decisions.py, runs/smoke/)
 - [x] 2026-12-08 Owner's model picks in .env (git-ignored); all 6 IDs confirmed in live catalog
