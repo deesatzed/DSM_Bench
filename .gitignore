@@ -1,0 +1,7 @@
+.env
+*.env
+secrets/
+__pycache__/
+.venv/
+runs/raw/
+.DS_Store

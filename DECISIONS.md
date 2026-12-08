@@ -1,0 +1,55 @@
+# PairBench — decisions
+
+Decisions the owner has made. Changing any of these needs the owner's approval.
+Brainstorm notes (`pretask.md`, `pretht.md`) are background only, not a spec.
+
+## D1. Objective (agreed 2026-12-07)
+
+> Given a task type and a developer's current model setup, recommend the few
+> generator + decision-model configurations most likely to beat it, and how many
+> decision agents per role are worth paying for. Run only a small fraction of all
+> combinations, then confirm the recommendation by testing it.
+
+The benchmark is not the product. Benchmark runs are the data that trains the
+recommender and proves it works.
+
+Why: new generative and decision models arrive weekly (OpenRouter on 2026-12-07:
+472 text-output models, 48 decision models). Developers keep their current
+combination and swap one or two models, so they never explore the full range.
+
+## D2. Method shape (agreed 2026-12-07)
+
+A funnel, cheapest stage first:
+1. Rule filters: context window too small for the evidence, unsupported input type,
+   over price/speed cap, unpinnable `~latest` alias. Each exclusion records a reason.
+2. Learned predictor: a predicted score *range* for each surviving configuration,
+   from model metadata plus all earlier runs.
+3. Monte Carlo selection: sample plausible outcomes, estimate each configuration's
+   probability of beating the developer's current setup, test the most promising
+   or most informative.
+4. Run, update, repeat. Stop when the estimated chance that any untested
+   configuration beats the current one by the chosen margin is below a threshold.
+5. Elbow prediction: measure 1, 2, 3 decision agents, measure how much their errors
+   overlap, fit the curve, and predict where adding agents stops helping. To be
+   tested; may not hold when agents have different roles.
+
+## D3. First deliverable (agreed 2026-12-07)
+
+A one-time proof that the shortcut works, on one task type: does the funnel find
+the same winner as a much larger reference sweep while running far fewer
+configurations?
+
+## D4. Tasks come from us first (agreed 2026-12-07)
+
+Our own simulated task types first, because the ground truth is known.
+Developers bringing their own test cases come later.
+
+## Open (need the owner's input)
+
+- O1. What "beats the current setup" means: success rate alone, or success rate
+  under a token/speed cap; and the smallest gain worth switching for.
+- O2. Generator model(s) and decision models for the reference sweep (owner picks
+  IDs from the live OpenRouter list).
+- O3. First task type. Recommended: disrupted-plan recovery.
+- O4. Baseline selector to beat. Recommended: AgentOpt's Matrix UCB-E / Arm
+  Elimination (see PRIOR_ART.md).
