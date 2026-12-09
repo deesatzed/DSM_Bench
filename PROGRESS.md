@@ -7,7 +7,7 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
 - [ ] Task at ceiling for the 4 probe generators. Owner: both directions approved. Structural cases built (cases/stress_v2: add-ons, linked second room, budget interactions; 40 pairs) — not yet run
-- [ ] Owner to pick generators from MODEL_SCREEN.md (203 of 236 sub-\$5 models work in the harness; 66 got the test pair right), then set key limit
+- [ ] Owner to pick generators from MODEL_SCREEN.md (203 of 236 sub-$5 models work in the harness; 66 got the test pair right), then set key limit
 - [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
 - [ ] Owner blind check (D10) of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json
