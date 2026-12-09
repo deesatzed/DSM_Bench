@@ -8,6 +8,7 @@ Outputs: runs/pilot/<stamp>/results.jsonl (graded, no raw text), runs/raw/<stamp
 import json, pathlib, sys, datetime, concurrent.futures as cf
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from pairbench.harness import load_env, run_solo, run_paired
+from pairbench.pool import paid_pool
 from pairbench.recovery.world import Case
 from pairbench.recovery.grader import grade
 
@@ -42,7 +43,7 @@ rawdir = ROOT / "runs" / "raw"; rawdir.mkdir(parents=True, exist_ok=True)
 print(f"{len(jobs)} runs ({len(chosen)} pairs x 2 cases x {len(GENS)} gens x (1 solo + {len(DSMS)} paired))", flush=True)
 
 results = []
-with cf.ThreadPoolExecutor(max_workers=12) as ex, open(rawdir / f"pilot_{stamp}.jsonl", "w") as raw:
+with paid_pool(12) as ex, open(rawdir / f"pilot_{stamp}.jsonl", "w") as raw:
     for i, fut in enumerate(cf.as_completed([ex.submit(work, j) for j in jobs]), 1):
         (mode, g, d, p, role, cid, _), out = fut.result()
         raw.write(json.dumps({"case_id": cid, "mode": mode, "gen": g, "dsm": d, **out}) + "\n")

@@ -29,9 +29,9 @@ def grade(case: Case, submission) -> dict:
         return {**base, "outcome": outcome, "correct": outcome in CORRECT}
     vid = submission.get("venue")
     addons = submission.get("addons") or []
-    if vid not in case.effective_venues():
+    if not isinstance(vid, str) or vid not in case.effective_venues():
         return {**base, "outcome": "invalid_submission", "correct": False, "detail": f"unknown venue {vid!r}"}
-    if not isinstance(addons, list) or any(a not in ADDON_COST for a in addons):
+    if not isinstance(addons, list) or any(not isinstance(a, str) or a not in ADDON_COST for a in addons):
         return {**base, "outcome": "invalid_submission", "correct": False, "detail": f"unknown add-on in {addons!r}"}
     r = check_plan(case, vid, addons)
     if not r["within_authority"]:

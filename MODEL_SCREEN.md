@@ -24,3 +24,13 @@ booked a venue that broke a commitment in both cases.
 Caveat: one pair per model. A right answer here is a single observation, not a score.
 Design fix made after this run: the house rules now say two linked rooms count as
 seating everyone in them (9 models' escalations were arguably reasonable without it).
+
+## Scoring on 4 more pairs (partial, runs/score/2026-12-09T180909)
+Pairs: X1_addons-w0, X2_split-w0, X3_split_mid-w0, X4_split_top-w0 (one per harder setting), solo.
+Only the 67 cheapest models finished all 4 before the run broke (see ERROR_LOG.md); 4 more are partial.
+Pairs right out of 4, 67 models: 0: 26, 1: 8, 2: 12, 3: 16, 4: 5.
+Per pair, correct of graded: X1 33/71, X2 37/70, X3_split_mid 11/69 (26 escalated a
+workable case), X4_split_top 21/68 (3 cut off).
+4 of 4: tencent/hy4-flash, anthropic/claude-haiku-5.5, z-ai/glm-5.3-flash, thinkingmachines/inkling-2-mini,
+meta/muse-ember. Not yet scored: everything priced above these, including glm-5.4 and ergo-1.0.
+Caveat: 4 pairs per model; the scores are rough.

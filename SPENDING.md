@@ -47,3 +47,9 @@ in flight when the first key ran out.
 - Screen new settings with 5 pairs instead of 10, then expand only where models differ.
 - Cap reasoning (OpenRouter `reasoning.effort`). This changes what is being measured,
   so it would be a deliberate experiment setting, not a silent default.
+
+## 2026-12-09 evening: model scoring run (score_models.py)
+- Key limit 16. Usage before: 9.946. After: 16.393 (over the limit by in-flight calls).
+- Recorded: smoke 0.010; scoring 0.484 (563 answered calls, 67 models complete on 4 pairs).
+- Lost: about 5.95 on calls that ran after a grader crash and were never recorded (see ERROR_LOG.md).
+  Fixed so a crash now cancels queued calls.

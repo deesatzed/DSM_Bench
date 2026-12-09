@@ -21,3 +21,19 @@ Format: date, error, cause, fix.
 - Fix: the runner now records any non-200 call as "not run" (never graded), stops at the
   first key-limit refusal, and can `--resume` from an earlier results file, keeping the
   completed calls. Raising the key's limit is the owner's call.
+
+## 2026-12-09 — score_models.py crashed mid-run (TypeError: unhashable type: 'dict')
+- Error: grader crashed after 572 of 1552 calls when openai/gpt-4o-mini-2024-07-18 returned add-ons as
+  objects (`[{"name": "av_rental", "price": 300}]`) instead of names. The whole run stopped.
+- Cause: `grade()` assumed add-ons and venue were strings.
+- Fix: non-string venue or add-on now grades as invalid_submission (test added in tests/test_recovery.py);
+  score_models.py gained `--resume` so the 563 paid, answered calls were re-graded, not re-bought;
+  raw file is now line-buffered so a crash loses nothing.
+- Second, costlier effect (found when the resumed run hit the key limit on its first call): after the
+  crash, `with ThreadPoolExecutor()` waited for all ~980 queued calls to finish before exiting. They ran
+  and were billed but nothing recorded them, and the --max-cost check never ran. Key usage went from
+  9.946 to 16.393 (limit 16); recorded calls account for 0.494 of that (smoke 0.010 + 0.484). About 5.95
+  was spent on replies that were discarded. Evidence: 30 minutes into the run the raw file stood at 572
+  lines while the process was still running.
+- Fix: pairbench/pool.py `paid_pool` cancels all queued jobs on any exception (only in-flight calls,
+  at most the worker count, still finish). All five runners use it. tests/test_pool.py checks both paths.

@@ -9,6 +9,7 @@ A refused or failed call is recorded as not run; its items are not scored.
 import json, pathlib, random, sys, datetime, concurrent.futures as cf
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from pairbench.harness import load_env, decide, MAX_QUESTIONS
+from pairbench.pool import paid_pool
 from pairbench.recovery.world import Case
 from pairbench.roles import quiz_items, score
 
@@ -46,7 +47,7 @@ def work(job):
 
 
 rows, refused, stopped = [], 0, False
-with cf.ThreadPoolExecutor(max_workers=12) as ex, open(rawdir / f"roles_{stamp}.jsonl", "w") as raw:
+with paid_pool(12) as ex, open(rawdir / f"roles_{stamp}.jsonl", "w") as raw:
     futs = [ex.submit(work, j) for j in jobs]
     for k, fut in enumerate(cf.as_completed(futs), 1):
         if fut.cancelled():

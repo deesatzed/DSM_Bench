@@ -13,6 +13,7 @@ Outputs: runs/<case_set>/<stamp>/results.jsonl ; raw model text in runs/raw/<cas
 import json, pathlib, sys, datetime, concurrent.futures as cf
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from pairbench.harness import load_env, run_solo
+from pairbench.pool import paid_pool
 from pairbench.recovery.world import Case
 from pairbench.recovery.grader import grade
 
@@ -56,7 +57,7 @@ def work(job):
 
 
 results, refused, stopped, spent = list(kept), 0, False, 0.0
-with cf.ThreadPoolExecutor(max_workers=16) as ex, open(rawdir / f"{SET}_{stamp}.jsonl", "w") as raw:
+with paid_pool(16) as ex, open(rawdir / f"{SET}_{stamp}.jsonl", "w") as raw:
     futs = [ex.submit(work, j) for j in jobs]
     for i, fut in enumerate(cf.as_completed(futs), 1):
         if fut.cancelled():

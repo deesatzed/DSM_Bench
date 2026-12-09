@@ -15,6 +15,7 @@ Usage: python3 scripts/screen_models.py <models.json> <case_set> <pair_id> [--ma
 import json, pathlib, sys, datetime, concurrent.futures as cf
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from pairbench.harness import load_env, run_solo
+from pairbench.pool import paid_pool
 from pairbench.recovery.world import Case
 from pairbench.recovery.grader import grade
 
@@ -53,7 +54,7 @@ def work(job):
 
 calls, spent, stopped = {}, 0.0, False
 jobs = [(m, r) for _, _, m in models for r in ("workable_case", "escalate_case")]
-with cf.ThreadPoolExecutor(max_workers=16) as ex, open(rawdir / f"screen_{stamp}.jsonl", "w") as raw:
+with paid_pool(16) as ex, open(rawdir / f"screen_{stamp}.jsonl", "w") as raw:
     futs = [ex.submit(work, j) for j in jobs]
     for fut in cf.as_completed(futs):
         if fut.cancelled():
