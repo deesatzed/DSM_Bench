@@ -6,9 +6,10 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Check AgentOpt code license before reusing its selectors as a baseline
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
-- [ ] Stress ladder: find where accuracy drops (scale, stacked components, many joint facts) — proposed, awaiting owner
-- [ ] Fix boundary ambiguity: 'out by' value equal to event end (DIFFICULTY_DESIGN.md result section)
-- [ ] Owner/partner blind check of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json
+- [ ] Stress ladder: approved (D9); 160 pairs built (cases/stress_v1). Run 1 stopped at the API key's $14 limit: 318 of 1280 calls ran (settings S0, V10, V30, D20). BLOCKED on owner raising the key limit; then `python3 scripts/run_probes.py stress_v1 --resume runs/stress_v1/2026-12-09T083931/results.jsonl`
+- [ ] Sarcasm templates read as conditions ('if evening ends at four'): grok treated one as unconfirmed. Reword or add to owner's blind check
+- [ ] Role experiment (D12): design drafted in ROLES_DESIGN.md, awaiting owner review
+- [ ] Owner blind check (D10) of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json
 - [ ] Batch 2 components (A6, A8, A10, B3, B4, B5, B7, C1, C2, C3, C5, C6, C7)
 - [ ] Decide the roles for decision agents 2-7 (needed before any elbow measurement)
 - [ ] Reference sweep (ground truth for the shortcut)
@@ -16,6 +17,8 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7
 
 ## Done
+- [x] 2026-12-09 Boundary ambiguity fixed in stress rules: 'available until T' covers an event ending at T
+- [x] 2026-12-09 Runner: refused calls are not graded; stops at key limit; --resume (ERROR_LOG.md)
 - [x] 2026-12-08 Batch 1 probes: 959/960 correct across 4 models; isolated components are not hard (runs/probes/)
 - [x] 2026-12-08 Batch 1 difficulty components (12) as hand-written templates: pairbench/recovery/prose.py; probes_v1 = 120 pairs on the same 10 worlds per component; 11/11 tests pass
 - [x] 2026-12-08 Harness (pairbench/harness.py): solo and paired (generator writes questions -> decision model -> generator decides); truth never sent
