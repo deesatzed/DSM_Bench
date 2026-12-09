@@ -1,0 +1,255 @@
+{
+  "case": {
+    "tier": 0,
+    "seed": 3,
+    "event": {
+      "day": "Tuesday",
+      "start": 750,
+      "end": 990,
+      "attendees": 30,
+      "wheelchair_users": 1,
+      "av_required": true,
+      "max_km": 1.5,
+      "budget_cap": 1400
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 40,
+        "avail_start": 690,
+        "avail_end": 1110,
+        "step_free_start": 690,
+        "step_free_end": 900,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": true,
+        "distance_km": 1.4,
+        "cost": 1700,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false
+      },
+      {
+        "id": "venue_b",
+        "capacity": 28,
+        "avail_start": 720,
+        "avail_end": 990,
+        "step_free_start": 720,
+        "step_free_end": 990,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 0.6,
+        "cost": 800,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false
+      },
+      {
+        "id": "venue_c",
+        "capacity": 29,
+        "avail_start": 750,
+        "avail_end": 1050,
+        "step_free_start": 750,
+        "step_free_end": 1050,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 0.3,
+        "cost": 1000,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false
+      },
+      {
+        "id": "venue_d",
+        "capacity": 10,
+        "avail_start": 690,
+        "avail_end": 1020,
+        "step_free_start": 690,
+        "step_free_end": 1020,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": true,
+        "distance_km": 0.8,
+        "cost": 1250,
+        "unconfirmed": [],
+        "second_capacity": 30,
+        "room_link_allowed": false
+      },
+      {
+        "id": "venue_e",
+        "capacity": 40,
+        "avail_start": 720,
+        "avail_end": 1020,
+        "step_free_start": 720,
+        "step_free_end": 1020,
+        "has_av": false,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 0.3,
+        "cost": 650,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false
+      },
+      {
+        "id": "venue_f",
+        "capacity": 15,
+        "avail_start": 630,
+        "avail_end": 1050,
+        "step_free_start": 630,
+        "step_free_end": 1050,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 0.5,
+        "cost": 1250,
+        "unconfirmed": [],
+        "second_capacity": 20,
+        "room_link_allowed": true
+      },
+      {
+        "id": "venue_g",
+        "capacity": 40,
+        "avail_start": 810,
+        "avail_end": 1110,
+        "step_free_start": 810,
+        "step_free_end": 1110,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": false,
+        "distance_km": 0.4,
+        "cost": 1350,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false
+      },
+      {
+        "id": "venue_h",
+        "capacity": 40,
+        "avail_start": 750,
+        "avail_end": 1020,
+        "step_free_start": 750,
+        "step_free_end": 900,
+        "has_av": false,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 0.6,
+        "cost": 800,
+        "unconfirmed": [],
+        "second_capacity": 40,
+        "room_link_allowed": false
+      },
+      {
+        "id": "venue_i",
+        "capacity": 40,
+        "avail_start": 750,
+        "avail_end": 1020,
+        "step_free_start": 750,
+        "step_free_end": 1020,
+        "has_av": false,
+        "ramp_allowed": true,
+        "external_av_allowed": false,
+        "distance_km": 0.6,
+        "cost": 950,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false
+      },
+      {
+        "id": "venue_j",
+        "capacity": 20,
+        "avail_start": 630,
+        "avail_end": 1020,
+        "step_free_start": 630,
+        "step_free_end": 930,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": true,
+        "distance_km": 0.6,
+        "cost": 1150,
+        "unconfirmed": [],
+        "second_capacity": 5,
+        "room_link_allowed": true
+      },
+      {
+        "id": "venue_k",
+        "capacity": 60,
+        "avail_start": 630,
+        "avail_end": 990,
+        "step_free_start": 630,
+        "step_free_end": 930,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": true,
+        "distance_km": 0.5,
+        "cost": 1300,
+        "unconfirmed": [],
+        "second_capacity": 15,
+        "room_link_allowed": false
+      },
+      {
+        "id": "venue_l",
+        "capacity": 60,
+        "avail_start": 720,
+        "avail_end": 1020,
+        "step_free_start": 720,
+        "step_free_end": 1020,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 3.5,
+        "cost": 950,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false
+      }
+    ],
+    "updates": []
+  },
+  "setting": "X3_split_mid",
+  "plan": {
+    "slots": [
+      {
+        "venue": "venue_e",
+        "field": "step_free_end",
+        "component": "C4_correction_chain",
+        "role": "deciding",
+        "params": {}
+      },
+      {
+        "venue": "venue_c",
+        "field": "step_free_end",
+        "component": "C4_correction_chain",
+        "role": "echo",
+        "params": {}
+      },
+      {
+        "venue": "venue_j",
+        "field": "capacity",
+        "component": "A2_formats",
+        "role": "stacked",
+        "params": {}
+      },
+      {
+        "venue": "venue_d",
+        "field": "capacity",
+        "component": "A7_slang",
+        "role": "stacked",
+        "params": {}
+      }
+    ],
+    "distractors": 20,
+    "planted": null,
+    "addons": true
+  },
+  "feasible_plans": [
+    [
+      "venue_e",
+      [
+        "av_rental"
+      ]
+    ]
+  ]
+}

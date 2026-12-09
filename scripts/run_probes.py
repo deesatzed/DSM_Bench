@@ -1,9 +1,11 @@
 """Run a case set solo on the probe models (GEN_MODEL_* + PROBE_MODEL_* in .env).
 
 Only public case files are sent. Grading uses truth files after each run completes.
-Usage: python3 scripts/run_probes.py [case_set] [max_pairs_per_group] [--resume <earlier results.jsonl>]
+Usage: python3 scripts/run_probes.py [case_set] [max_pairs_per_group] [--resume <earlier results.jsonl>] [--max-cost X]
   case_set defaults to probes_v1; groups are components (probes) or settings (stress).
   --resume keeps the earlier run's completed calls (HTTP 200) and runs only the rest.
+  --max-cost stops the run once the cost OpenRouter reports for this run reaches X (calls already
+  in flight finish, so the total can go slightly over). Resume later to finish.
 A call refused by the API (any non-200) is recorded as not run, never graded as a wrong answer.
 The run stops at the first "key limit exceeded" refusal.
 Outputs: runs/<case_set>/<stamp>/results.jsonl ; raw model text in runs/raw/<case_set>_<stamp>.jsonl
@@ -16,7 +18,9 @@ from pairbench.recovery.grader import grade
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 args = sys.argv[1:]
-resume = None
+resume, max_cost = None, None
+if "--max-cost" in args:
+    i = args.index("--max-cost"); max_cost = float(args[i + 1]); del args[i:i + 2]
 if "--resume" in args:
     i = args.index("--resume"); resume = pathlib.Path(args[i + 1]); del args[i:i + 2]
 SET = args[0] if args else "probes_v1"
@@ -51,14 +55,22 @@ def work(job):
     return job, run_solo(KEY, m, public)
 
 
-results, refused, stopped = list(kept), 0, False
+results, refused, stopped, spent = list(kept), 0, False, 0.0
 with cf.ThreadPoolExecutor(max_workers=16) as ex, open(rawdir / f"{SET}_{stamp}.jsonl", "w") as raw:
     futs = [ex.submit(work, j) for j in jobs]
     for i, fut in enumerate(cf.as_completed(futs), 1):
+        if fut.cancelled():
+            continue
         (m, p, role), out = fut.result()
         cid = p[role]
         raw.write(json.dumps({"case_id": cid, "model": m, **out}) + "\n")
         c = out["calls"][0]; u = c.get("usage") or {}
+        spent += u.get("cost", 0) or 0
+        if max_cost is not None and spent >= max_cost and not stopped:
+            stopped = True
+            print(f"STOPPING: reported cost {spent:.3f} reached --max-cost {max_cost}", flush=True)
+            for f in futs:
+                f.cancel()
         if c["http"] != 200:                      # not run: never graded as a wrong answer
             refused += 1
             if "Key limit exceeded" in json.dumps(c.get("error")) and not stopped:
@@ -81,4 +93,5 @@ with cf.ThreadPoolExecutor(max_workers=16) as ex, open(rawdir / f"{SET}_{stamp}.
 
 (outdir / "results.jsonl").write_text("\n".join(json.dumps(r) for r in results) + "\n")
 missing = len(jobs) - (len(results) - len(kept))
-print(f"saved {outdir / 'results.jsonl'}: {len(results)} graded calls; {missing} not run ({refused} refused by the API)")
+print(f"saved {outdir / 'results.jsonl'}: {len(results)} graded calls; {missing} not run ({refused} refused by the API); "
+      f"reported cost this run {spent:.3f}")

@@ -6,8 +6,9 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Check AgentOpt code license before reusing its selectors as a baseline
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
-- [ ] Task is at ceiling for the 4 probe generators (stress ladder). Owner to choose: add weaker/cheaper generators, and/or build structurally harder cases (C5 combined plans, add-on/budget interactions)
-- [ ] Sarcasm templates read as conditions ('if evening ends at four'): grok treated one as unconfirmed. Reword or add to owner's blind check
+- [ ] Task at ceiling for the 4 probe generators. Owner: both directions approved. Structural cases built (cases/stress_v2: add-ons, linked second room, budget interactions; 40 pairs) — not yet run
+- [ ] Owner to review SPENDING.md, then set key limit and pick 2-3 cheaper generators (IDs)
+- [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
 - [ ] Owner blind check (D10) of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json
 - [ ] Batch 2 components (A6, A8, A10, B3, B4, B5, B7, C1, C2, C3, C5, C6, C7)
@@ -17,6 +18,8 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7
 
 ## Done
+- [x] 2026-12-09 Spending log (SPENDING.md); --max-cost stop on runner; cancelled-call crash fixed in both runners
+- [x] 2026-12-09 Sarcasm and 'outta there by' templates reworded (ambiguous in stress_v1)
 - [x] 2026-12-09 Stress ladder: 1280/1280 calls ran; pairs correct /160: ergo 160, gemini 160, grok 157, glm 154; hardest setting 10/10 for all (DIFFICULTY_DESIGN.md)
 - [x] 2026-12-09 Boundary ambiguity fixed in stress rules: 'available until T' covers an event ending at T
 - [x] 2026-12-09 Runner: refused calls are not graded; stops at key limit; --resume (ERROR_LOG.md)

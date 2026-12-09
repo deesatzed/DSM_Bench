@@ -81,6 +81,8 @@ def quiz_items(case: Case, plan: dict, rng: random.Random, max_venues: int = 4) 
                                    "criteria": {o: SKEPTIC_TEXT[o] for o in options}}})
     for s in plan["slots"]:
         vid, f = s["venue"], s["field"]
+        if f not in FIELD_TEXT:            # facts with no styled wording (e.g. has_av) get no R2 item
+            continue
         v = case.effective_venues()[vid]
         if f in v.unconfirmed:
             truth = "not_confirmed"

@@ -23,7 +23,7 @@ def comparable(pub):
 
 class Stress(unittest.TestCase):
     def test_every_setting_pair(self):
-        for setting in ms.SETTINGS:
+        for setting in ms.ALL:
             for k in range(3):
                 with self.subTest(setting=setting, k=k):
                     base, twin, fact, plan, seed = ms.build_pair(setting, k)
@@ -88,3 +88,27 @@ class Stress(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Structural(unittest.TestCase):
+    def test_linked_room_rules(self):
+        from pairbench.recovery.world import Case, Event, Venue
+        ev = Event("Monday", 600, 840, 50, 0, False, None, 2000)
+        v = Venue("venue_a", 40, 540, 900, 540, 900, True, False, False, 1.0, 1700,
+                  second_capacity=10, room_link_allowed=True)
+        c = Case(0, 0, ev, [v])
+        self.assertIn("seating", check_plan(c, "venue_a", [])["broken"])
+        self.assertEqual(check_plan(c, "venue_a", ["room_link"])["broken"], [])
+        self.assertTrue(check_plan(c, "venue_a", ["room_link"])["within_authority"])    # 1700 + 250 = 1950 <= 2000
+        v.cost = 1800
+        self.assertFalse(check_plan(c, "venue_a", ["room_link"])["within_authority"])   # 1800 + 250 = 2050 > 2000
+        v.room_link_allowed = False
+        self.assertIn("addon_not_permitted", check_plan(c, "venue_a", ["room_link"])["broken"])
+
+    def test_some_v2_winners_need_an_addon(self):
+        need = 0
+        for setting in ms.SETTINGS_V2:
+            for k in range(5):
+                base = ms.build_pair(setting, k)[0]
+                need += bool(feasible_plans(base)[0][1])
+        self.assertGreater(need, 3)

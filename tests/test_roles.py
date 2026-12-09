@@ -16,7 +16,7 @@ class Roles(unittest.TestCase):
 
     def test_items_are_well_formed_and_balanced(self):
         truths = collections.Counter()
-        for setting in ms.SETTINGS:
+        for setting in ms.ALL:
             base, twin, fact, plan, seed = ms.build_pair(setting, 1)
             for case in (base, twin):
                 for it in quiz_items(case, plan, random.Random(0)):

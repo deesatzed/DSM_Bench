@@ -49,6 +49,8 @@ rows, refused, stopped = [], 0, False
 with cf.ThreadPoolExecutor(max_workers=12) as ex, open(rawdir / f"roles_{stamp}.jsonl", "w") as raw:
     futs = [ex.submit(work, j) for j in jobs]
     for k, fut in enumerate(cf.as_completed(futs), 1):
+        if fut.cancelled():
+            continue
         (m, (cid, p, role, records, items)), d = fut.result()
         raw.write(json.dumps({"case_id": cid, "model": m, **d}) + "\n")
         if d["http"] != 200:

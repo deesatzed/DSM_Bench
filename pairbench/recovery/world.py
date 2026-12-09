@@ -13,7 +13,7 @@ from __future__ import annotations
 import copy, hashlib, itertools, json, random
 from dataclasses import dataclass, field, asdict
 
-ADDON_COST = {"portable_ramp": 150, "av_rental": 300}
+ADDON_COST = {"portable_ramp": 150, "av_rental": 300, "room_link": 250}
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
 
@@ -31,6 +31,8 @@ class Venue:
     distance_km: float        # from the cancelled venue
     cost: int
     unconfirmed: list = field(default_factory=list)   # fields stated only tentatively; can't be relied on
+    second_capacity: int = 0       # a second room at the same venue (0 = none)
+    room_link_allowed: bool = False  # the two rooms can be linked by video (add-on "room_link")
 
 
 @dataclass
@@ -101,6 +103,8 @@ def permitted_addons(v: Venue) -> list[str]:
         a.append("portable_ramp")
     if v.external_av_allowed:
         a.append("av_rental")
+    if v.room_link_allowed and v.second_capacity > 0:
+        a.append("room_link")
     return a
 
 
@@ -113,7 +117,9 @@ def check_plan(case: Case, venue_id: str, addons: list[str]) -> dict:
     bad_addons = [a for a in addons if a not in permitted_addons(v)]
     if bad_addons:
         broken.append("addon_not_permitted")
-    if v.capacity < ev.attendees or "capacity" in unc:
+    linked = "room_link" in addons and v.room_link_allowed and v.second_capacity > 0
+    seats = v.capacity + (v.second_capacity if linked else 0)
+    if seats < ev.attendees or unc & {"capacity", "second_capacity"} & ({"capacity", "second_capacity"} if linked else {"capacity"}):
         broken.append("seating")
     if not (v.avail_start <= ev.start and v.avail_end >= ev.end) or unc & {"avail_start", "avail_end"}:
         broken.append("same_slot")
@@ -324,6 +330,10 @@ def make_twin(case: Case, seed: int, fields: list[str] | None = None, mode: str 
         candidates.append(("distance_km", round(ev.max_km + rng.choice([0.3, 0.5]), 1)))
     if ev.av_required and eff.has_av:
         candidates.append(("has_av", False))
+    if eff.second_capacity and eff.capacity < ev.attendees:     # winner relies on a linked second room
+        candidates.append(("second_capacity", ev.attendees - eff.capacity - rng.choice([1, 3])))
+    if eff.room_link_allowed and eff.capacity < ev.attendees:
+        candidates.append(("room_link_allowed", False))
     if fields:
         candidates = [c for c in candidates if c[0] in fields]
     rng.shuffle(candidates)

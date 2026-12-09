@@ -6,6 +6,8 @@ Controls (DIFFICULTY_DESIGN.md):
   2. both twins are rendered with the same component;
   3. the component is also applied to the same fact at one other venue (a non-deciding use).
 Templates are hand-written; no model writes case text.
+2026-12-09: A9 sarcasm lines reworded (they read as conditions) and the A7 "outta there by"
+line replaced (exact-boundary ambiguity). probes_v1 and stress_v1 on disk keep the old wording.
 """
 from __future__ import annotations
 import random
@@ -107,13 +109,13 @@ BANKS = {
     },
     "A7_slang": {
         "step_free_end": [lambda v, c: f"Lift guy clocks off at {t_words(v)}, after that it's stairs or nothing."],
-        "avail_end": [lambda v, c: f"Need you lot outta there by {t_words(v)}, cleaners are in straight after."],
+        "avail_end": [lambda v, c: f"Room's all yours till {t_words(v)}, then the cleaners have it."],
         "capacity": [lambda v, c: f"{num_words(v).capitalize()} bums on seats max, the fire marshal's a stickler."],
     },
     "A9_sarcasm": {
-        "step_free_end": [lambda v, c: f"Oh, the lift works all day — provided your day wraps up by {t_words(v)}."],
-        "avail_end": [lambda v, c: f"Sure, the room's yours 'all evening' — if evening ends at {t_words(v)}."],
-        "capacity": [lambda v, c: f"Plenty of room, absolutely — as long as 'plenty' means {v} and not one more."],
+        "step_free_end": [lambda v, c: f"Oh, the lift works 'all day' — our day just happens to end at {t_words(v)}."],
+        "avail_end": [lambda v, c: f"Sure, the room's yours 'all evening' — and around here the evening ends at {t_words(v)}."],
+        "capacity": [lambda v, c: f"Plenty of room, absolutely — 'plenty' being {v} and not one more."],
     },
     "A11_transcription": {
         "step_free_end": [lambda v, c: (f"[voice memo transcript] yeah so the lift is staffed til, um, {t_words(_wrong_time(v, c))} "

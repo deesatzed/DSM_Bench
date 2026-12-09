@@ -2,7 +2,8 @@
 
 Settings sharing venues=3, constraints=3 reuse the same worlds for the same k, so their
 results are directly comparable. Writes cases/stress_v1/{public,truth}/<id>.json and pairs.json.
-Usage: python3 scripts/make_stress.py [pairs_per_setting]
+Usage: python3 scripts/make_stress.py [pairs_per_setting] [v1|v2]
+  v2 = structural difficulty: add-ons, a linked second room, budget interactions.
 """
 import copy, hashlib, json, pathlib, random, sys, collections
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -11,8 +12,9 @@ from pairbench.recovery.prose import pick_echo
 from pairbench.recovery.stress import (generate_stress, render_stress, failing_field, fields_for, c1_params,
                                        CONSTRAINTS, POOL, TEXT_FIELDS)
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent / "cases" / "stress_v1"
-BASE = dict(venues=3, constraints=3, stack=1, distractors=0, planted=False, decisive=None, pool=POOL)
+CASES = pathlib.Path(__file__).resolve().parent.parent / "cases"
+BASE = dict(venues=3, constraints=3, stack=1, distractors=0, planted=False, decisive=None, pool=POOL,
+            addons=False, split=False, free_field=False)
 SETTINGS = {
     "S0_base": {},
     "V10_venues": dict(venues=10),
@@ -31,11 +33,19 @@ SETTINGS = {
     "M_mid": dict(venues=10, constraints=5, stack=3, distractors=20),
     "M_top": dict(venues=30, constraints=5, stack=6, distractors=60, planted=True, pool=POOL + ["C1_price_arith"]),
 }
+X = dict(constraints=5, addons=True, split=True, free_field=True)
+SETTINGS_V2 = {
+    "X1_addons": dict(venues=7, constraints=5, addons=True, free_field=True),
+    "X2_split": dict(venues=7, **X),
+    "X3_split_mid": dict(venues=12, stack=3, distractors=20, **X),
+    "X4_split_top": dict(venues=30, stack=6, distractors=60, planted=True, pool=POOL + ["C1_price_arith"], **X),
+}
+ALL = {**SETTINGS, **SETTINGS_V2}
 ROTATE = ["step_free_end", "capacity", "avail_end"]
 
 
 def cfg_of(setting):
-    return {**BASE, **SETTINGS[setting]}
+    return {**BASE, **ALL[setting]}
 
 
 def choose_decisive(cfg, k, rng):
@@ -56,7 +66,7 @@ def build_pair(setting, k):
     comp, field = choose_decisive(cfg, k, rng)
     seed = k
     while True:
-        base = generate_stress(seed, cfg["venues"], cfg["constraints"])
+        base = generate_stress(seed, cfg["venues"], cfg["constraints"], addons=cfg["addons"], split=cfg["split"])
         (winner,) = feasible_venues(base)
         deciding = {"venue": winner, "field": field}
         echo = pick_echo(base, deciding, seed)
@@ -68,6 +78,12 @@ def build_pair(setting, k):
                     raise RuntimeError("echo conflict changes the answer")
                 base = marked
                 twin, fact = make_twin(base, seed, fields=[field], mode="hedge")
+            elif cfg["free_field"]:
+                twin, fact = make_twin(base, seed)
+                field = deciding["field"] = fact["field"]
+                fits = [c for c in cfg["pool"] if field in fields_for(c)]
+                comp = rng.choice(fits) if fits else "plain"
+                echo = pick_echo(base, deciding, seed)
             else:
                 twin, fact = make_twin(base, seed, fields=[field])
         except RuntimeError:
@@ -101,7 +117,7 @@ def build_pair(setting, k):
         used_comps.add(c)
         slots.append({"venue": vid, "field": f, "component": c, "role": "stacked", "params": params(c, vid, f)})
     planted = rng.choice([v for v in sorted(eff) if v != winner]) if cfg["planted"] else None
-    plan = {"slots": slots, "distractors": cfg["distractors"], "planted": planted}
+    plan = {"slots": slots, "distractors": cfg["distractors"], "planted": planted, "addons": cfg["addons"]}
     return base, twin, fact, plan, seed
 
 
@@ -112,10 +128,13 @@ def case_id(case, setting):
 
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+    version = sys.argv[2] if len(sys.argv) > 2 else "v1"
+    ROOT = CASES / f"stress_{version}"
+    settings = SETTINGS if version == "v1" else SETTINGS_V2
     for sub in ("public", "truth"):
         (ROOT / sub).mkdir(parents=True, exist_ok=True)
     pairs, stats = [], collections.Counter()
-    for setting in SETTINGS:
+    for setting in settings:
         for k in range(n):
             base, twin, fact, plan, seed = build_pair(setting, k)
             ids = []
