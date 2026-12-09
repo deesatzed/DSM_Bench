@@ -72,7 +72,9 @@ mean probability. Predict the curve from stage 1's error overlap, then check the
 prediction against the measured runs. That check is the first test of the elbow
 predictor.
 
-## Open for owner
+## Owner choices (2026-12-09)
 
-- Which generator to fix for stage 2 (one, or one strong and one weak).
-- Whether R4 should also be tried as a decision model (adds 3 line-ups).
+- Stage 2 is run twice: with the strongest and with the weakest generator on the stress
+  ladder. This shows whether decision models help a weak generator more.
+- The generator makes the final call (R4). A decision model as final judge is tested
+  later only if stage 1 shows it is strong.

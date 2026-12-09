@@ -92,6 +92,9 @@ Test both (a) the same decision model in different roles and (b) different model
 mixed across roles. Before any large sweep, run a small, deliberately designed set
 of experiments that separates the effect of role from the effect of model.
 
+Owner choices for the line-up experiment (2026-12-09): run it with both the strongest and
+the weakest generator from the stress ladder; the generator makes the final call.
+
 ## Open (need the owner's input)
 
 - None at the moment.

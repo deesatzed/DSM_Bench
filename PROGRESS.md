@@ -8,7 +8,7 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
 - [ ] Stress ladder: approved (D9); 160 pairs built (cases/stress_v1). Run 1 stopped at the API key's $14 limit: 318 of 1280 calls ran (settings S0, V10, V30, D20). BLOCKED on owner raising the key limit; then `python3 scripts/run_probes.py stress_v1 --resume runs/stress_v1/2026-12-09T083931/results.jsonl`
 - [ ] Sarcasm templates read as conditions ('if evening ends at four'): grok treated one as unconfirmed. Reword or add to owner's blind check
-- [ ] Role experiment (D12): design drafted in ROLES_DESIGN.md, awaiting owner review
+- [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
 - [ ] Owner blind check (D10) of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json
 - [ ] Batch 2 components (A6, A8, A10, B3, B4, B5, B7, C1, C2, C3, C5, C6, C7)
 - [ ] Decide the roles for decision agents 2-7 (needed before any elbow measurement)
