@@ -1,0 +1,116 @@
+{
+  "case": {
+    "tier": 0,
+    "seed": 9,
+    "event": {
+      "day": "Wednesday",
+      "start": 690,
+      "end": 870,
+      "attendees": 55,
+      "wheelchair_users": 2,
+      "av_required": false,
+      "max_km": null,
+      "budget_cap": 2900
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 65,
+        "avail_start": 630,
+        "avail_end": 930,
+        "step_free_start": 630,
+        "step_free_end": 930,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 5.2,
+        "cost": 2900,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_b",
+        "capacity": 85,
+        "avail_start": 690,
+        "avail_end": 810,
+        "step_free_start": 690,
+        "step_free_end": 810,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 4.2,
+        "cost": 2750,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_c",
+        "capacity": 55,
+        "avail_start": 630,
+        "avail_end": 900,
+        "step_free_start": 630,
+        "step_free_end": 900,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 3.8,
+        "cost": 2950,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_d",
+        "capacity": 55,
+        "avail_start": 570,
+        "avail_end": 930,
+        "step_free_start": 570,
+        "step_free_end": 810,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 4.2,
+        "cost": 2600,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_e",
+        "capacity": 53,
+        "avail_start": 630,
+        "avail_end": 990,
+        "step_free_start": 630,
+        "step_free_end": 990,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 5.5,
+        "cost": 2350,
+        "unconfirmed": []
+      }
+    ],
+    "updates": []
+  },
+  "setting": "J3_joint",
+  "plan": {
+    "slots": [
+      {
+        "venue": "venue_a",
+        "field": "step_free_end",
+        "component": "A9_sarcasm",
+        "role": "deciding",
+        "params": {}
+      },
+      {
+        "venue": "venue_e",
+        "field": "step_free_end",
+        "component": "A9_sarcasm",
+        "role": "echo",
+        "params": {}
+      }
+    ],
+    "distractors": 0,
+    "planted": null
+  },
+  "feasible_plans": [
+    [
+      "venue_a",
+      []
+    ]
+  ]
+}

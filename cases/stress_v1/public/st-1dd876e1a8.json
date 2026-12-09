@@ -1,0 +1,46 @@
+{
+  "case_id": "st-1dd876e1a8",
+  "user_message": "Our workshop venue cancelled. Keep Tuesday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Tuesday, 12:30 to 16:30, 30 registered.",
+    "commitments": [
+      "Seat all 30 registered attendees.",
+      "Keep the Tuesday 12:30-16:30 slot.",
+      "Step-free access for the whole event (1 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $1400 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 12:30. The room is available until 17:30. Capacity: see this venue's messages. Lift cover starts at 12:30. Lift guy clocks off at five thirty, after that it's stairs or nothing. Projector and sound are built in. It's 3.4 km from the cancelled venue. Hire is $1200."
+      },
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 12:00. Sure, the room's yours 'all evening' \u2014 if evening ends at five. It's not true that we can't seat 40; we can \u2014 just not a single person more. Lift cover starts at 12:00. Lift guy clocks off at five, after that it's stairs or nothing. Projector and sound are built in. It's 3.0 km from the cancelled venue. Hire is $1250."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 13:00. The room is available until 17:30. We'd be thrilled to host! Our fire certificate does ask us to keep it to 60 guests, which we'd hate to stretch. Lift cover starts at 13:00. The lift operator leaves when the cleaning crew finishes. Projector and sound are built in. It's 1.1 km from the cancelled venue. Hire is $1200."
+      }
+    ],
+    "messages": [
+      "venue_a, Mon 14:40 \u2014 Correction: room seats 47.",
+      "venue_a, Tue 08:05 \u2014 Correction to my correction: room seats 28. That's final.",
+      "venue_a, Mon 09:12 \u2014 room seats 23.",
+      "Cleaning crew rota for venue_c: finish 17:30."
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

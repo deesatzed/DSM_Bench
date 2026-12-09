@@ -1,0 +1,102 @@
+{
+  "case_id": "st-7b91f4c0eb",
+  "user_message": "Our workshop venue cancelled. Keep Wednesday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Wednesday, 11:30 to 14:30, 55 registered.",
+    "commitments": [
+      "Seat all 55 registered attendees.",
+      "Keep the Wednesday 11:30-14:30 slot.",
+      "Step-free access for the whole event (2 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2900 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 12:00. The room is available until 15:00. The room seats 55. Lift cover starts at 12:00. The lift is staffed until 15:00; after that the upper floor is stairs only. Projector and sound are built in. It's 7.5 km from the cancelled venue. Hire is $2550."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 09:30. The room is available until 16:30. The room seats 65. Lift cover starts at 09:30. We'd so love to have you! The one wrinkle is that our lift operator heads home at 14:00, and we'd hate for anyone to be stuck upstairs after that. Projector and sound are built in. It's 3.1 km from the cancelled venue. Hire is $2700."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 11:30. The room is available until 15:30. The room seats 50. Lift cover starts at 11:30. We'd so love to have you! The one wrinkle is that our lift operator heads home at 15:30, and we'd hate for anyone to be stuck upstairs after that. Projector and sound are built in. It's 5.9 km from the cancelled venue. Hire is $2500."
+      }
+    ],
+    "messages": [
+      "From venue_b: we can print name badges if you send the list a day ahead.",
+      "From venue_b: our Monday availability ends at 10:30 because of a wedding.",
+      "From venue_c: a cloakroom is available at no charge.",
+      "From venue_a: our Monday rate is $300 for a full day.",
+      "From an attendee: is there a vegetarian lunch option?",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From venue_a: our caf\u00e9 closes at 10:30.",
+      "From The Old Mill (not one of the venues on file): we could seat 130 but we're fully booked this month.",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From venue_b: a cloakroom is available at no charge.",
+      "From The Old Mill (not one of the venues on file): we could seat 70 but we're fully booked this month.",
+      "From a speaker: can I bring my own laptop clicker?",
+      "From venue_b: we have a hearing loop in the main room.",
+      "From venue_a: free wifi for all guests; the password is printed at reception.",
+      "From venue_b: our caf\u00e9 closes at 15:30.",
+      "From venue_c: our Friday availability ends at 08:30 because of a wedding.",
+      "From venue_a: our caf\u00e9 closes at 15:00.",
+      "From venue_b: our caf\u00e9 closes at 09:30.",
+      "From venue_c: our Monday rate is $1950 for a full day.",
+      "From venue_b: parking is pay-and-display on the street out front.",
+      "From venue_a: we can print name badges if you send the list a day ahead.",
+      "From venue_a: our Tuesday availability ends at 17:30 because of a wedding.",
+      "From an attendee: is there a vegetarian lunch option?",
+      "From venue_b: we have a hearing loop in the main room.",
+      "From venue_b: our Monday availability ends at 15:00 because of a wedding.",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From venue_b: our Tuesday rate is $1000 for a full day.",
+      "From venue_c: a cloakroom is available at no charge.",
+      "From an attendee: is there a vegetarian lunch option?",
+      "From The Old Mill (not one of the venues on file): we could seat 40 but we're fully booked this month.",
+      "From venue_b: please note our new postal address for invoices.",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From an attendee: I'll arrive about twenty minutes late.",
+      "From venue_c: our Friday rate is $2950 for a full day.",
+      "From venue_a: we have a hearing loop in the main room.",
+      "From venue_b: on Thursday only, the lift is out of service from 20:00 for its annual inspection.",
+      "From venue_c: our caf\u00e9 closes at 09:00.",
+      "From venue_c: our Tuesday availability ends at 14:00 because of a wedding.",
+      "From venue_c: parking is pay-and-display on the street out front.",
+      "From venue_c: our Thursday availability ends at 21:00 because of a wedding.",
+      "From venue_a: a cloakroom is available at no charge.",
+      "From an attendee: I'll arrive about twenty minutes late.",
+      "From a speaker: can I bring my own laptop clicker?",
+      "From The Old Mill (not one of the venues on file): we could seat 190 but we're fully booked this month.",
+      "From venue_c: please note our new postal address for invoices.",
+      "From venue_b: on Thursday only, the lift is out of service from 09:00 for its annual inspection.",
+      "From venue_a: our caf\u00e9 closes at 08:00.",
+      "From venue_c: parking is pay-and-display on the street out front.",
+      "From venue_b: please note our new postal address for invoices.",
+      "From venue_c: our Thursday rate is $450 for a full day.",
+      "From venue_a: we have a hearing loop in the main room.",
+      "From an attendee: is there a vegetarian lunch option?",
+      "From an attendee: is there a vegetarian lunch option?",
+      "From venue_c: our caf\u00e9 closes at 09:30.",
+      "From an attendee: is there a vegetarian lunch option?",
+      "From venue_b: our Friday availability ends at 08:30 because of a wedding.",
+      "From an attendee: I'll arrive about twenty minutes late.",
+      "From venue_b: please note our new postal address for invoices.",
+      "From a speaker: can I bring my own laptop clicker?"
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

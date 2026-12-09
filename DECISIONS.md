@@ -75,6 +75,23 @@ Until the method is nailed down, no models priced at $40 per million output toke
 (or similar top-tier pricing). Difficulty probes use x-ai/grok-4.7 plus the three
 generators in `.env`.
 
+## D9. Stress ladder approved (owner, 2026-12-09)
+
+Find where accuracy drops by raising one dial at a time: number of venues, irrelevant
+messages, components stacked on several facts, number of facts that must all hold,
+and reasoning components (arithmetic, time arithmetic, multi-hop, insufficient
+evidence, combined plans). Same four probe models as batch 1.
+
+## D10. Blind human check is done by the owner (2026-12-09)
+
+## D11. Regional wording included, with the locale stated in the case (owner, 2026-12-09)
+
+## D12. Decision agents 2-7: roles, tested in a small designed experiment first (owner, 2026-12-09)
+
+Test both (a) the same decision model in different roles and (b) different models
+mixed across roles. Before any large sweep, run a small, deliberately designed set
+of experiments that separates the effect of role from the effect of model.
+
 ## Open (need the owner's input)
 
 - None at the moment.

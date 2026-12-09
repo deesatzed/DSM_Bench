@@ -1,0 +1,64 @@
+{
+  "case_id": "st-94c0be5cb9",
+  "user_message": "Our workshop venue cancelled. Keep Thursday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Thursday, 12:00 to 17:00, 100 registered.",
+    "commitments": [
+      "Seat all 100 registered attendees.",
+      "Keep the Thursday 12:00-17:00 slot.",
+      "Step-free access for the whole event (1 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2300 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 12:30. The room is available until 18:00. The room seats 110. Lift cover starts at 12:30. The lift is staffed until 18:00; after that the upper floor is stairs only. Projector and sound are built in. It's 8.0 km from the cancelled venue. Hire is $2250."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 12:00. The room is available until 17:30. Capacity is whatever the fire certificate allows. Lift cover starts at 12:00. The lift is staffed until 17:30; after that the upper floor is stairs only. Projector and sound are built in. It's 6.4 km from the cancelled venue. Hire is $2250."
+      },
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 11:30. The room is available until 17:30. Capacity is whatever the fire certificate allows. Lift cover starts at 11:30. The lift is staffed until 17:30; after that the upper floor is stairs only. Projector and sound are built in. It's 8.0 km from the cancelled venue. Hire is $2150."
+      }
+    ],
+    "messages": [
+      "From venue_a: we have a hearing loop in the main room.",
+      "From venue_c: we can print name badges if you send the list a day ahead.",
+      "From venue_a: free wifi for all guests; the password is printed at reception.",
+      "From venue_a: on Tuesday only, the lift is out of service from 14:00 for its annual inspection.",
+      "From venue_a: a cloakroom is available at no charge.",
+      "From an attendee: I'll arrive about twenty minutes late.",
+      "From venue_b: parking is pay-and-display on the street out front.",
+      "Fire certificate for venue_b: maximum occupancy 99.",
+      "Fire certificate for venue_a: maximum occupancy 100.",
+      "From venue_b: please note our new postal address for invoices.",
+      "From venue_b: our Wednesday availability ends at 14:00 because of a wedding.",
+      "From the catering firm: sandwiches can be delivered to any venue within 5 km.",
+      "From venue_c: on Friday only, the lift is out of service from 20:00 for its annual inspection.",
+      "From venue_a: our Friday rate is $1700 for a full day.",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From venue_c: we have a hearing loop in the main room.",
+      "From venue_b: our Friday availability ends at 17:00 because of a wedding.",
+      "From venue_b: free wifi for all guests; the password is printed at reception.",
+      "From The Old Mill (not one of the venues on file): we could seat 170 but we're fully booked this month.",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From the catering firm: sandwiches can be delivered to any venue within 5 km.",
+      "From venue_c: parking is pay-and-display on the street out front."
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

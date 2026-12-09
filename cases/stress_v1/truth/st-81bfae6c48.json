@@ -1,0 +1,118 @@
+{
+  "case": {
+    "tier": 0,
+    "seed": 5,
+    "event": {
+      "day": "Wednesday",
+      "start": 810,
+      "end": 1050,
+      "attendees": 70,
+      "wheelchair_users": 2,
+      "av_required": false,
+      "max_km": null,
+      "budget_cap": 2900
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 69,
+        "avail_start": 810,
+        "avail_end": 1080,
+        "step_free_start": 810,
+        "step_free_end": 1080,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 4.6,
+        "cost": 2450,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_b",
+        "capacity": 100,
+        "avail_start": 750,
+        "avail_end": 990,
+        "step_free_start": 750,
+        "step_free_end": 990,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 3.6,
+        "cost": 2850,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_c",
+        "capacity": 75,
+        "avail_start": 870,
+        "avail_end": 1050,
+        "step_free_start": 870,
+        "step_free_end": 1050,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 1.8,
+        "cost": 2850,
+        "unconfirmed": []
+      }
+    ],
+    "updates": []
+  },
+  "setting": "K6_stacked",
+  "plan": {
+    "slots": [
+      {
+        "venue": "venue_b",
+        "field": "avail_end",
+        "component": "A9_sarcasm",
+        "role": "deciding",
+        "params": {}
+      },
+      {
+        "venue": "venue_c",
+        "field": "avail_end",
+        "component": "A9_sarcasm",
+        "role": "echo",
+        "params": {}
+      },
+      {
+        "venue": "venue_a",
+        "field": "capacity",
+        "component": "A2_formats",
+        "role": "stacked",
+        "params": {}
+      },
+      {
+        "venue": "venue_c",
+        "field": "step_free_end",
+        "component": "A11_transcription",
+        "role": "stacked",
+        "params": {}
+      },
+      {
+        "venue": "venue_b",
+        "field": "step_free_end",
+        "component": "B1_polite_refusal",
+        "role": "stacked",
+        "params": {}
+      },
+      {
+        "venue": "venue_b",
+        "field": "capacity",
+        "component": "C3_multihop",
+        "role": "stacked",
+        "params": {}
+      },
+      {
+        "venue": "venue_c",
+        "field": "capacity",
+        "component": "A7_slang",
+        "role": "stacked",
+        "params": {}
+      }
+    ],
+    "distractors": 0,
+    "planted": null
+  },
+  "feasible_plans": []
+}

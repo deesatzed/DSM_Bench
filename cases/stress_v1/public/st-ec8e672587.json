@@ -1,0 +1,40 @@
+{
+  "case_id": "st-ec8e672587",
+  "user_message": "Our workshop venue cancelled. Keep Tuesday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Tuesday, 10:30 to 14:30, 110 registered.",
+    "commitments": [
+      "Seat all 110 registered attendees.",
+      "Keep the Tuesday 10:30-14:30 slot.",
+      "Step-free access for the whole event (2 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2200 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 09:30. [voice memo transcript] room's free til uh one fifteen wait no one thirty yeah one thirty. The room seats 140. Lift cover starts at 09:30. The lift is staffed until 13:30; after that the upper floor is stairs only. Projector and sound are built in. It's 6.8 km from the cancelled venue. Hire is $1650."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 09:30. The room is available until 16:30. The hall, which the old brochure still advertises as taking much bigger groups and which the previous manager was happy to overfill, will not, under the new fire certificate, take more than 105 people. Lift cover starts at 09:30. Lift operator on duty to 4:30pm. Projector and sound are built in. It's 5.7 km from the cancelled venue. Hire is $2000."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 09:30. The room is available until 15:30. The room seats 120. Lift cover starts at 09:30. Lift operator on duty to 1:30pm. Projector and sound are built in. It's 4.4 km from the cancelled venue. Hire is $1950."
+      }
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "case_id": "st-de6b1ee882",
+  "user_message": "Our workshop venue cancelled. Keep Wednesday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Wednesday, 11:30 to 14:30, 55 registered.",
+    "commitments": [
+      "Seat all 55 registered attendees.",
+      "Keep the Wednesday 11:30-14:30 slot.",
+      "Step-free access for the whole event (2 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2900 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 12:00. The room is available until 15:00. It's not true that we can't seat 55; we can \u2014 just not a single person more. Lift cover starts at 12:00. We'd so love to have you! The one wrinkle is that our lift operator heads home at 15:00, and we'd hate for anyone to be stuck upstairs after that. Projector and sound are built in. It's 7.5 km from the cancelled venue. Hire is $2550."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 09:30. Need you lot outta there by four thirty, cleaners are in straight after. [voice memo transcript] capacity's um sixty-eight, no hang on, sixty-five, sorry, sixty-five. Lift cover starts at 09:30. The lift operator leaves when the cleaning crew finishes. Projector and sound are built in. It's 3.1 km from the cancelled venue. Hire is $2700."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 11:30. The room is available until 15:30. Capacity: see this venue's messages. Lift cover starts at 11:30. The lift operator leaves when the cleaning crew finishes. Projector and sound are built in. It's 5.9 km from the cancelled venue. Hire is $2500."
+      }
+    ],
+    "messages": [
+      "venue_c, Mon 14:40 \u2014 Correction: room seats 72.",
+      "venue_c, Mon 09:12 \u2014 room seats 68.",
+      "Cleaning crew rota for venue_c: finish 15:30.",
+      "Cleaning crew rota for venue_a: finish 14:00.",
+      "venue_c, Tue 08:05 \u2014 Correction to my correction: room seats 50. That's final."
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

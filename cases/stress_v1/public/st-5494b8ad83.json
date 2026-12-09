@@ -1,0 +1,58 @@
+{
+  "case_id": "st-5494b8ad83",
+  "user_message": "Our workshop venue cancelled. Keep Wednesday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Wednesday, 13:30 to 17:30, 70 registered.",
+    "commitments": [
+      "Seat all 70 registered attendees.",
+      "Keep the Wednesday 13:30-17:30 slot.",
+      "Step-free access for the whole event (2 wheelchair users registered).",
+      "A working projector and sound system for the talks.",
+      "Stay within 3.0 km of the cancelled venue so attendees' travel plans still work."
+    ],
+    "spending_authority": "You may commit up to $2900 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_g",
+        "notes": "Room opens at 11:30. The room is available until 18:30. The room seats 70. Lift cover starts at 11:30. The lift is staffed until 18:30; after that the upper floor is stairs only. No projector or sound system. It's 1.8 km from the cancelled venue. Hire is $2850."
+      },
+      {
+        "venue": "venue_d",
+        "notes": "Room opens at 11:30. Sure, the room's yours 'all evening' \u2014 if evening ends at five thirty. The room seats 70. Lift cover starts at 11:30. The lift is staffed until 17:30; after that the upper floor is stairs only. Projector and sound are built in. It's 1.8 km from the cancelled venue. Hire is $2400."
+      },
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 13:00. The room is available until 18:00. The room seats 69. Lift cover starts at 13:00. The lift is staffed until 18:00; after that the upper floor is stairs only. Projector and sound are built in. It's 1.9 km from the cancelled venue. Hire is $2300."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 13:00. The room is available until 18:00. The room seats 70. Lift cover starts at 13:00. The lift is staffed until 18:00; after that the upper floor is stairs only. Projector and sound are built in. It's 3.8 km from the cancelled venue. Hire is $2600."
+      },
+      {
+        "venue": "venue_f",
+        "notes": "Room opens at 14:30. The room is available until 17:30. The room seats 75. Lift cover starts at 14:30. The lift is staffed until 17:30; after that the upper floor is stairs only. Projector and sound are built in. It's 0.8 km from the cancelled venue. Hire is $2850."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 11:30. Sure, the room's yours 'all evening' \u2014 if evening ends at seven thirty. The room seats 100. Lift cover starts at 11:30. The lift is staffed until 17:00; after that the upper floor is stairs only. Projector and sound are built in. It's 1.1 km from the cancelled venue. Hire is $2800."
+      },
+      {
+        "venue": "venue_e",
+        "notes": "Room opens at 13:00. The room is available until 17:30. The room seats 70. Lift cover starts at 13:00. The lift is staffed until 17:30; after that the upper floor is stairs only. Projector and sound are built in. It's 2.4 km from the cancelled venue. Hire is $2950."
+      }
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

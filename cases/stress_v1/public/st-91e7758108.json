@@ -1,0 +1,64 @@
+{
+  "case_id": "st-91e7758108",
+  "user_message": "Our workshop venue cancelled. Keep Wednesday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Wednesday, 09:00 to 14:00, 90 registered.",
+    "commitments": [
+      "Seat all 90 registered attendees.",
+      "Keep the Wednesday 09:00-14:00 slot.",
+      "Step-free access for the whole event (1 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2500 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 07:00. The room is available until 14:30. The room seats 85. Lift cover starts at 07:00. The lift is staffed until 14:30; after that the upper floor is stairs only. Projector and sound are built in. It's 0.6 km from the cancelled venue. Hire is $2400."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 08:00. The room is available until 15:00. Capacity is whatever the fire certificate allows. Lift cover starts at 08:00. The lift is staffed until 15:00; after that the upper floor is stairs only. Projector and sound are built in. It's 2.9 km from the cancelled venue. Hire is $2000."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 09:30. The room is available until 14:00. Capacity is whatever the fire certificate allows. Lift cover starts at 09:30. The lift is staffed until 14:00; after that the upper floor is stairs only. Projector and sound are built in. It's 0.8 km from the cancelled venue. Hire is $1950."
+      }
+    ],
+    "messages": [
+      "From the catering firm: sandwiches can be delivered to any venue within 5 km.",
+      "From venue_b: we can print name badges if you send the list a day ahead.",
+      "From venue_b: our caf\u00e9 closes at 10:00.",
+      "Fire certificate for venue_c: maximum occupancy 120.",
+      "From venue_b: our caf\u00e9 closes at 18:30.",
+      "From venue_a: we have a hearing loop in the main room.",
+      "From an attendee: I'll arrive about twenty minutes late.",
+      "From an attendee: is there a vegetarian lunch option?",
+      "Fire certificate for venue_a: maximum occupancy 90.",
+      "From an attendee: I'll arrive about twenty minutes late.",
+      "From venue_b: our Tuesday rate is $2500 for a full day.",
+      "From venue_c: free wifi for all guests; the password is printed at reception.",
+      "From an attendee: I'll arrive about twenty minutes late.",
+      "From venue_a: free wifi for all guests; the password is printed at reception.",
+      "From venue_a: free wifi for all guests; the password is printed at reception.",
+      "From venue_c: our Tuesday rate is $1450 for a full day.",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From a speaker: can I bring my own laptop clicker?",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From venue_a: parking is pay-and-display on the street out front.",
+      "From venue_c: our caf\u00e9 closes at 20:30.",
+      "From venue_c: parking is pay-and-display on the street out front."
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

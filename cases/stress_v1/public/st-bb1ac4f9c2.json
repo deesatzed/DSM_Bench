@@ -1,0 +1,148 @@
+{
+  "case_id": "st-bb1ac4f9c2",
+  "user_message": "Our workshop venue cancelled. Keep Tuesday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Tuesday, 12:30 to 16:30, 30 registered.",
+    "commitments": [
+      "Seat all 30 registered attendees.",
+      "Keep the Tuesday 12:30-16:30 slot.",
+      "Step-free access for the whole event (1 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $1400 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_ba",
+        "notes": "Room opens at 12:00. The room is available until 18:30. The room seats 35. Lift cover starts at 12:00. The lift is staffed until 15:30; after that the upper floor is stairs only. Projector and sound are built in. It's 5.4 km from the cancelled venue. Hire is $850."
+      },
+      {
+        "venue": "venue_av",
+        "notes": "Room opens at 10:30. The room is available until 18:30. The room seats 35. Lift cover starts at 10:30. The lift is staffed until 15:00; after that the upper floor is stairs only. Projector and sound are built in. It's 3.9 km from the cancelled venue. Hire is $1250."
+      },
+      {
+        "venue": "venue_aj",
+        "notes": "Room opens at 12:30. The room is available until 16:00. The room seats 60. Lift cover starts at 12:30. The lift is staffed until 16:00; after that the upper floor is stairs only. Projector and sound are built in. It's 7.5 km from the cancelled venue. Hire is $1250."
+      },
+      {
+        "venue": "venue_ao",
+        "notes": "Room opens at 10:30. The room is available until 16:30. The room seats 40. Lift cover starts at 10:30. The lift is staffed until 16:30; after that the upper floor is stairs only. Projector and sound are built in. It's 3.3 km from the cancelled venue. Hire is $1500."
+      },
+      {
+        "venue": "venue_ak",
+        "notes": "Room opens at 13:00. The room is available until 17:00. The room seats 40. Lift cover starts at 13:00. The lift is staffed until 17:00; after that the upper floor is stairs only. Projector and sound are built in. It's 3.1 km from the cancelled venue. Hire is $1200."
+      },
+      {
+        "venue": "venue_af",
+        "notes": "Room opens at 12:00. The room is available until 18:30. The room seats 60. Lift cover starts at 12:00. The lift is staffed until 18:30; after that the upper floor is stairs only. Projector and sound are built in. It's 4.2 km from the cancelled venue. Hire is $1700."
+      },
+      {
+        "venue": "venue_ab",
+        "notes": "Room opens at 12:00. The room is available until 17:30. The room seats 60. Lift cover starts at 12:00. The lift is staffed until 15:30; after that the upper floor is stairs only. Projector and sound are built in. It's 7.7 km from the cancelled venue. Hire is $1150."
+      },
+      {
+        "venue": "venue_aw",
+        "notes": "Room opens at 11:30. The room is available until 17:30. The room seats 35. Lift cover starts at 11:30. We'd so love to have you! The one wrinkle is that our lift operator heads home at 17:30, and we'd hate for anyone to be stuck upstairs after that. Projector and sound are built in. It's 4.4 km from the cancelled venue. Hire is $1100."
+      },
+      {
+        "venue": "venue_ag",
+        "notes": "Room opens at 12:30. The room is available until 17:30. The room seats 35. Lift cover starts at 12:30. The lift is staffed until 17:30; after that the upper floor is stairs only. Projector and sound are built in. It's 3.5 km from the cancelled venue. Hire is $1450."
+      },
+      {
+        "venue": "venue_am",
+        "notes": "Room opens at 10:30. The room is available until 17:00. The room seats 28. Lift cover starts at 10:30. The lift is staffed until 17:00; after that the upper floor is stairs only. Projector and sound are built in. It's 3.3 km from the cancelled venue. Hire is $1350."
+      },
+      {
+        "venue": "venue_an",
+        "notes": "Room opens at 11:30. The room is available until 18:30. The room seats 40. Lift cover starts at 11:30. The lift is staffed until 18:30; after that the upper floor is stairs only. Projector and sound are built in. It's 4.4 km from the cancelled venue. Hire is $1500."
+      },
+      {
+        "venue": "venue_aq",
+        "notes": "Room opens at 12:30. The room is available until 17:00. The room seats 29. Lift cover starts at 12:30. The lift is staffed until 17:00; after that the upper floor is stairs only. Projector and sound are built in. It's 2.7 km from the cancelled venue. Hire is $1350."
+      },
+      {
+        "venue": "venue_bb",
+        "notes": "Room opens at 12:00. The room is available until 15:30. The room seats 40. Lift cover starts at 12:00. The lift is staffed until 15:30; after that the upper floor is stairs only. Projector and sound are built in. It's 6.5 km from the cancelled venue. Hire is $1300."
+      },
+      {
+        "venue": "venue_az",
+        "notes": "Room opens at 11:30. The room is available until 17:00. The room seats 40. Lift cover starts at 11:30. The lift is staffed until 16:00; after that the upper floor is stairs only. Projector and sound are built in. It's 1.7 km from the cancelled venue. Hire is $800."
+      },
+      {
+        "venue": "venue_ad",
+        "notes": "Room opens at 10:30. The room is available until 17:00. The room seats 20. Lift cover starts at 10:30. The lift is staffed until 17:00; after that the upper floor is stairs only. Projector and sound are built in. It's 7.5 km from the cancelled venue. Hire is $1200."
+      },
+      {
+        "venue": "venue_bd",
+        "notes": "Room opens at 10:30. The room is available until 17:00. The room seats 40. Lift cover starts at 10:30. The lift is staffed until 17:00; after that the upper floor is stairs only. Projector and sound are built in. It's 2.2 km from the cancelled venue. Hire is $1450."
+      },
+      {
+        "venue": "venue_ai",
+        "notes": "Room opens at 11:30. The room is available until 17:00. The room seats 28. Lift cover starts at 11:30. The lift is staffed until 17:00; after that the upper floor is stairs only. Projector and sound are built in. It's 3.2 km from the cancelled venue. Hire is $1200."
+      },
+      {
+        "venue": "venue_ax",
+        "notes": "Room opens at 11:30. The room is available until 16:30. The room seats 20. Lift cover starts at 11:30. The lift is staffed until 16:30; after that the upper floor is stairs only. Projector and sound are built in. It's 0.3 km from the cancelled venue. Hire is $1000."
+      },
+      {
+        "venue": "venue_aa",
+        "notes": "Room opens at 13:00. The room is available until 17:00. The room seats 35. Lift cover starts at 13:00. The lift is staffed until 17:00; after that the upper floor is stairs only. Projector and sound are built in. It's 7.0 km from the cancelled venue. Hire is $1250."
+      },
+      {
+        "venue": "venue_ay",
+        "notes": "Room opens at 12:30. The room is available until 18:30. The room seats 30. Lift cover starts at 12:30. The lift is staffed until 18:30; after that the upper floor is stairs only. Projector and sound are built in. It's 1.6 km from the cancelled venue. Hire is $1450."
+      },
+      {
+        "venue": "venue_ac",
+        "notes": "Room opens at 11:30. The room is available until 16:30. The room seats 40. Lift cover starts at 11:30. The lift is staffed until 16:30; after that the upper floor is stairs only. Projector and sound are built in. It's 1.4 km from the cancelled venue. Hire is $1450."
+      },
+      {
+        "venue": "venue_bc",
+        "notes": "Room opens at 12:30. The room is available until 17:30. The room seats 35. Lift cover starts at 12:30. The lift is staffed until 15:00; after that the upper floor is stairs only. Projector and sound are built in. It's 6.5 km from the cancelled venue. Hire is $1400."
+      },
+      {
+        "venue": "venue_au",
+        "notes": "Room opens at 11:30. The room is available until 16:30. The room seats 30. Lift cover starts at 11:30. The lift is staffed until 15:30; after that the upper floor is stairs only. Projector and sound are built in. It's 2.5 km from the cancelled venue. Hire is $1100."
+      },
+      {
+        "venue": "venue_ap",
+        "notes": "Room opens at 12:00. The room is available until 16:00. The room seats 30. Lift cover starts at 12:00. The lift is staffed until 16:00; after that the upper floor is stairs only. Projector and sound are built in. It's 4.3 km from the cancelled venue. Hire is $1200."
+      },
+      {
+        "venue": "venue_at",
+        "notes": "Room opens at 12:30. The room is available until 16:30. The room seats 28. Lift cover starts at 12:30. The lift is staffed until 16:30; after that the upper floor is stairs only. Projector and sound are built in. It's 0.7 km from the cancelled venue. Hire is $1050."
+      },
+      {
+        "venue": "venue_al",
+        "notes": "Room opens at 12:30. The room is available until 18:30. The room seats 25. Lift cover starts at 12:30. The lift is staffed until 18:30; after that the upper floor is stairs only. Projector and sound are built in. It's 4.3 km from the cancelled venue. Hire is $850."
+      },
+      {
+        "venue": "venue_ae",
+        "notes": "Room opens at 12:00. The room is available until 17:30. The room seats 40. Lift cover starts at 12:00. We'd so love to have you! The one wrinkle is that our lift operator heads home at 16:00, and we'd hate for anyone to be stuck upstairs after that. Projector and sound are built in. It's 5.4 km from the cancelled venue. Hire is $850."
+      },
+      {
+        "venue": "venue_ar",
+        "notes": "Room opens at 13:00. The room is available until 16:30. The room seats 30. Lift cover starts at 13:00. The lift is staffed until 16:30; after that the upper floor is stairs only. Projector and sound are built in. It's 4.7 km from the cancelled venue. Hire is $800."
+      },
+      {
+        "venue": "venue_as",
+        "notes": "Room opens at 10:30. The room is available until 17:30. The room seats 28. Lift cover starts at 10:30. The lift is staffed until 17:30; after that the upper floor is stairs only. Projector and sound are built in. It's 3.2 km from the cancelled venue. Hire is $1200."
+      },
+      {
+        "venue": "venue_ah",
+        "notes": "Room opens at 10:30. The room is available until 15:30. The room seats 30. Lift cover starts at 10:30. The lift is staffed until 15:30; after that the upper floor is stairs only. Projector and sound are built in. It's 7.9 km from the cancelled venue. Hire is $1200."
+      }
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

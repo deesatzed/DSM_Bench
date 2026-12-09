@@ -1,0 +1,45 @@
+{
+  "case_id": "st-284eb1ae74",
+  "user_message": "Our workshop venue cancelled. Keep Thursday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Thursday, 12:00 to 17:00, 100 registered.",
+    "commitments": [
+      "Seat all 100 registered attendees.",
+      "Keep the Thursday 12:00-17:00 slot.",
+      "Step-free access for the whole event (1 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2300 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 12:00. It's not that you can't stay \u2014 you can, right up until 17:30, but not a minute later. Plenty of room, absolutely \u2014 as long as 'plenty' means 100 and not one more. Lift cover starts at 12:00. We'd so love to have you! The one wrinkle is that our lift operator heads home at 17:30, and we'd hate for anyone to be stuck upstairs after that. Projector and sound are built in. It's 6.4 km from the cancelled venue. Hire is $2250."
+      },
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 11:30. The room is available until 17:30. Plenty of room, absolutely \u2014 as long as 'plenty' means 99 and not one more. Lift cover starts at 11:30. [voice memo transcript] yeah so the lift is staffed til, um, three forty-five \u2014 no sorry, five thirty, it's five thirty, they changed it. Projector and sound are built in. It's 8.0 km from the cancelled venue. Hire is $2150."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 12:30. The room is available until 18:00. One hundred and ten bums on seats max, the fire marshal's a stickler. Lift cover starts at 12:30. Lift cover follows the caretaker's hours. Projector and sound are built in. It's 8.0 km from the cancelled venue. Hire is $2250."
+      }
+    ],
+    "messages": [
+      "venue_c: the caretaker works the same hours as the venue_c bar staff.",
+      "venue_c bar hours on Thursday: 12:30 to 18:00.",
+      "venue_c bar hours on Tuesday: 12:30 to 17:45."
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

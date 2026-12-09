@@ -1,0 +1,43 @@
+{
+  "case_id": "st-16db30d398",
+  "user_message": "Our workshop venue cancelled. Keep Friday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Friday, 10:00 to 14:00, 45 registered.",
+    "commitments": [
+      "Seat all 45 registered attendees.",
+      "Keep the Friday 10:00-14:00 slot.",
+      "Step-free access for the whole event (1 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $2200 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 10:30. [voice memo transcript] room's free til uh two forty-five wait no two yeah two. The room seats 55. Lift cover starts at 10:30. We'd so love to have you! The one wrinkle is that our lift operator heads home at 14:00, and we'd hate for anyone to be stuck upstairs after that. Projector and sound are built in. It's 1.9 km from the cancelled venue. Hire is $1950."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 09:00. The room is available until 14:00. Capacity is whatever the fire certificate allows. Lift cover starts at 09:00. The lift is staffed until 14:00; after that the upper floor is stairs only. Projector and sound are built in. It's 1.9 km from the cancelled venue. Hire is $1750."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 09:30. [voice memo transcript] room's free til uh two forty-five wait no four yeah four. The room seats 45. Lift cover starts at 09:30. The lift is staffed until 16:00; after that the upper floor is stairs only. Projector and sound are built in. It's 1.1 km from the cancelled venue. Hire is $2200."
+      }
+    ],
+    "messages": [
+      "Fire certificate for venue_c: maximum occupancy 44."
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "case": {
+    "tier": 0,
+    "seed": 3,
+    "event": {
+      "day": "Tuesday",
+      "start": 750,
+      "end": 990,
+      "attendees": 30,
+      "wheelchair_users": 0,
+      "av_required": false,
+      "max_km": null,
+      "budget_cap": 1800
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 40,
+        "avail_start": 750,
+        "avail_end": 1050,
+        "step_free_start": 750,
+        "step_free_end": 1050,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 2.8,
+        "cost": 2100,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_b",
+        "capacity": 40,
+        "avail_start": 720,
+        "avail_end": 960,
+        "step_free_start": 720,
+        "step_free_end": 960,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 3.0,
+        "cost": 1650,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_c",
+        "capacity": 60,
+        "avail_start": 780,
+        "avail_end": 1050,
+        "step_free_start": 780,
+        "step_free_end": 1050,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 1.1,
+        "cost": 1600,
+        "unconfirmed": []
+      },
+      {
+        "id": "venue_d",
+        "capacity": 28,
+        "avail_start": 750,
+        "avail_end": 1050,
+        "step_free_start": 750,
+        "step_free_end": 1050,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 3.4,
+        "cost": 1600,
+        "unconfirmed": []
+      }
+    ],
+    "updates": []
+  },
+  "setting": "J2_joint",
+  "plan": {
+    "slots": [
+      {
+        "venue": "venue_b",
+        "field": "avail_end",
+        "component": "C4_correction_chain",
+        "role": "deciding",
+        "params": {}
+      },
+      {
+        "venue": "venue_a",
+        "field": "avail_end",
+        "component": "C4_correction_chain",
+        "role": "echo",
+        "params": {}
+      }
+    ],
+    "distractors": 0,
+    "planted": null
+  },
+  "feasible_plans": []
+}

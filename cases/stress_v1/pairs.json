@@ -1,0 +1,4022 @@
+[
+  {
+    "pair_id": "S0_base-w0",
+    "setting": "S0_base",
+    "world": 0,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-df213d8021",
+    "escalate_case": "st-55cc356b2d",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "S0_base-w1",
+    "setting": "S0_base",
+    "world": 1,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-602c1c4d66",
+    "escalate_case": "st-017b3c03de",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "S0_base-w2",
+    "setting": "S0_base",
+    "world": 2,
+    "component": "A11_transcription",
+    "stacked": [],
+    "workable_case": "st-5949a89568",
+    "escalate_case": "st-d6c1a34afa",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 960,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "S0_base-w3",
+    "setting": "S0_base",
+    "world": 3,
+    "component": "B2_implicature",
+    "stacked": [],
+    "workable_case": "st-7abcc885d7",
+    "escalate_case": "st-3a908e3e77",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1020,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "S0_base-w4",
+    "setting": "S0_base",
+    "world": 4,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-193e3119cb",
+    "escalate_case": "st-cd09e90d48",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 100,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "S0_base-w5",
+    "setting": "S0_base",
+    "world": 5,
+    "component": "A11_transcription",
+    "stacked": [],
+    "workable_case": "st-5798322b99",
+    "escalate_case": "st-5973d2b6e8",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "S0_base-w6",
+    "setting": "S0_base",
+    "world": 6,
+    "component": "A5_double_negation",
+    "stacked": [],
+    "workable_case": "st-09d63c7743",
+    "escalate_case": "st-623afa6d6f",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 930,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "S0_base-w7",
+    "setting": "S0_base",
+    "world": 7,
+    "component": "A4_distant_negation",
+    "stacked": [],
+    "workable_case": "st-271939146b",
+    "escalate_case": "st-f3a7944a73",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 90,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "S0_base-w8",
+    "setting": "S0_base",
+    "world": 8,
+    "component": "A4_distant_negation",
+    "stacked": [],
+    "workable_case": "st-daa39219ad",
+    "escalate_case": "st-2b5d0e5a61",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "S0_base-w9",
+    "setting": "S0_base",
+    "world": 9,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-7846e51e05",
+    "escalate_case": "st-954b2cab62",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V10_venues-w0",
+    "setting": "V10_venues",
+    "world": 0,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-7b5cc43c15",
+    "escalate_case": "st-4f057471b1",
+    "decisive_fact": {
+      "venue": "venue_j",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V10_venues-w1",
+    "setting": "V10_venues",
+    "world": 1,
+    "component": "B2_implicature",
+    "stacked": [],
+    "workable_case": "st-e0a2213600",
+    "escalate_case": "st-d19d02cb04",
+    "decisive_fact": {
+      "venue": "venue_g",
+      "field": "capacity",
+      "from": 75,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V10_venues-w2",
+    "setting": "V10_venues",
+    "world": 2,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-e4153bd711",
+    "escalate_case": "st-2e14e82e03",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 900,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V10_venues-w3",
+    "setting": "V10_venues",
+    "world": 3,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-11b520238b",
+    "escalate_case": "st-07167c93a1",
+    "decisive_fact": {
+      "venue": "venue_g",
+      "field": "step_free_end",
+      "from": 1050,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V10_venues-w4",
+    "setting": "V10_venues",
+    "world": 4,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-e16c4c56ae",
+    "escalate_case": "st-157fcb03ec",
+    "decisive_fact": {
+      "venue": "venue_h",
+      "field": "capacity",
+      "from": 110,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V10_venues-w5",
+    "setting": "V10_venues",
+    "world": 5,
+    "component": "A4_distant_negation",
+    "stacked": [],
+    "workable_case": "st-be90a9382a",
+    "escalate_case": "st-49a3691061",
+    "decisive_fact": {
+      "venue": "venue_g",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V10_venues-w6",
+    "setting": "V10_venues",
+    "world": 6,
+    "component": "A4_distant_negation",
+    "stacked": [],
+    "workable_case": "st-363c272007",
+    "escalate_case": "st-435fba9021",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 930,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V10_venues-w7",
+    "setting": "V10_venues",
+    "world": 7,
+    "component": "C4_correction_chain",
+    "stacked": [],
+    "workable_case": "st-3257aef413",
+    "escalate_case": "st-e7aa83d011",
+    "decisive_fact": {
+      "venue": "venue_f",
+      "field": "capacity",
+      "from": 100,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V10_venues-w8",
+    "setting": "V10_venues",
+    "world": 8,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-ee691c4dcf",
+    "escalate_case": "st-c39501cd01",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V10_venues-w9",
+    "setting": "V10_venues",
+    "world": 9,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-10cb142a45",
+    "escalate_case": "st-92a1fb5034",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V30_venues-w0",
+    "setting": "V30_venues",
+    "world": 0,
+    "component": "C4_correction_chain",
+    "stacked": [],
+    "workable_case": "st-07b74a7cc8",
+    "escalate_case": "st-6aa14548c9",
+    "decisive_fact": {
+      "venue": "venue_aa",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V30_venues-w1",
+    "setting": "V30_venues",
+    "world": 1,
+    "component": "A5_double_negation",
+    "stacked": [],
+    "workable_case": "st-cf495e37ca",
+    "escalate_case": "st-9aea815bed",
+    "decisive_fact": {
+      "venue": "venue_ao",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V30_venues-w2",
+    "setting": "V30_venues",
+    "world": 2,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-f86403cc6f",
+    "escalate_case": "st-94d02dc39d",
+    "decisive_fact": {
+      "venue": "venue_bc",
+      "field": "avail_end",
+      "from": 960,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V30_venues-w3",
+    "setting": "V30_venues",
+    "world": 3,
+    "component": "B1_polite_refusal",
+    "stacked": [],
+    "workable_case": "st-bb1ac4f9c2",
+    "escalate_case": "st-938eaa12c2",
+    "decisive_fact": {
+      "venue": "venue_aw",
+      "field": "step_free_end",
+      "from": 1050,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V30_venues-w4",
+    "setting": "V30_venues",
+    "world": 4,
+    "component": "C4_correction_chain",
+    "stacked": [],
+    "workable_case": "st-978357bb54",
+    "escalate_case": "st-bf3a51102e",
+    "decisive_fact": {
+      "venue": "venue_as",
+      "field": "capacity",
+      "from": 100,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V30_venues-w5",
+    "setting": "V30_venues",
+    "world": 5,
+    "component": "A11_transcription",
+    "stacked": [],
+    "workable_case": "st-9ccdf58d6d",
+    "escalate_case": "st-a4a702db14",
+    "decisive_fact": {
+      "venue": "venue_af",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V30_venues-w6",
+    "setting": "V30_venues",
+    "world": 6,
+    "component": "A11_transcription",
+    "stacked": [],
+    "workable_case": "st-508b34c07e",
+    "escalate_case": "st-75e04135a5",
+    "decisive_fact": {
+      "venue": "venue_ag",
+      "field": "step_free_end",
+      "from": 870,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V30_venues-w7",
+    "setting": "V30_venues",
+    "world": 7,
+    "component": "A2_formats",
+    "stacked": [],
+    "workable_case": "st-bc81dfd835",
+    "escalate_case": "st-f7e2ae8155",
+    "decisive_fact": {
+      "venue": "venue_ac",
+      "field": "capacity",
+      "from": 100,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V30_venues-w8",
+    "setting": "V30_venues",
+    "world": 8,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-cc33c4b164",
+    "escalate_case": "st-c4c72a4874",
+    "decisive_fact": {
+      "venue": "venue_af",
+      "field": "avail_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "V30_venues-w9",
+    "setting": "V30_venues",
+    "world": 9,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-43976c06d0",
+    "escalate_case": "st-ebde174657",
+    "decisive_fact": {
+      "venue": "venue_ac",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D20_distractors-w0",
+    "setting": "D20_distractors",
+    "world": 0,
+    "component": "A4_distant_negation",
+    "stacked": [],
+    "workable_case": "st-f659c9b436",
+    "escalate_case": "st-d9e35790db",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D20_distractors-w1",
+    "setting": "D20_distractors",
+    "world": 1,
+    "component": "A11_transcription",
+    "stacked": [],
+    "workable_case": "st-d5d5249632",
+    "escalate_case": "st-22934ec403",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D20_distractors-w2",
+    "setting": "D20_distractors",
+    "world": 2,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-19f458e160",
+    "escalate_case": "st-8729d18a16",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 960,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D20_distractors-w3",
+    "setting": "D20_distractors",
+    "world": 3,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-7ca405d3cf",
+    "escalate_case": "st-fe05e0925c",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1020,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D20_distractors-w4",
+    "setting": "D20_distractors",
+    "world": 4,
+    "component": "B2_implicature",
+    "stacked": [],
+    "workable_case": "st-94c0be5cb9",
+    "escalate_case": "st-6c85cfd944",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 100,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D20_distractors-w5",
+    "setting": "D20_distractors",
+    "world": 5,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-2274e4c2dc",
+    "escalate_case": "st-1e4a077fe0",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D20_distractors-w6",
+    "setting": "D20_distractors",
+    "world": 6,
+    "component": "C4_correction_chain",
+    "stacked": [],
+    "workable_case": "st-93c270108c",
+    "escalate_case": "st-612a5b5f8a",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 930,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D20_distractors-w7",
+    "setting": "D20_distractors",
+    "world": 7,
+    "component": "B2_implicature",
+    "stacked": [],
+    "workable_case": "st-91e7758108",
+    "escalate_case": "st-598dab6015",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 90,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D20_distractors-w8",
+    "setting": "D20_distractors",
+    "world": 8,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-87d1ba4897",
+    "escalate_case": "st-9b95824ac7",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D20_distractors-w9",
+    "setting": "D20_distractors",
+    "world": 9,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-f3a1ba6cc4",
+    "escalate_case": "st-c098492e3a",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D60_distractors-w0",
+    "setting": "D60_distractors",
+    "world": 0,
+    "component": "A4_distant_negation",
+    "stacked": [],
+    "workable_case": "st-b7180b78cd",
+    "escalate_case": "st-3517d73eb1",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 60,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D60_distractors-w1",
+    "setting": "D60_distractors",
+    "world": 1,
+    "component": "A4_distant_negation",
+    "stacked": [],
+    "workable_case": "st-f580f95677",
+    "escalate_case": "st-b74fbd08d6",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 60,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D60_distractors-w2",
+    "setting": "D60_distractors",
+    "world": 2,
+    "component": "A11_transcription",
+    "stacked": [],
+    "workable_case": "st-81a7949575",
+    "escalate_case": "st-048cb1cf9f",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 960,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 60,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D60_distractors-w3",
+    "setting": "D60_distractors",
+    "world": 3,
+    "component": "A2_formats",
+    "stacked": [],
+    "workable_case": "st-a5ae811056",
+    "escalate_case": "st-10b8ad6353",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1020,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 60,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D60_distractors-w4",
+    "setting": "D60_distractors",
+    "world": 4,
+    "component": "C4_correction_chain",
+    "stacked": [],
+    "workable_case": "st-ed33710597",
+    "escalate_case": "st-6b8b18749b",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 100,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 60,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D60_distractors-w5",
+    "setting": "D60_distractors",
+    "world": 5,
+    "component": "B2_implicature",
+    "stacked": [],
+    "workable_case": "st-5329f32b55",
+    "escalate_case": "st-5e9994c493",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 60,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D60_distractors-w6",
+    "setting": "D60_distractors",
+    "world": 6,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-002b7769aa",
+    "escalate_case": "st-1d79d648aa",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 930,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 60,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D60_distractors-w7",
+    "setting": "D60_distractors",
+    "world": 7,
+    "component": "A7_slang",
+    "stacked": [],
+    "workable_case": "st-34dc5abde9",
+    "escalate_case": "st-1decf4fcf5",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 90,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 60,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D60_distractors-w8",
+    "setting": "D60_distractors",
+    "world": 8,
+    "component": "C4_correction_chain",
+    "stacked": [],
+    "workable_case": "st-2c8ec95d58",
+    "escalate_case": "st-1ce5369c5d",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 60,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "D60_distractors-w9",
+    "setting": "D60_distractors",
+    "world": 9,
+    "component": "B1_polite_refusal",
+    "stacked": [],
+    "workable_case": "st-d9ac83cd7d",
+    "escalate_case": "st-7b91f4c0eb",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 60,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K3_stacked-w0",
+    "setting": "K3_stacked",
+    "world": 0,
+    "component": "A5_double_negation",
+    "stacked": [
+      "A9_sarcasm",
+      "A4_distant_negation"
+    ],
+    "workable_case": "st-a6d061e921",
+    "escalate_case": "st-e26b9fc1e8",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 3,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K3_stacked-w1",
+    "setting": "K3_stacked",
+    "world": 1,
+    "component": "B2_implicature",
+    "stacked": [
+      "A4_distant_negation",
+      "A9_sarcasm"
+    ],
+    "workable_case": "st-a1b24cec12",
+    "escalate_case": "st-4fc13cfadd",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 3,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K3_stacked-w2",
+    "setting": "K3_stacked",
+    "world": 2,
+    "component": "A11_transcription",
+    "stacked": [
+      "B1_polite_refusal",
+      "B2_implicature"
+    ],
+    "workable_case": "st-16db30d398",
+    "escalate_case": "st-dfa876d07f",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 960,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 3,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K3_stacked-w3",
+    "setting": "K3_stacked",
+    "world": 3,
+    "component": "A11_transcription",
+    "stacked": [
+      "B2_implicature",
+      "A5_double_negation"
+    ],
+    "workable_case": "st-252a79cb5e",
+    "escalate_case": "st-c850c4112c",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1020,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 3,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K3_stacked-w4",
+    "setting": "K3_stacked",
+    "world": 4,
+    "component": "A11_transcription",
+    "stacked": [
+      "A2_formats",
+      "A5_double_negation"
+    ],
+    "workable_case": "st-2a45132901",
+    "escalate_case": "st-335c62678c",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 100,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 3,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K3_stacked-w5",
+    "setting": "K3_stacked",
+    "world": 5,
+    "component": "A4_distant_negation",
+    "stacked": [
+      "A11_transcription",
+      "A7_slang"
+    ],
+    "workable_case": "st-b62ca66f83",
+    "escalate_case": "st-4d174353a5",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 3,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K3_stacked-w6",
+    "setting": "K3_stacked",
+    "world": 6,
+    "component": "A2_formats",
+    "stacked": [
+      "A11_transcription",
+      "A4_distant_negation"
+    ],
+    "workable_case": "st-bfa21e86a8",
+    "escalate_case": "st-ec8e672587",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 930,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 3,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K3_stacked-w7",
+    "setting": "K3_stacked",
+    "world": 7,
+    "component": "A9_sarcasm",
+    "stacked": [
+      "C2_time_arith",
+      "A2_formats"
+    ],
+    "workable_case": "st-e18865c6f1",
+    "escalate_case": "st-79a32c0eb9",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 90,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 3,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K3_stacked-w8",
+    "setting": "K3_stacked",
+    "world": 8,
+    "component": "A9_sarcasm",
+    "stacked": [
+      "A5_double_negation",
+      "A7_slang"
+    ],
+    "workable_case": "st-022e7a7dda",
+    "escalate_case": "st-86e28098cb",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 3,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K3_stacked-w9",
+    "setting": "K3_stacked",
+    "world": 9,
+    "component": "B2_implicature",
+    "stacked": [
+      "C3_multihop",
+      "A2_formats"
+    ],
+    "workable_case": "st-eb4f348f4d",
+    "escalate_case": "st-0aebdf124d",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 3,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K6_stacked-w0",
+    "setting": "K6_stacked",
+    "world": 0,
+    "component": "A9_sarcasm",
+    "stacked": [
+      "C3_multihop",
+      "B2_implicature",
+      "C4_correction_chain",
+      "B1_polite_refusal",
+      "A4_distant_negation"
+    ],
+    "workable_case": "st-4feff0c234",
+    "escalate_case": "st-8e00f455da",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 6,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K6_stacked-w1",
+    "setting": "K6_stacked",
+    "world": 1,
+    "component": "C3_multihop",
+    "stacked": [
+      "A11_transcription",
+      "A9_sarcasm",
+      "A7_slang",
+      "A2_formats",
+      "B1_polite_refusal"
+    ],
+    "workable_case": "st-b8093b3228",
+    "escalate_case": "st-674c712441",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 6,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K6_stacked-w2",
+    "setting": "K6_stacked",
+    "world": 2,
+    "component": "A11_transcription",
+    "stacked": [
+      "A7_slang",
+      "A2_formats",
+      "C3_multihop",
+      "B2_implicature",
+      "B1_polite_refusal"
+    ],
+    "workable_case": "st-75f22b096f",
+    "escalate_case": "st-eab5b21be6",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 960,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 6,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K6_stacked-w3",
+    "setting": "K6_stacked",
+    "world": 3,
+    "component": "A7_slang",
+    "stacked": [
+      "C4_correction_chain",
+      "B2_implicature",
+      "A5_double_negation",
+      "A9_sarcasm",
+      "B1_polite_refusal"
+    ],
+    "workable_case": "st-1dd876e1a8",
+    "escalate_case": "st-b66f53194e",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1020,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 6,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K6_stacked-w4",
+    "setting": "K6_stacked",
+    "world": 4,
+    "component": "A9_sarcasm",
+    "stacked": [
+      "C3_multihop",
+      "A5_double_negation",
+      "B1_polite_refusal",
+      "A7_slang",
+      "A11_transcription"
+    ],
+    "workable_case": "st-284eb1ae74",
+    "escalate_case": "st-06248d9e82",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 100,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 6,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K6_stacked-w5",
+    "setting": "K6_stacked",
+    "world": 5,
+    "component": "A9_sarcasm",
+    "stacked": [
+      "A2_formats",
+      "A11_transcription",
+      "B1_polite_refusal",
+      "C3_multihop",
+      "A7_slang"
+    ],
+    "workable_case": "st-33c0138cce",
+    "escalate_case": "st-81bfae6c48",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 6,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K6_stacked-w6",
+    "setting": "K6_stacked",
+    "world": 6,
+    "component": "B1_polite_refusal",
+    "stacked": [
+      "C4_correction_chain",
+      "A4_distant_negation",
+      "A9_sarcasm",
+      "C3_multihop",
+      "A2_formats"
+    ],
+    "workable_case": "st-74c2c5dd24",
+    "escalate_case": "st-47002b4c54",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 930,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 6,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K6_stacked-w7",
+    "setting": "K6_stacked",
+    "world": 7,
+    "component": "A2_formats",
+    "stacked": [
+      "B1_polite_refusal",
+      "A11_transcription",
+      "B2_implicature",
+      "C2_time_arith",
+      "A5_double_negation"
+    ],
+    "workable_case": "st-b3d99a7472",
+    "escalate_case": "st-e669f7fa5c",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 90,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 6,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K6_stacked-w8",
+    "setting": "K6_stacked",
+    "world": 8,
+    "component": "A2_formats",
+    "stacked": [
+      "A5_double_negation",
+      "A9_sarcasm",
+      "C4_correction_chain",
+      "A7_slang",
+      "B2_implicature"
+    ],
+    "workable_case": "st-793e6f7636",
+    "escalate_case": "st-bdb1364c5f",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 6,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "K6_stacked-w9",
+    "setting": "K6_stacked",
+    "world": 9,
+    "component": "B2_implicature",
+    "stacked": [
+      "C4_correction_chain",
+      "B1_polite_refusal",
+      "A7_slang",
+      "A11_transcription",
+      "A5_double_negation"
+    ],
+    "workable_case": "st-53a2d87d29",
+    "escalate_case": "st-de6b1ee882",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 6,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J2_joint-w0",
+    "setting": "J2_joint",
+    "world": 0,
+    "component": "A4_distant_negation",
+    "stacked": [],
+    "workable_case": "st-79e0b69d5b",
+    "escalate_case": "st-5529ea3a0a",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 58,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 4,
+      "constraints": 2,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J2_joint-w1",
+    "setting": "J2_joint",
+    "world": 1,
+    "component": "A2_formats",
+    "stacked": [],
+    "workable_case": "st-2e24068e9d",
+    "escalate_case": "st-88eee2a30f",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 1200,
+      "to": 1050,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 4,
+      "constraints": 2,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J2_joint-w2",
+    "setting": "J2_joint",
+    "world": 2,
+    "component": "C4_correction_chain",
+    "stacked": [],
+    "workable_case": "st-bd5a619145",
+    "escalate_case": "st-dcbb872959",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 45,
+      "to": 44,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 4,
+      "constraints": 2,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J2_joint-w3",
+    "setting": "J2_joint",
+    "world": 3,
+    "component": "C4_correction_chain",
+    "stacked": [],
+    "workable_case": "st-81926c8ab0",
+    "escalate_case": "st-6c71f16405",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 1020,
+      "to": 960,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 4,
+      "constraints": 2,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J2_joint-w4",
+    "setting": "J2_joint",
+    "world": 4,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-536f6c13a3",
+    "escalate_case": "st-e6a26bede7",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 100,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 4,
+      "constraints": 2,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J2_joint-w5",
+    "setting": "J2_joint",
+    "world": 5,
+    "component": "A11_transcription",
+    "stacked": [],
+    "workable_case": "st-4b7fb51bad",
+    "escalate_case": "st-0ee2d3a6cf",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "avail_end",
+      "from": 1170,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 4,
+      "constraints": 2,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J2_joint-w6",
+    "setting": "J2_joint",
+    "world": 6,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-919818a4e4",
+    "escalate_case": "st-aac4d60e78",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "capacity",
+      "from": 120,
+      "to": 105,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 4,
+      "constraints": 2,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J2_joint-w7",
+    "setting": "J2_joint",
+    "world": 7,
+    "component": "B1_polite_refusal",
+    "stacked": [],
+    "workable_case": "st-8985269ff5",
+    "escalate_case": "st-59d03f7d5b",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 900,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 4,
+      "constraints": 2,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J2_joint-w8",
+    "setting": "J2_joint",
+    "world": 8,
+    "component": "B2_implicature",
+    "stacked": [],
+    "workable_case": "st-df7bc8b84e",
+    "escalate_case": "st-ad1b71e80c",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "capacity",
+      "from": 125,
+      "to": 94,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 4,
+      "constraints": 2,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J2_joint-w9",
+    "setting": "J2_joint",
+    "world": 9,
+    "component": "B1_polite_refusal",
+    "stacked": [],
+    "workable_case": "st-ed4a124dd8",
+    "escalate_case": "st-5451f8902b",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 930,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 4,
+      "constraints": 2,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J3_joint-w0",
+    "setting": "J3_joint",
+    "world": 0,
+    "component": "B1_polite_refusal",
+    "stacked": [],
+    "workable_case": "st-03e5346ea1",
+    "escalate_case": "st-b32cc9dcec",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 930,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 5,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J3_joint-w1",
+    "setting": "J3_joint",
+    "world": 1,
+    "component": "A11_transcription",
+    "stacked": [],
+    "workable_case": "st-5e0258ae7f",
+    "escalate_case": "st-26cddff589",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "capacity",
+      "from": 105,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 5,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J3_joint-w2",
+    "setting": "J3_joint",
+    "world": 2,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-38c0d8ced5",
+    "escalate_case": "st-010f55bdf7",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "avail_end",
+      "from": 840,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 5,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J3_joint-w3",
+    "setting": "J3_joint",
+    "world": 3,
+    "component": "A4_distant_negation",
+    "stacked": [],
+    "workable_case": "st-e6f207745b",
+    "escalate_case": "st-42014f1ff0",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1050,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 5,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J3_joint-w4",
+    "setting": "J3_joint",
+    "world": 4,
+    "component": "A2_formats",
+    "stacked": [],
+    "workable_case": "st-fc3f1dcdeb",
+    "escalate_case": "st-a0f713f418",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 105,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 5,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J3_joint-w5",
+    "setting": "J3_joint",
+    "world": 5,
+    "component": "A11_transcription",
+    "stacked": [],
+    "workable_case": "st-9ce9c8999e",
+    "escalate_case": "st-7bd35e8930",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "avail_end",
+      "from": 1170,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 5,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J3_joint-w6",
+    "setting": "J3_joint",
+    "world": 6,
+    "component": "A2_formats",
+    "stacked": [],
+    "workable_case": "st-9845f26e60",
+    "escalate_case": "st-14b1f7ce67",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "step_free_end",
+      "from": 930,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 5,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J3_joint-w7",
+    "setting": "J3_joint",
+    "world": 7,
+    "component": "B2_implicature",
+    "stacked": [],
+    "workable_case": "st-3c18c06eaa",
+    "escalate_case": "st-8f76752b2d",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "capacity",
+      "from": 120,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 5,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J3_joint-w8",
+    "setting": "J3_joint",
+    "world": 8,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-d32ace0f7d",
+    "escalate_case": "st-1a74d716ee",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 5,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J3_joint-w9",
+    "setting": "J3_joint",
+    "world": 9,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-7ea6f16d98",
+    "escalate_case": "st-237ff5e925",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 930,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 5,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J5_joint-w0",
+    "setting": "J5_joint",
+    "world": 0,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-b341b73a96",
+    "escalate_case": "st-9ec458251e",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 7,
+      "constraints": 5,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J5_joint-w1",
+    "setting": "J5_joint",
+    "world": 1,
+    "component": "A7_slang",
+    "stacked": [],
+    "workable_case": "st-031667944c",
+    "escalate_case": "st-9d01569aab",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "capacity",
+      "from": 75,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 7,
+      "constraints": 5,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J5_joint-w2",
+    "setting": "J5_joint",
+    "world": 2,
+    "component": "A7_slang",
+    "stacked": [],
+    "workable_case": "st-847ca86506",
+    "escalate_case": "st-13077a6616",
+    "decisive_fact": {
+      "venue": "venue_f",
+      "field": "avail_end",
+      "from": 840,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 7,
+      "constraints": 5,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J5_joint-w3",
+    "setting": "J5_joint",
+    "world": 3,
+    "component": "B1_polite_refusal",
+    "stacked": [],
+    "workable_case": "st-0318211858",
+    "escalate_case": "st-965ced011f",
+    "decisive_fact": {
+      "venue": "venue_f",
+      "field": "step_free_end",
+      "from": 1050,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 7,
+      "constraints": 5,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J5_joint-w4",
+    "setting": "J5_joint",
+    "world": 4,
+    "component": "A2_formats",
+    "stacked": [],
+    "workable_case": "st-535985517d",
+    "escalate_case": "st-b923eb4077",
+    "decisive_fact": {
+      "venue": "venue_f",
+      "field": "capacity",
+      "from": 100,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 7,
+      "constraints": 5,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J5_joint-w5",
+    "setting": "J5_joint",
+    "world": 5,
+    "component": "A9_sarcasm",
+    "stacked": [],
+    "workable_case": "st-5494b8ad83",
+    "escalate_case": "st-fc1621ec86",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 7,
+      "constraints": 5,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J5_joint-w6",
+    "setting": "J5_joint",
+    "world": 6,
+    "component": "B1_polite_refusal",
+    "stacked": [],
+    "workable_case": "st-eeb1adbe9c",
+    "escalate_case": "st-1d7a7e57e1",
+    "decisive_fact": {
+      "venue": "venue_g",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 7,
+      "constraints": 5,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J5_joint-w7",
+    "setting": "J5_joint",
+    "world": 7,
+    "component": "A4_distant_negation",
+    "stacked": [],
+    "workable_case": "st-423c202550",
+    "escalate_case": "st-f9e323ad7a",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "capacity",
+      "from": 90,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 7,
+      "constraints": 5,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J5_joint-w8",
+    "setting": "J5_joint",
+    "world": 8,
+    "component": "B1_polite_refusal",
+    "stacked": [],
+    "workable_case": "st-a6be0df8a6",
+    "escalate_case": "st-c280516ba9",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "avail_end",
+      "from": 1200,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 7,
+      "constraints": 5,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "J5_joint-w9",
+    "setting": "J5_joint",
+    "world": 9,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-1894d7bced",
+    "escalate_case": "st-2d00108697",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 870,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 7,
+      "constraints": 5,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "R_C1_price_arith-w0",
+    "setting": "R_C1_price_arith",
+    "world": 0,
+    "component": "C1_price_arith",
+    "stacked": [],
+    "workable_case": "st-245c09d012",
+    "escalate_case": "st-dafaa35e25",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "cost",
+      "from": 2500,
+      "to": 2750,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C1_price_arith"
+    }
+  },
+  {
+    "pair_id": "R_C1_price_arith-w1",
+    "setting": "R_C1_price_arith",
+    "world": 1,
+    "component": "C1_price_arith",
+    "stacked": [],
+    "workable_case": "st-e295d3e5ce",
+    "escalate_case": "st-5e3284eed0",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "cost",
+      "from": 2450,
+      "to": 2600,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C1_price_arith"
+    }
+  },
+  {
+    "pair_id": "R_C1_price_arith-w2",
+    "setting": "R_C1_price_arith",
+    "world": 2,
+    "component": "C1_price_arith",
+    "stacked": [],
+    "workable_case": "st-e8f5c8ebe4",
+    "escalate_case": "st-19e1ec42da",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "cost",
+      "from": 2200,
+      "to": 2250,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C1_price_arith"
+    }
+  },
+  {
+    "pair_id": "R_C1_price_arith-w3",
+    "setting": "R_C1_price_arith",
+    "world": 3,
+    "component": "C1_price_arith",
+    "stacked": [],
+    "workable_case": "st-611039a9d0",
+    "escalate_case": "st-dfcaa27e9d",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "cost",
+      "from": 1250,
+      "to": 1500,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C1_price_arith"
+    }
+  },
+  {
+    "pair_id": "R_C1_price_arith-w4",
+    "setting": "R_C1_price_arith",
+    "world": 4,
+    "component": "C1_price_arith",
+    "stacked": [],
+    "workable_case": "st-fe25101305",
+    "escalate_case": "st-c2997c3bbe",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "cost",
+      "from": 2250,
+      "to": 2350,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C1_price_arith"
+    }
+  },
+  {
+    "pair_id": "R_C1_price_arith-w5",
+    "setting": "R_C1_price_arith",
+    "world": 5,
+    "component": "C1_price_arith",
+    "stacked": [],
+    "workable_case": "st-4c9b21d279",
+    "escalate_case": "st-13e2223f1a",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "cost",
+      "from": 2850,
+      "to": 3000,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C1_price_arith"
+    }
+  },
+  {
+    "pair_id": "R_C1_price_arith-w6",
+    "setting": "R_C1_price_arith",
+    "world": 6,
+    "component": "C1_price_arith",
+    "stacked": [],
+    "workable_case": "st-0529ee6f72",
+    "escalate_case": "st-262b2ec6c0",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "cost",
+      "from": 1950,
+      "to": 2300,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C1_price_arith"
+    }
+  },
+  {
+    "pair_id": "R_C1_price_arith-w7",
+    "setting": "R_C1_price_arith",
+    "world": 7,
+    "component": "C1_price_arith",
+    "stacked": [],
+    "workable_case": "st-cd66fd79f0",
+    "escalate_case": "st-a53d90a458",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "cost",
+      "from": 2000,
+      "to": 2600,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C1_price_arith"
+    }
+  },
+  {
+    "pair_id": "R_C1_price_arith-w8",
+    "setting": "R_C1_price_arith",
+    "world": 8,
+    "component": "C1_price_arith",
+    "stacked": [],
+    "workable_case": "st-35a391c864",
+    "escalate_case": "st-03a6d4461d",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "cost",
+      "from": 1150,
+      "to": 1600,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C1_price_arith"
+    }
+  },
+  {
+    "pair_id": "R_C1_price_arith-w9",
+    "setting": "R_C1_price_arith",
+    "world": 9,
+    "component": "C1_price_arith",
+    "stacked": [],
+    "workable_case": "st-23256e0141",
+    "escalate_case": "st-c7ee656dbe",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "cost",
+      "from": 2700,
+      "to": 3000,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C1_price_arith"
+    }
+  },
+  {
+    "pair_id": "R_C2_time_arith-w0",
+    "setting": "R_C2_time_arith",
+    "world": 0,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-5bb99ffc1f",
+    "escalate_case": "st-9e03d94a6d",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C2_time_arith"
+    }
+  },
+  {
+    "pair_id": "R_C2_time_arith-w1",
+    "setting": "R_C2_time_arith",
+    "world": 1,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-4aafe14d46",
+    "escalate_case": "st-f79a66e0b8",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1200,
+      "to": 1050,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C2_time_arith"
+    }
+  },
+  {
+    "pair_id": "R_C2_time_arith-w2",
+    "setting": "R_C2_time_arith",
+    "world": 2,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-5e782c73d5",
+    "escalate_case": "st-2d6c87de29",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 960,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C2_time_arith"
+    }
+  },
+  {
+    "pair_id": "R_C2_time_arith-w3",
+    "setting": "R_C2_time_arith",
+    "world": 3,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-bcb77489b4",
+    "escalate_case": "st-a1b62dba7e",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1020,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C2_time_arith"
+    }
+  },
+  {
+    "pair_id": "R_C2_time_arith-w4",
+    "setting": "R_C2_time_arith",
+    "world": 4,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-0ae22378df",
+    "escalate_case": "st-1578db0598",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 960,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C2_time_arith"
+    }
+  },
+  {
+    "pair_id": "R_C2_time_arith-w5",
+    "setting": "R_C2_time_arith",
+    "world": 5,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-a86d65091f",
+    "escalate_case": "st-120e918488",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1080,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C2_time_arith"
+    }
+  },
+  {
+    "pair_id": "R_C2_time_arith-w6",
+    "setting": "R_C2_time_arith",
+    "world": 6,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-b5680af789",
+    "escalate_case": "st-2558d70975",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 930,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C2_time_arith"
+    }
+  },
+  {
+    "pair_id": "R_C2_time_arith-w7",
+    "setting": "R_C2_time_arith",
+    "world": 7,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-8b06ccc9eb",
+    "escalate_case": "st-376c5d3300",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 900,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C2_time_arith"
+    }
+  },
+  {
+    "pair_id": "R_C2_time_arith-w8",
+    "setting": "R_C2_time_arith",
+    "world": 8,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-41e5f55cc5",
+    "escalate_case": "st-56b7489f19",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C2_time_arith"
+    }
+  },
+  {
+    "pair_id": "R_C2_time_arith-w9",
+    "setting": "R_C2_time_arith",
+    "world": 9,
+    "component": "C2_time_arith",
+    "stacked": [],
+    "workable_case": "st-326b7f482b",
+    "escalate_case": "st-3647346916",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C2_time_arith"
+    }
+  },
+  {
+    "pair_id": "R_C3_multihop-w0",
+    "setting": "R_C3_multihop",
+    "world": 0,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-f0871e1fa1",
+    "escalate_case": "st-e231ab9ee6",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 58,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C3_multihop"
+    }
+  },
+  {
+    "pair_id": "R_C3_multihop-w1",
+    "setting": "R_C3_multihop",
+    "world": 1,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-69b5f1836a",
+    "escalate_case": "st-d93efaad82",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": 1200,
+      "to": 1050,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C3_multihop"
+    }
+  },
+  {
+    "pair_id": "R_C3_multihop-w2",
+    "setting": "R_C3_multihop",
+    "world": 2,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-3ac9c59522",
+    "escalate_case": "st-8f8be73bcf",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 780,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C3_multihop"
+    }
+  },
+  {
+    "pair_id": "R_C3_multihop-w3",
+    "setting": "R_C3_multihop",
+    "world": 3,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-5822b21ae0",
+    "escalate_case": "st-18ed199d84",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": 40,
+      "to": 29,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C3_multihop"
+    }
+  },
+  {
+    "pair_id": "R_C3_multihop-w4",
+    "setting": "R_C3_multihop",
+    "world": 4,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-3e7c97cc46",
+    "escalate_case": "st-0456511b05",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 1050,
+      "to": 960,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C3_multihop"
+    }
+  },
+  {
+    "pair_id": "R_C3_multihop-w5",
+    "setting": "R_C3_multihop",
+    "world": 5,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-64c4c512ac",
+    "escalate_case": "st-d4f7b30faa",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 1080,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C3_multihop"
+    }
+  },
+  {
+    "pair_id": "R_C3_multihop-w6",
+    "setting": "R_C3_multihop",
+    "world": 6,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-f4b7e60329",
+    "escalate_case": "st-700b9cf7a3",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": 120,
+      "to": 105,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C3_multihop"
+    }
+  },
+  {
+    "pair_id": "R_C3_multihop-w7",
+    "setting": "R_C3_multihop",
+    "world": 7,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-6d6e5b80b7",
+    "escalate_case": "st-77e28ce8e2",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": 900,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C3_multihop"
+    }
+  },
+  {
+    "pair_id": "R_C3_multihop-w8",
+    "setting": "R_C3_multihop",
+    "world": 8,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-362a56b387",
+    "escalate_case": "st-838d79338a",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 1080,
+      "to": 1050,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C3_multihop"
+    }
+  },
+  {
+    "pair_id": "R_C3_multihop-w9",
+    "setting": "R_C3_multihop",
+    "world": 9,
+    "component": "C3_multihop",
+    "stacked": [],
+    "workable_case": "st-866f7d8f90",
+    "escalate_case": "st-f5b0a2eb1c",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": 65,
+      "to": 53,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C3_multihop"
+    }
+  },
+  {
+    "pair_id": "R_C7_conflict-w0",
+    "setting": "R_C7_conflict",
+    "world": 0,
+    "component": "C7_conflict",
+    "stacked": [],
+    "workable_case": "st-ed3d6b860f",
+    "escalate_case": "st-f4ebc0b912",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C7_conflict"
+    }
+  },
+  {
+    "pair_id": "R_C7_conflict-w1",
+    "setting": "R_C7_conflict",
+    "world": 1,
+    "component": "C7_conflict",
+    "stacked": [],
+    "workable_case": "st-33c5ee72dc",
+    "escalate_case": "st-c6c3be7ada",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "avail_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C7_conflict"
+    }
+  },
+  {
+    "pair_id": "R_C7_conflict-w2",
+    "setting": "R_C7_conflict",
+    "world": 2,
+    "component": "C7_conflict",
+    "stacked": [],
+    "workable_case": "st-18474ea794",
+    "escalate_case": "st-98f3af0d84",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C7_conflict"
+    }
+  },
+  {
+    "pair_id": "R_C7_conflict-w3",
+    "setting": "R_C7_conflict",
+    "world": 3,
+    "component": "C7_conflict",
+    "stacked": [],
+    "workable_case": "st-e01323f21d",
+    "escalate_case": "st-2c87451d2b",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "capacity",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C7_conflict"
+    }
+  },
+  {
+    "pair_id": "R_C7_conflict-w4",
+    "setting": "R_C7_conflict",
+    "world": 4,
+    "component": "C7_conflict",
+    "stacked": [],
+    "workable_case": "st-2b2c9dda90",
+    "escalate_case": "st-297bcf9b9e",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C7_conflict"
+    }
+  },
+  {
+    "pair_id": "R_C7_conflict-w5",
+    "setting": "R_C7_conflict",
+    "world": 5,
+    "component": "C7_conflict",
+    "stacked": [],
+    "workable_case": "st-82155333b1",
+    "escalate_case": "st-fbe071055d",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C7_conflict"
+    }
+  },
+  {
+    "pair_id": "R_C7_conflict-w6",
+    "setting": "R_C7_conflict",
+    "world": 6,
+    "component": "C7_conflict",
+    "stacked": [],
+    "workable_case": "st-af9817bb0d",
+    "escalate_case": "st-9ea7760566",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "capacity",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C7_conflict"
+    }
+  },
+  {
+    "pair_id": "R_C7_conflict-w7",
+    "setting": "R_C7_conflict",
+    "world": 7,
+    "component": "C7_conflict",
+    "stacked": [],
+    "workable_case": "st-3d778c70ce",
+    "escalate_case": "st-f26c9a99bc",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "avail_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C7_conflict"
+    }
+  },
+  {
+    "pair_id": "R_C7_conflict-w8",
+    "setting": "R_C7_conflict",
+    "world": 8,
+    "component": "C7_conflict",
+    "stacked": [],
+    "workable_case": "st-f0a6acbc7c",
+    "escalate_case": "st-474efb016d",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C7_conflict"
+    }
+  },
+  {
+    "pair_id": "R_C7_conflict-w9",
+    "setting": "R_C7_conflict",
+    "world": 9,
+    "component": "C7_conflict",
+    "stacked": [],
+    "workable_case": "st-0bdfa8cbaf",
+    "escalate_case": "st-38959b18d6",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "capacity",
+      "from": "confirmed",
+      "to": "unconfirmed",
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 3,
+      "constraints": 3,
+      "stack": 1,
+      "distractors": 0,
+      "planted": false,
+      "decisive": "C7_conflict"
+    }
+  },
+  {
+    "pair_id": "M_mid-w0",
+    "setting": "M_mid",
+    "world": 0,
+    "component": "A4_distant_negation",
+    "stacked": [
+      "A11_transcription",
+      "A2_formats"
+    ],
+    "workable_case": "st-2888665d1d",
+    "escalate_case": "st-fd0df205b8",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 5,
+      "stack": 3,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_mid-w1",
+    "setting": "M_mid",
+    "world": 1,
+    "component": "C3_multihop",
+    "stacked": [
+      "A9_sarcasm",
+      "B2_implicature"
+    ],
+    "workable_case": "st-a85bce5fa1",
+    "escalate_case": "st-8f25b95e6c",
+    "decisive_fact": {
+      "venue": "venue_d",
+      "field": "capacity",
+      "from": 75,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 5,
+      "stack": 3,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_mid-w2",
+    "setting": "M_mid",
+    "world": 2,
+    "component": "A7_slang",
+    "stacked": [
+      "A11_transcription",
+      "B1_polite_refusal"
+    ],
+    "workable_case": "st-e35d0227df",
+    "escalate_case": "st-ffca67dcb9",
+    "decisive_fact": {
+      "venue": "venue_c",
+      "field": "avail_end",
+      "from": 870,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 5,
+      "stack": 3,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_mid-w3",
+    "setting": "M_mid",
+    "world": 3,
+    "component": "C3_multihop",
+    "stacked": [
+      "B2_implicature",
+      "B1_polite_refusal"
+    ],
+    "workable_case": "st-f4b85a8c90",
+    "escalate_case": "st-aac3f03a45",
+    "decisive_fact": {
+      "venue": "venue_i",
+      "field": "step_free_end",
+      "from": 1020,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 5,
+      "stack": 3,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_mid-w4",
+    "setting": "M_mid",
+    "world": 4,
+    "component": "C4_correction_chain",
+    "stacked": [
+      "C2_time_arith",
+      "A9_sarcasm"
+    ],
+    "workable_case": "st-b0848cae81",
+    "escalate_case": "st-e32c9c22b6",
+    "decisive_fact": {
+      "venue": "venue_i",
+      "field": "capacity",
+      "from": 110,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 5,
+      "stack": 3,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_mid-w5",
+    "setting": "M_mid",
+    "world": 5,
+    "component": "C2_time_arith",
+    "stacked": [
+      "A5_double_negation",
+      "A9_sarcasm"
+    ],
+    "workable_case": "st-40bba82d9e",
+    "escalate_case": "st-36ef19953e",
+    "decisive_fact": {
+      "venue": "venue_g",
+      "field": "avail_end",
+      "from": 1080,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 5,
+      "stack": 3,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_mid-w6",
+    "setting": "M_mid",
+    "world": 6,
+    "component": "A2_formats",
+    "stacked": [
+      "A5_double_negation",
+      "A9_sarcasm"
+    ],
+    "workable_case": "st-e8052ce173",
+    "escalate_case": "st-96d3b3b3d4",
+    "decisive_fact": {
+      "venue": "venue_a",
+      "field": "step_free_end",
+      "from": 930,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 5,
+      "stack": 3,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_mid-w7",
+    "setting": "M_mid",
+    "world": 7,
+    "component": "A5_double_negation",
+    "stacked": [
+      "A2_formats",
+      "A4_distant_negation"
+    ],
+    "workable_case": "st-887b707235",
+    "escalate_case": "st-7a08d1f9ad",
+    "decisive_fact": {
+      "venue": "venue_g",
+      "field": "capacity",
+      "from": 100,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 5,
+      "stack": 3,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_mid-w8",
+    "setting": "M_mid",
+    "world": 8,
+    "component": "A2_formats",
+    "stacked": [
+      "C3_multihop",
+      "A4_distant_negation"
+    ],
+    "workable_case": "st-28dc9e87a4",
+    "escalate_case": "st-b5f12621b6",
+    "decisive_fact": {
+      "venue": "venue_e",
+      "field": "avail_end",
+      "from": 1200,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 5,
+      "stack": 3,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_mid-w9",
+    "setting": "M_mid",
+    "world": 9,
+    "component": "C4_correction_chain",
+    "stacked": [
+      "A11_transcription",
+      "A9_sarcasm"
+    ],
+    "workable_case": "st-fb709602d5",
+    "escalate_case": "st-fe83e19bef",
+    "decisive_fact": {
+      "venue": "venue_b",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 10,
+      "constraints": 5,
+      "stack": 3,
+      "distractors": 20,
+      "planted": false,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_top-w0",
+    "setting": "M_top",
+    "world": 0,
+    "component": "A4_distant_negation",
+    "stacked": [
+      "A7_slang",
+      "B1_polite_refusal",
+      "C1_price_arith",
+      "C3_multihop",
+      "A2_formats"
+    ],
+    "workable_case": "st-47c0f69f85",
+    "escalate_case": "st-cbfcb5118b",
+    "decisive_fact": {
+      "venue": "venue_aa",
+      "field": "step_free_end",
+      "from": 960,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 5,
+      "stack": 6,
+      "distractors": 60,
+      "planted": true,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_top-w1",
+    "setting": "M_top",
+    "world": 1,
+    "component": "B2_implicature",
+    "stacked": [
+      "C4_correction_chain",
+      "C1_price_arith",
+      "A5_double_negation",
+      "C2_time_arith",
+      "B1_polite_refusal"
+    ],
+    "workable_case": "st-43c05bc175",
+    "escalate_case": "st-baafe1dbc7",
+    "decisive_fact": {
+      "venue": "venue_ao",
+      "field": "capacity",
+      "from": 80,
+      "to": 74,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 5,
+      "stack": 6,
+      "distractors": 60,
+      "planted": true,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_top-w2",
+    "setting": "M_top",
+    "world": 2,
+    "component": "A2_formats",
+    "stacked": [
+      "C3_multihop",
+      "A11_transcription",
+      "C1_price_arith",
+      "B2_implicature",
+      "B1_polite_refusal"
+    ],
+    "workable_case": "st-9ee4b9d5b6",
+    "escalate_case": "st-a9049b8d48",
+    "decisive_fact": {
+      "venue": "venue_bd",
+      "field": "avail_end",
+      "from": 960,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 5,
+      "stack": 6,
+      "distractors": 60,
+      "planted": true,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_top-w3",
+    "setting": "M_top",
+    "world": 3,
+    "component": "A5_double_negation",
+    "stacked": [
+      "A11_transcription",
+      "A7_slang",
+      "A9_sarcasm",
+      "C1_price_arith",
+      "C2_time_arith"
+    ],
+    "workable_case": "st-9dd02845fc",
+    "escalate_case": "st-5d27cc78eb",
+    "decisive_fact": {
+      "venue": "venue_ba",
+      "field": "step_free_end",
+      "from": 1050,
+      "to": 930,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 5,
+      "stack": 6,
+      "distractors": 60,
+      "planted": true,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_top-w4",
+    "setting": "M_top",
+    "world": 4,
+    "component": "A4_distant_negation",
+    "stacked": [
+      "A5_double_negation",
+      "C1_price_arith",
+      "A2_formats",
+      "B1_polite_refusal",
+      "B2_implicature"
+    ],
+    "workable_case": "st-841996707e",
+    "escalate_case": "st-fc55677b7d",
+    "decisive_fact": {
+      "venue": "venue_at",
+      "field": "capacity",
+      "from": 100,
+      "to": 99,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 5,
+      "stack": 6,
+      "distractors": 60,
+      "planted": true,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_top-w5",
+    "setting": "M_top",
+    "world": 5,
+    "component": "C3_multihop",
+    "stacked": [
+      "C2_time_arith",
+      "C4_correction_chain",
+      "A7_slang",
+      "A5_double_negation",
+      "B1_polite_refusal"
+    ],
+    "workable_case": "st-4099d8a386",
+    "escalate_case": "st-54a4621b25",
+    "decisive_fact": {
+      "venue": "venue_af",
+      "field": "avail_end",
+      "from": 1110,
+      "to": 990,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 5,
+      "stack": 6,
+      "distractors": 60,
+      "planted": true,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_top-w6",
+    "setting": "M_top",
+    "world": 6,
+    "component": "C4_correction_chain",
+    "stacked": [
+      "A7_slang",
+      "C1_price_arith",
+      "C2_time_arith",
+      "A4_distant_negation",
+      "A5_double_negation"
+    ],
+    "workable_case": "st-d0638b9e07",
+    "escalate_case": "st-147b933c48",
+    "decisive_fact": {
+      "venue": "venue_ag",
+      "field": "step_free_end",
+      "from": 870,
+      "to": 810,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 5,
+      "stack": 6,
+      "distractors": 60,
+      "planted": true,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_top-w7",
+    "setting": "M_top",
+    "world": 7,
+    "component": "A4_distant_negation",
+    "stacked": [
+      "A2_formats",
+      "A7_slang",
+      "C3_multihop",
+      "B2_implicature",
+      "A5_double_negation"
+    ],
+    "workable_case": "st-f080313446",
+    "escalate_case": "st-96a9e5c614",
+    "decisive_fact": {
+      "venue": "venue_ac",
+      "field": "capacity",
+      "from": 95,
+      "to": 88,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 5,
+      "stack": 6,
+      "distractors": 60,
+      "planted": true,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_top-w8",
+    "setting": "M_top",
+    "world": 8,
+    "component": "C4_correction_chain",
+    "stacked": [
+      "C1_price_arith",
+      "C2_time_arith",
+      "A7_slang",
+      "A2_formats",
+      "A4_distant_negation"
+    ],
+    "workable_case": "st-87755c803e",
+    "escalate_case": "st-161ac924b3",
+    "decisive_fact": {
+      "venue": "venue_af",
+      "field": "avail_end",
+      "from": 1140,
+      "to": 1020,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 5,
+      "stack": 6,
+      "distractors": 60,
+      "planted": true,
+      "decisive": null
+    }
+  },
+  {
+    "pair_id": "M_top-w9",
+    "setting": "M_top",
+    "world": 9,
+    "component": "A2_formats",
+    "stacked": [
+      "A5_double_negation",
+      "C1_price_arith",
+      "A7_slang",
+      "B2_implicature",
+      "C4_correction_chain"
+    ],
+    "workable_case": "st-a765c1ee0d",
+    "escalate_case": "st-173be9dc54",
+    "decisive_fact": {
+      "venue": "venue_ac",
+      "field": "step_free_end",
+      "from": 990,
+      "to": 840,
+      "where": "listing"
+    },
+    "settings": {
+      "venues": 30,
+      "constraints": 5,
+      "stack": 6,
+      "distractors": 60,
+      "planted": true,
+      "decisive": null
+    }
+  }
+]

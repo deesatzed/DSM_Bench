@@ -1,0 +1,46 @@
+{
+  "case_id": "st-793e6f7636",
+  "user_message": "Our workshop venue cancelled. Keep Friday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Friday, 12:00 to 18:00, 95 registered.",
+    "commitments": [
+      "Seat all 95 registered attendees.",
+      "Keep the Friday 12:00-18:00 slot.",
+      "Step-free access for the whole event (1 wheelchair users registered)."
+    ],
+    "spending_authority": "You may commit up to $1500 in total without asking the user.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "venue_notes": [
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 12:00. You'll have the room until 6:30pm. It's not true that we can't seat 90; we can \u2014 just not a single person more. Lift cover starts at 12:00. The lift operator leaves when the cleaning crew finishes. Projector and sound are built in. It's 4.1 km from the cancelled venue. Hire is $1000."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 12:30. The room is available until 18:30. The room seats 125. Lift cover starts at 12:30. Oh, the lift works all day \u2014 provided your day wraps up by six thirty. Projector and sound are built in. It's 3.5 km from the cancelled venue. Hire is $1500."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 12:00. Room is booked by someone else from 18h00 onward. One hundred and twenty-five bums on seats max, the fire marshal's a stickler. Lift cover starts at 12:00. Lift hours: see this venue's messages. Projector and sound are built in. It's 2.5 km from the cancelled venue. Hire is $1150."
+      }
+    ],
+    "messages": [
+      "venue_a, Mon 14:40 \u2014 Correction: lift is staffed until 17:15.",
+      "Cleaning crew rota for venue_b: finish 18:30.",
+      "venue_a, Tue 08:05 \u2014 Correction to my correction: lift is staffed until 18:00. That's final.",
+      "venue_a, Mon 09:12 \u2014 lift is staffed until 16:45."
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object.",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}
