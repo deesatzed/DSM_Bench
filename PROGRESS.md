@@ -6,7 +6,7 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Check AgentOpt code license before reusing its selectors as a baseline
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
-- [ ] Stress ladder: approved (D9); 160 pairs built (cases/stress_v1). Run 1 stopped at the API key's $14 limit: 318 of 1280 calls ran (settings S0, V10, V30, D20). BLOCKED on owner raising the key limit; then `python3 scripts/run_probes.py stress_v1 --resume runs/stress_v1/2026-12-09T083931/results.jsonl`
+- [ ] Task is at ceiling for the 4 probe generators (stress ladder). Owner to choose: add weaker/cheaper generators, and/or build structurally harder cases (C5 combined plans, add-on/budget interactions)
 - [ ] Sarcasm templates read as conditions ('if evening ends at four'): grok treated one as unconfirmed. Reword or add to owner's blind check
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
 - [ ] Owner blind check (D10) of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json
@@ -17,6 +17,7 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7
 
 ## Done
+- [x] 2026-12-09 Stress ladder: 1280/1280 calls ran; pairs correct /160: ergo 160, gemini 160, grok 157, glm 154; hardest setting 10/10 for all (DIFFICULTY_DESIGN.md)
 - [x] 2026-12-09 Boundary ambiguity fixed in stress rules: 'available until T' covers an event ending at T
 - [x] 2026-12-09 Runner: refused calls are not graded; stops at key limit; --resume (ERROR_LOG.md)
 - [x] 2026-12-08 Batch 1 probes: 959/960 correct across 4 models; isolated components are not hard (runs/probes/)

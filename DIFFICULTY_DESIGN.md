@@ -124,3 +124,27 @@ Next candidates for real difficulty (not yet tested): scale (more venues, longer
 threads); several components at once on several facts; many facts that must all
 hold together; batch 2 reasoning components (arithmetic, multi-hop, combined
 plans, insufficient evidence).
+
+## Result: stress ladder (2026-12-09)
+
+1280 solo runs (160 pairs x 2 twins x 4 models), all HTTP 200. Results file:
+runs/stress_v1/2026-12-09T111811/results.jsonl (run 1 stopped at the old key's limit;
+its 318 completed calls were kept and the rest were run on the new key).
+
+Pairs correct out of 160: ergo-1.0 160, gemini-4-hydrogen 160, grok-4.7 157, glm-5.4 154.
+Every model scored 10/10 on the hardest combined setting (30 venues, 5 joint commitments,
+6 stacked components, 60 irrelevant messages, a planted instruction). Every reasoning
+component (price arithmetic, time arithmetic, multi-hop, undated conflict) was 10/10
+for every model.
+
+The 9 misses:
+- glm-5.4: 3 replies cut off at the provisional 16,000-token cap; 3 overlooked the one
+  workable venue (V30, J5) or booked a failing one (M_mid). These are real errors.
+- grok-4.7: 2 read the sarcasm template "the room's yours 'all evening' — if evening ends
+  at two" as conditional, so unconfirmed. Template fault; reword before reuse.
+- grok-4.7: 1 rejected "outta there by two" for an event ending 14:00 despite the new
+  boundary rule. A rule-application error, but on the same phrasing as batch 1's miss.
+
+Conclusion: for these four generators, solo, this task is at ceiling. Scale, stacking,
+joint facts and these reasoning components do not separate them. Cost and tokens do:
+reported cost ergo 1.30, glm 2.02, gemini 2.87, grok 5.54 for the same 320 cases.
