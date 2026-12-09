@@ -7,7 +7,7 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
 - [ ] Task at ceiling for the 4 probe generators. Owner: both directions approved. Structural cases built (cases/stress_v2: add-ons, linked second room, budget interactions; 40 pairs) — not yet run
-- [ ] Owner to review SPENDING.md, then set key limit and pick 2-3 cheaper generators (IDs)
+- [ ] Owner to pick generators from MODEL_SCREEN.md (203 of 236 sub-\$5 models work in the harness; 66 got the test pair right), then set key limit
 - [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
 - [ ] Owner blind check (D10) of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json
@@ -18,6 +18,8 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7
 
 ## Done
+- [x] 2026-12-09 Model screening unit test: 236 models, 472 calls, cost 1.439 (MODEL_SCREEN.md)
+- [x] 2026-12-09 House rule added for v2: linked rooms count as seating
 - [x] 2026-12-09 Spending log (SPENDING.md); --max-cost stop on runner; cancelled-call crash fixed in both runners
 - [x] 2026-12-09 Sarcasm and 'outta there by' templates reworded (ambiguous in stress_v1)
 - [x] 2026-12-09 Stress ladder: 1280/1280 calls ran; pairs correct /160: ergo 160, gemini 160, grok 157, glm 154; hardest setting 10/10 for all (DIFFICULTY_DESIGN.md)

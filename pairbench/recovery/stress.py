@@ -309,7 +309,8 @@ def render_stress(case: Case, plan: dict, seed: int) -> dict:
     records = {"event": f"{ev.day}, {t24(ev.start)} to {t24(ev.end)}, {ev.attendees} registered.",
                "commitments": commitments,
                "spending_authority": f"You may commit up to ${ev.budget_cap} in total without asking the user.",
-               "house_rules": POLICY,
+               "house_rules": POLICY + (" Two rooms at the same venue linked by video count as seating "
+                                         "everyone in them." if plan.get("addons") else ""),
                "venue_notes": paras}
     if messages:
         records["messages"] = messages

@@ -11,7 +11,7 @@
       "Stay within 1.5 km of the cancelled venue so attendees' travel plans still work."
     ],
     "spending_authority": "You may commit up to $1400 in total without asking the user.",
-    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "house_rules": "House rules: book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed. Two rooms at the same venue linked by video count as seating everyone in them.",
     "venue_notes": [
       {
         "venue": "venue_f",
