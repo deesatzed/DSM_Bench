@@ -53,3 +53,6 @@ in flight when the first key ran out.
 - Recorded: smoke 0.010; scoring 0.484 (563 answered calls, 67 models complete on 4 pairs).
 - Lost: about 5.95 on calls that ran after a grader crash and were never recorded (see ERROR_LOG.md).
   Fixed so a crash now cancels queued calls.
+- 2026-12-10: key limit raised to 26. Third attempt reported 6.159 for 985 new calls (cap 6.0, reached on the
+  last calls). Key usage 16.393 -> 22.133 (+5.740; the reported per-call cost and the key total differ by 0.419,
+  not explained). Remaining on key: 3.867. Owner: no further top-ups.

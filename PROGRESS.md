@@ -7,10 +7,8 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
 - [ ] Task at ceiling for the 4 probe generators. Owner: both directions approved. Structural cases built (cases/stress_v2: add-ons, linked second room, budget interactions; 40 pairs) — not yet run
-- [ ] Scoring run (4 stress_v2 pairs per screened model) is incomplete: 67 of 194 models scored, then a grader
-      crash let ~980 unrecorded calls run (~5.95 lost, key exhausted at 16.39/16). Fixed (paid_pool, grader).
-      To finish: owner raises key limit; resume with
-      `score_models.py runs/screen/2026-12-09T115010/screen.jsonl stress_v2 X1_addons-w0,X2_split-w0,X3_split_mid-w0,X4_split_top-w0 --resume runs/raw/score_2026-12-09T180909.jsonl --max-cost X`
+- [x] Scoring run: 189 of 194 models graded on 4 stress_v2 pairs (MODEL_SCREEN.md). 16 got 4/4.
+- [ ] Owner to pick strong + weak generators for the decision-model experiments. Budget left on key: 3.867, final.
 - [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
 - [ ] Owner blind check (D10) of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json
