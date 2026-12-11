@@ -43,3 +43,8 @@ qwen/qwen3.8-27b 0.0864, meta/muse-spark-1.3 0.0902, meta/muse-spark-open 0.0952
 moonshotai/kimi-k2.7-code 0.0956, z-ai/glm-5.4 0.0987, meta/muse-spark-1.2 0.1195, elorian/glimpse 0.1287.
 Current probe models: glm-5.4 4/4; amazon/ergo-1.0 2/4 (0.0677); openai/gpt-6-luna 2/4 (0.0038).
 Caveat: 4 pairs per model; the scores are rough.
+
+**Correction (2026-12-11): read METHOD_REVIEW.md section 1 first.** Pair X3_split_mid-w0 has a faulty
+answer key: it needs a portable ramp to stand in for an unstaffed lift, a rule the case never states.
+On the three sound pairs the 189 models split 0/3: 58, 1/3: 17, 2/3: 40, 3/3: 74. The "4 of 4" list above
+mostly marks models that accepted the hidden rule. It is not a strength ranking.

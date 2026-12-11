@@ -8,7 +8,8 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
 - [ ] Task at ceiling for the 4 probe generators. Owner: both directions approved. Structural cases built (cases/stress_v2: add-ons, linked second room, budget interactions; 40 pairs) — not yet run
 - [x] Scoring run: 189 of 194 models graded on 4 stress_v2 pairs (MODEL_SCREEN.md). 16 got 4/4.
-- [ ] Owner to pick strong + weak generators for the decision-model experiments. Budget left on key: 3.867, final.
+- [ ] Owner to review METHOD_REVIEW.md and decide its section 6 (ramp rule, M1/M2, selection rule, budget split).
+      The earlier strong/weak suggestion is withdrawn: X3_split_mid-w0 has a faulty answer key. Budget left: 3.867, final.
 - [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
 - [ ] Owner blind check (D10) of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json

@@ -37,3 +37,12 @@ Format: date, error, cause, fix.
   lines while the process was still running.
 - Fix: pairbench/pool.py `paid_pool` cancels all queued jobs on any exception (only in-flight calls,
   at most the worker count, still finish). All five runners use it. tests/test_pool.py checks both paths.
+
+## 2026-12-11: Answer-key defect: portable ramp treated as replacing an unstaffed lift
+- Symptom: pair X3_split_mid-w0 was solved by only 13% of models. 58 of the 74 models perfect on the other
+  pairs escalated its workable twin, citing the lift gap. Item-rest correlation 0.22, against 0.60–0.73 for the others.
+- Cause: `check_plan` lets `portable_ramp` cover a lift-staffing gap. The case says "after that the upper
+  floor is stairs only" and the house rules never say a ramp covers it. This is the second hidden convention
+  (the first was linked rooms, 2026-12-09). Root cause: nothing checks that the solver's rules all appear in the case text.
+- Affects 3 of 40 stress_v2 pairs (X3: 1, X4: 2). Fix proposed in METHOD_REVIEW.md (M1 rule-coverage test;
+  owner to decide the ramp rule). Not yet fixed.
