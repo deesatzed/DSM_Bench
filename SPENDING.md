@@ -59,3 +59,6 @@ in flight when the first key ran out.
 - 2026-12-11 pilot (PILOT_RESULTS.md): run A 0.3256, run B 0.3265 (caps 0.30 each). Key: usage 23.201,
   remaining 2.799. usage_daily 0.650 matched the pilot's reported cost. Key expires 2026-12-16T16:15Z.
   Workspace weekly budget: 50, 12.49 left, resets 2026-12-14.
+- 2026-12-11 later: panel finish 0.280 + 0.287 (caps 0.25 each); trial smoke 0.013; trial 0.802 (cap 0.75;
+  decision-model calls 0.021, generator calls 0.782). Day total reported 2.034; key usage_daily 2.031.
+  Key remaining 1.417 (expires 2026-12-16T16:15Z).

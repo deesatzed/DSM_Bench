@@ -46,3 +46,13 @@ Format: date, error, cause, fix.
   (the first was linked rooms, 2026-12-09). Root cause: nothing checks that the solver's rules all appear in the case text.
 - Affects 3 of 40 stress_v2 pairs (X3: 1, X4: 2). Fix proposed in METHOD_REVIEW.md (M1 rule-coverage test;
   owner to decide the ramp rule). Not yet fixed.
+
+## 2026-12-11: Paired protocol fails at the question-writing step (trial pilot)
+- Symptom: paired arms scored below solo; 57 of the paired cases failed before the decision model was asked.
+- Causes: (1) PARSE_SYSTEM asks the generator to copy all records into `state`. On large cases its reply hit
+  the provisional 16,000-token cap (26 minimax failures, finish_reason "length"). (2) A weak generator
+  (bonsai-2-9b) writes malformed questions. (3) validate_questions does not check the API's 2–10 level rule for
+  score questions (3 HTTP 422).
+- Proposed fix (not yet applied; owner to approve as a protocol change before the rerun): the harness sends
+  the case records as `state` itself and the generator writes only questions; the validator mirrors the API's
+  limits; one repair retry with the validator's message, its cost counted and its rate reported.

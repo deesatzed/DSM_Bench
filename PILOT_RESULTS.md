@@ -37,3 +37,40 @@ ricursiveai/ripple-65b-preview. Reported cost: A 0.3256, B 0.3265. All calls HTT
    still stands.
 4. **Headroom.** The top five cheap models score 18–20 of 20 alone, so decision agents can only
    show a gain with weaker generators: minimax-m3.1-flash (15) and ternary-bonsai-2-9b (9) in this panel.
+
+## Panel finish runs (2026-12-11, pilotA2 / pilotB2)
+Resumed both runs for the models not reached, cap 0.25 each. Reported cost 0.280 and 0.287 (0.567 against
+the 0.50 promised; in-flight calls finish after the cap). 13 of 16 models now graded on all 20 pairs in both
+runs. meta/muse-ember partial. openai/gpt-6-luna and ricursiveai/ripple-65b-preview still not reached.
+New: nvidia/nemotron-3.5-super-vl 20 (19), particle-ai/particle-1 20 (20), inclusionai/lingsante-3.1-air-vl
+17 (16), anthropic/claude-haiku-5.5 16 (15). Run-to-run, 13 models: pair result differs in 35 of 273.
+Lowest item-rest correlation 0.29; no item flagged.
+
+## Decision-model pilot trial (2026-12-11, runs/trial/2026-12-11T140027_pilot)
+Design in scripts/run_trial.py docstring, fixed before running. Generators minimax/minimax-m3.1-flash and
+prism-ml/ternary-bonsai-2-9b; held-out pairs w5–w9 of each v3 setting (20 pairs); arms: solo, vote3 (majority
+of 3 solo answers, more generator calls than a paired run), and paired with each decision model in .env.
+Cap 0.75; reported cost 0.802 (decision-model calls 0.0206 of it, generator calls 0.7817). The cap stopped the
+run early, so arms have 13–16 pairs graded.
+
+Pairs right on pairs graded for both the arm and solo (arm-only wins / solo-only wins, exact McNemar p):
+| Generator | solo | vote3 | gemini-decision-1 | liquid d1.3-ultra | microsoft-decision-1.1 |
+|---|---|---|---|---|---|
+| minimax-m3.1-flash | 12/16 | 16/16 (4/0, p 0.125) | 10/15 (1/3) | 7/16 (1/6) | 9/15 (1/4) |
+| ternary-bonsai-2-9b | 6/15 | 5/15 (0/1) | 2/15 (0/4) | 4/14 (1/3) | 1/13 (0/4) |
+
+**Why the paired arms lost: mostly our protocol, not the decision models.**
+- The generator's question-writing step failed in 30 of minimax's paired cases and 27 of bonsai's.
+- Minimax: 26 of its failures were cut off at the provisional 16,000-token cap. The prompt
+  (PARSE_SYSTEM) asks the generator to copy every record into `state` for the decision model, and on large
+  cases that output does not fit. Median output of this step was 7,225 tokens.
+- Bonsai: malformed questions (invalid JSON 12, no questions 7, a choice with fewer than 2 options 6, others 2).
+- 3 decision calls were refused (HTTP 422) for score questions with 1 or 12 levels. Our validator does not
+  check the API's 2–10 level rule.
+- Where the paired run did reach the final call, single cases right were: minimax 64 paired against 60 solo
+  on the same cases; bonsai 37 paired against 42 solo. Those cases are not a fair sample (shorter cases get
+  through), so this is not evidence either way.
+
+**Conclusion.** The pairing idea has not had a fair test yet. Majority vote of 3 lifted the mid generator
+(16/16 against 12/16; not significant at this size). Decision-model calls cost little (0.02 of 0.80); the
+cost is the generator writing questions and state.
