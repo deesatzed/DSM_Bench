@@ -54,5 +54,8 @@ in flight when the first key ran out.
 - Lost: about 5.95 on calls that ran after a grader crash and were never recorded (see ERROR_LOG.md).
   Fixed so a crash now cancels queued calls.
 - 2026-12-10: key limit raised to 26. Third attempt reported 6.159 for 985 new calls (cap 6.0, reached on the
-  last calls). Key usage 16.393 -> 22.133 (+5.740; the reported per-call cost and the key total differ by 0.419,
-  not explained). Remaining on key: 3.867. Owner: no further top-ups.
+  last calls). Key usage 16.393 -> 22.133 (+5.740 at the time of reading; the key total lags: by 2026-12-11 it had caught up, and
+  16.393 -> 22.552 = 6.159, exactly the reported per-call cost). Remaining on key: 3.867. Owner: no further top-ups.
+- 2026-12-11 pilot (PILOT_RESULTS.md): run A 0.3256, run B 0.3265 (caps 0.30 each). Key: usage 23.201,
+  remaining 2.799. usage_daily 0.650 matched the pilot's reported cost. Key expires 2026-12-16T16:15Z.
+  Workspace weekly budget: 50, 12.49 left, resets 2026-12-14.

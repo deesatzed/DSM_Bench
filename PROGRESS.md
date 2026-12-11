@@ -13,8 +13,9 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
       removing the ramp sentence is caught in 48/48 cases). Legacy sets re-solve unchanged (760/760).
 - [x] cases/stress_v3: 80 pairs (20 per setting), rules v2. 11 pairs need a ramp.
 - [ ] Owner blind check: human_check/v3_batch_cases.md (8 cases; key in git-ignored human_check/keys/).
-- [ ] Pilot (D16): 16-model D15 panel (runs/panel_D15_2026-12-11.txt) x 20 v3 pairs, run twice for noise,
-      cap 0.30 per run. Analyse with scripts/analyze_pilot.py.
+- [~] Pilot (D16): ran twice (PILOT_RESULTS.md). 9 of 16 panel models fully graded; 6 pricier ones not reached
+      at the 0.30 cap. Run-to-run: 26/184 pair results changed. Difficulty order now holds (Y1>Y2>Y3>Y4).
+- [ ] Key expires 2026-12-16T16:15Z (2.799 left).
 - [ ] Batch 1 answer key (human_check/answer_key.json) is public on GitHub; batch 1 can no longer be blind for others.
 - [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
