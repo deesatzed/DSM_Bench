@@ -95,6 +95,34 @@ of experiments that separates the effect of role from the effect of model.
 Owner choices for the line-up experiment (2026-12-09): run it with both the strongest and
 the weakest generator from the stress ladder; the generator makes the final call.
 
+## D13. Ramp rule (owner, 2026-12-11)
+
+A portable ramp makes a stepped entrance step-free. It cannot replace a lift: when the lift is not
+staffed, the upper floor is not step-free. Implemented as rules version 2 (`Case.rules = 2`, world.py).
+Case sets made before this keep rules version 1 and grade exactly as they were run.
+
+## D14. Rule coverage and item audit before trusting results (owner, 2026-12-11)
+
+METHOD_REVIEW.md M1 and M2 approved. Every rule the solver applies has an id and a sentence, and
+tests/test_rules.py fails if a case omits one its answer depends on. Rules-v2 cases state every rule
+every time, so a rule's presence is never a hint. The owner blind-checks samples (D10).
+
+## D15. Model selection rule (owner, 2026-12-11; price cap provisional)
+
+Written before results are seen. Candidates must:
+- have passed the harness screen;
+- be listed on OpenRouter within 90 days of the run date;
+- not be a `~` alias;
+- cost at most $0.60 per million output tokens (the provisional cap; the owner may change it).
+
+Take one model per company: the most recently listed. Tiers come from measured ability on
+calibration items. Evaluation uses held-out items only. No hand edits to the resulting list.
+
+## D16. Spending: small cheap tests first (owner, 2026-12-11)
+
+Run small tests with inexpensive models first. The owner raises the key limit only once those show
+the method is sound. Every paid run has its own --max-cost cap.
+
 ## Open (need the owner's input)
 
 - None at the moment.

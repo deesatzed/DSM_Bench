@@ -1,0 +1,162 @@
+{
+  "case": {
+    "tier": 0,
+    "seed": 19,
+    "event": {
+      "day": "Monday",
+      "start": 690,
+      "end": 870,
+      "attendees": 50,
+      "wheelchair_users": 2,
+      "av_required": true,
+      "max_km": 2.0,
+      "budget_cap": 2700
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 60,
+        "avail_start": 570,
+        "avail_end": 870,
+        "step_free_start": 570,
+        "step_free_end": 870,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 1.1,
+        "cost": 2450,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": true
+      },
+      {
+        "id": "venue_b",
+        "capacity": 45,
+        "avail_start": 660,
+        "avail_end": 870,
+        "step_free_start": 660,
+        "step_free_end": 870,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": true,
+        "distance_km": 0.7,
+        "cost": 2550,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_c",
+        "capacity": 50,
+        "avail_start": 570,
+        "avail_end": 840,
+        "step_free_start": 570,
+        "step_free_end": 840,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 1.4,
+        "cost": 2550,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_d",
+        "capacity": 80,
+        "avail_start": 570,
+        "avail_end": 990,
+        "step_free_start": 570,
+        "step_free_end": 990,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 1.1,
+        "cost": 2750,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_e",
+        "capacity": 55,
+        "avail_start": 570,
+        "avail_end": 990,
+        "step_free_start": 570,
+        "step_free_end": 990,
+        "has_av": false,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 0.4,
+        "cost": 2250,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_f",
+        "capacity": 50,
+        "avail_start": 630,
+        "avail_end": 870,
+        "step_free_start": 630,
+        "step_free_end": 870,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": true,
+        "distance_km": 2.3,
+        "cost": 2650,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_g",
+        "capacity": 55,
+        "avail_start": 690,
+        "avail_end": 840,
+        "step_free_start": 690,
+        "step_free_end": 840,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 1.6,
+        "cost": 2450,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      }
+    ],
+    "updates": [],
+    "rules": 2
+  },
+  "setting": "Y1_addons",
+  "plan": {
+    "slots": [
+      {
+        "venue": "venue_g",
+        "field": "avail_end",
+        "component": "B1_polite_refusal",
+        "role": "deciding",
+        "params": {}
+      },
+      {
+        "venue": "venue_d",
+        "field": "avail_end",
+        "component": "B1_polite_refusal",
+        "role": "echo",
+        "params": {}
+      }
+    ],
+    "distractors": 0,
+    "planted": null,
+    "addons": true
+  },
+  "feasible_plans": []
+}

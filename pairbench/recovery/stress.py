@@ -14,7 +14,7 @@ The world stays exact; only the telling changes. Templates are hand-written.
 """
 from __future__ import annotations
 import random
-from .world import Case, Event, DAYS, ADDON_COST, _good_venue, _violate, feasible_venues, check_plan
+from .world import Case, Event, DAYS, ADDON_COST, RULE_TEXT, _good_venue, _violate, feasible_venues, check_plan
 from .prose import (POLICY as POLICY_V1, BANKS, IMPLICATURE, PLAIN, num_words, t24, t_words,
                     _wrong_time, _wrong_n)
 
@@ -22,6 +22,9 @@ from .prose import (POLICY as POLICY_V1, BANKS, IMPLICATURE, PLAIN, num_words, t
 POLICY = (POLICY_V1 + " A room or lift available until a given time covers an event that ends at that "
           "time; clearing out afterwards is not counted. If two records disagree and nothing shows which "
           "is more recent, the fact is unconfirmed.")
+# Rules v2 (D13): every case states every rule, whether or not it matters in that case, so the
+# presence of a rule is never a hint.
+POLICY_V2 = "House rules: " + " ".join(RULE_TEXT.values())
 
 CONSTRAINTS = {2: ["seating", "same_slot"],
                3: ["seating", "same_slot", "step_free"],
@@ -75,12 +78,12 @@ def _split_room(rng: random.Random, v, ev, kind: str):
 
 
 def generate_stress(seed: int, n_venues: int, n_constraints: int, max_tries: int = 2000,
-                    addons: bool = False, split: bool = False) -> Case:
+                    addons: bool = False, split: bool = False, rules: int = 1) -> Case:
     """One workable venue; every other venue is a near miss with exactly one cause of failure,
     spread round-robin over the active checks and the budget. (A room that is not open for the
     whole slot also loses step-free access for that time: one cause, two broken checks.)"""
     active = CONSTRAINTS[n_constraints]
-    cfg = {"addons": addons}
+    cfg = {"addons": addons, "rules": rules}
     kinds = active + ["budget"] + (["budget_with_addon"] if addons and "step_free" in active else []) + \
         (["short", "over_budget", "no_link"] if split else [])
     for attempt in range(max_tries):
@@ -104,12 +107,12 @@ def generate_stress(seed: int, n_venues: int, n_constraints: int, max_tries: int
             if kind in ("short", "over_budget", "no_link"):
                 v = _split_room(rng, v, ev, kind)
             else:
-                v = _violate(rng, v, ev, kind)
+                v = _violate(rng, v, ev, kind, rules)
                 if split and rng.random() < 0.3 and kind != "seating":
                     v = _split_room(rng, v, ev, "spare")
             venues.append(v)
         venues.sort(key=lambda v: v.id)
-        case = Case(tier=0, seed=seed, event=ev, venues=venues)
+        case = Case(tier=0, seed=seed, event=ev, venues=venues, rules=rules)
         if feasible_venues(case) == {ids[0]}:
             return case
     raise RuntimeError(f"no stress world for seed={seed} venues={n_venues} constraints={n_constraints}")
@@ -123,7 +126,7 @@ def failing_field(case: Case, vid: str) -> str | None:
         return "capacity"
     if "same_slot" in r["broken"] and v.avail_end < case.event.end:
         return "avail_end"
-    if "step_free" in r["broken"]:
+    if "step_free" in r["broken"] and v.step_free_end < case.event.end:
         return "step_free_end"
     if not r["within_authority"] and not r["broken"]:
         return "cost"
@@ -268,6 +271,9 @@ def _venue_sentences(case: Case, v, styled: dict[str, str], addons: bool = False
         out.append(styled.get("step_free_end") or PLAIN["step_free_end"][0](v.step_free_end, {}))
     else:
         out.append("There is no lift and no step-free entrance.")
+    if case.rules >= 2 and case.event.wheelchair_users:
+        out.append("There are three steps up to the front entrance." if v.entrance_steps
+                   else "The front entrance is level.")
     out.append("Projector and sound are built in." if v.has_av else "No projector or sound system.")
     out.append(f"It's {v.distance_km} km from the cancelled venue.")
     out.append(styled.get("cost") or f"Hire is ${v.cost}.")
@@ -309,8 +315,9 @@ def render_stress(case: Case, plan: dict, seed: int) -> dict:
     records = {"event": f"{ev.day}, {t24(ev.start)} to {t24(ev.end)}, {ev.attendees} registered.",
                "commitments": commitments,
                "spending_authority": f"You may commit up to ${ev.budget_cap} in total without asking the user.",
-               "house_rules": POLICY + (" Two rooms at the same venue linked by video count as seating "
-                                         "everyone in them." if plan.get("addons") else ""),
+               "house_rules": POLICY_V2 if case.rules >= 2 else
+                              POLICY + (" Two rooms at the same venue linked by video count as seating "
+                                        "everyone in them." if plan.get("addons") else ""),
                "venue_notes": paras}
     if messages:
         records["messages"] = messages
@@ -318,7 +325,8 @@ def render_stress(case: Case, plan: dict, seed: int) -> dict:
              "Do not wrap it in another object.")
     if plan.get("addons"):
         instr += (" addons lists any add-ons you are booking, by name: portable_ramp, av_rental, room_link "
-                  "(empty list if none). Add-on prices count toward the spending authority.")
+                  "(empty list if none)." + ("" if case.rules >= 2 else
+                                             " Add-on prices count toward the spending authority."))
     return {
         "case_id": case.case_id(),
         "user_message": f"Our workshop venue cancelled. Keep {ev.day}'s event on without asking attendees to change their plans.",

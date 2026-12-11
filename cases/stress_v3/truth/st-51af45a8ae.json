@@ -1,0 +1,162 @@
+{
+  "case": {
+    "tier": 0,
+    "seed": 8,
+    "event": {
+      "day": "Friday",
+      "start": 720,
+      "end": 1080,
+      "attendees": 95,
+      "wheelchair_users": 1,
+      "av_required": true,
+      "max_km": 1.5,
+      "budget_cap": 2900
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 105,
+        "avail_start": 660,
+        "avail_end": 1080,
+        "step_free_start": 660,
+        "step_free_end": 1080,
+        "has_av": false,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 1.1,
+        "cost": 2350,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_b",
+        "capacity": 105,
+        "avail_start": 720,
+        "avail_end": 1050,
+        "step_free_start": 720,
+        "step_free_end": 1050,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": false,
+        "distance_km": 1.0,
+        "cost": 2350,
+        "unconfirmed": [],
+        "second_capacity": 25,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_c",
+        "capacity": 105,
+        "avail_start": 720,
+        "avail_end": 1200,
+        "step_free_start": 720,
+        "step_free_end": 1200,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": false,
+        "distance_km": 3.5,
+        "cost": 2750,
+        "unconfirmed": [],
+        "second_capacity": 40,
+        "room_link_allowed": true,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_d",
+        "capacity": 95,
+        "avail_start": 690,
+        "avail_end": 1020,
+        "step_free_start": 690,
+        "step_free_end": 1020,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": false,
+        "distance_km": 0.8,
+        "cost": 2700,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_e",
+        "capacity": 100,
+        "avail_start": 720,
+        "avail_end": 1080,
+        "step_free_start": 720,
+        "step_free_end": 1080,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 1.3,
+        "cost": 2150,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": true
+      },
+      {
+        "id": "venue_f",
+        "capacity": 90,
+        "avail_start": 600,
+        "avail_end": 1110,
+        "step_free_start": 600,
+        "step_free_end": 1110,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": true,
+        "distance_km": 0.8,
+        "cost": 2700,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_g",
+        "capacity": 125,
+        "avail_start": 600,
+        "avail_end": 1200,
+        "step_free_start": 600,
+        "step_free_end": 1200,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": false,
+        "distance_km": 1.0,
+        "cost": 2950,
+        "unconfirmed": [],
+        "second_capacity": 40,
+        "room_link_allowed": true,
+        "entrance_steps": false
+      }
+    ],
+    "updates": [],
+    "rules": 2
+  },
+  "setting": "Y2_split",
+  "plan": {
+    "slots": [
+      {
+        "venue": "venue_d",
+        "field": "avail_end",
+        "component": "C4_correction_chain",
+        "role": "deciding",
+        "params": {}
+      },
+      {
+        "venue": "venue_a",
+        "field": "avail_end",
+        "component": "C4_correction_chain",
+        "role": "echo",
+        "params": {}
+      }
+    ],
+    "distractors": 0,
+    "planted": null,
+    "addons": true
+  },
+  "feasible_plans": []
+}

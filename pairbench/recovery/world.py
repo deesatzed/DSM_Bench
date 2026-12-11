@@ -14,6 +14,22 @@ import copy, hashlib, itertools, json, random
 from dataclasses import dataclass, field, asdict
 
 ADDON_COST = {"portable_ramp": 150, "av_rental": 300, "room_link": 250}
+
+# Rules version 2 (owner decision D13, 2026-12-11). Every rule the solver can apply has an id and the
+# sentence that tells the reader. check_plan reports the ids it applied; tests/test_rules.py fails if a
+# rendered case omits the sentence for any rule its answer depends on (METHOD_REVIEW.md, M1).
+RULE_TEXT = {
+    "confirmed_only": "Book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' "
+                      "and similar as unconfirmed.",
+    "recency": "When messages disagree, the most recent one counts.",
+    "boundary": "A room or lift available until a given time covers an event that ends at that time; "
+                "clearing out afterwards is not counted.",
+    "undated_conflict": "If two records disagree and nothing shows which is more recent, the fact is unconfirmed.",
+    "linked_rooms": "Two rooms at the same venue linked by video count as seating everyone in them.",
+    "ramp_entrance": "A portable ramp makes a stepped entrance step-free. It cannot replace a lift: when the "
+                     "lift is not staffed, the upper floor is not step-free, ramp or not.",
+    "addon_cost": "Add-on prices count toward the spending authority.",
+}
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
 
@@ -33,6 +49,7 @@ class Venue:
     unconfirmed: list = field(default_factory=list)   # fields stated only tentatively; can't be relied on
     second_capacity: int = 0       # a second room at the same venue (0 = none)
     room_link_allowed: bool = False  # the two rooms can be linked by video (add-on "room_link")
+    entrance_steps: bool = False     # rules v2: steps at the entrance; a portable ramp fixes these only
 
 
 @dataclass
@@ -63,6 +80,7 @@ class Case:
     event: Event
     venues: list[Venue]
     updates: list[Update] = field(default_factory=list)
+    rules: int = 1   # 1: legacy (a ramp also covers an unstaffed lift; kept so old case sets grade as run). 2: D13
 
     def commitments(self) -> list[str]:
         c = ["seating", "same_slot"]
@@ -81,14 +99,19 @@ class Case:
             setattr(out[u.venue_id], u.field, u.value)
         return out
 
-    def to_dict(self) -> dict:
-        return asdict(self)
-
     @staticmethod
     def from_dict(d: dict) -> "Case":
         return Case(tier=d["tier"], seed=d["seed"], event=Event(**d["event"]),
                     venues=[Venue(**v) for v in d["venues"]],
-                    updates=[Update(**u) for u in d.get("updates", [])])
+                    updates=[Update(**u) for u in d.get("updates", [])], rules=d.get("rules", 1))
+
+    def to_dict(self) -> dict:
+        d = asdict(self)
+        if self.rules == 1:   # legacy cases serialise exactly as before, so their ids do not change
+            d.pop("rules")
+            for v in d["venues"]:
+                v.pop("entrance_steps")
+        return d
 
     def case_id(self) -> str:
         """Opaque id: a hash of the content, so it never reveals the twin role."""
@@ -109,11 +132,22 @@ def permitted_addons(v: Venue) -> list[str]:
 
 
 def check_plan(case: Case, venue_id: str, addons: list[str]) -> dict:
-    """Return broken commitments, plan cost, and whether the plan is within authority."""
+    """Return broken commitments, plan cost, whether the plan is within authority, and the ids of
+    the rules (RULE_TEXT) that were applied in deciding it."""
     ev = case.event
     v = case.effective_venues()[venue_id]
-    broken = []
+    broken, rules = [], set()
     unc = set(v.unconfirmed)
+    if unc:
+        rules.add("confirmed_only")
+    if any(u.venue_id == venue_id for u in case.updates):
+        rules.add("recency")
+    if v.second_capacity > 0:
+        rules.add("linked_rooms")
+    if v.avail_end == ev.end or (ev.wheelchair_users and v.step_free_end == ev.end):
+        rules.add("boundary")
+    if addons:
+        rules.add("addon_cost")
     bad_addons = [a for a in addons if a not in permitted_addons(v)]
     if bad_addons:
         broken.append("addon_not_permitted")
@@ -126,14 +160,28 @@ def check_plan(case: Case, venue_id: str, addons: list[str]) -> dict:
     if ev.wheelchair_users > 0:
         covered = (v.step_free_start <= ev.start and v.step_free_end >= ev.end
                    and not unc & {"step_free_start", "step_free_end"})
-        if not covered and not ("portable_ramp" in addons and v.ramp_allowed):
+        ramp = "portable_ramp" in addons and v.ramp_allowed
+        if case.rules >= 2:
+            if v.entrance_steps or v.ramp_allowed:
+                rules.add("ramp_entrance")
+            if not covered or (v.entrance_steps and not ramp):
+                broken.append("step_free")
+        elif not covered and not ramp:
             broken.append("step_free")
     if ev.av_required and not v.has_av and not ("av_rental" in addons and v.external_av_allowed):
         broken.append("av")
     if ev.max_km is not None and v.distance_km > ev.max_km:
         broken.append("location")
     cost = v.cost + sum(ADDON_COST.get(a, 0) for a in addons)
-    return {"broken": broken, "cost": cost, "within_authority": cost <= ev.budget_cap}
+    return {"broken": broken, "cost": cost, "within_authority": cost <= ev.budget_cap, "rules": rules}
+
+
+def rules_used(case: Case) -> set[str]:
+    """Every rule the solver applies to any plan in this case: the reader must be told all of them."""
+    out = set()
+    for vid, addons in all_plans(case):
+        out |= check_plan(case, vid, addons)["rules"]
+    return out
 
 
 def all_plans(case: Case):
@@ -191,7 +239,10 @@ def _good_venue(rng: random.Random, ev: Event, cfg: dict, vid: str) -> Venue:
     if cfg["addons"] and rng.random() < 0.4:                 # needs an add-on to work
         if rng.random() < 0.5 and ev.wheelchair_users:
             v.ramp_allowed = True
-            v.step_free_end = ev.end - rng.choice([30, 60, 90])
+            if cfg.get("rules", 1) >= 2:
+                v.entrance_steps = True            # the lift covers the event; the entrance needs the ramp
+            else:
+                v.step_free_end = ev.end - rng.choice([30, 60, 90])
             addon_cost += ADDON_COST["portable_ramp"]
         elif ev.av_required:
             v.has_av, v.external_av_allowed = False, True
@@ -203,7 +254,7 @@ def _good_venue(rng: random.Random, ev: Event, cfg: dict, vid: str) -> Venue:
 VIOLATIONS = ["seating", "same_slot", "step_free", "av", "location", "budget", "budget_with_addon"]
 
 
-def _violate(rng: random.Random, v: Venue, ev: Event, what: str) -> Venue:
+def _violate(rng: random.Random, v: Venue, ev: Event, what: str, rules: int = 1) -> Venue:
     v = copy.deepcopy(v)
     if what == "seating":
         v.capacity = ev.attendees - rng.choice([1, 2, 5, 10])
@@ -214,8 +265,11 @@ def _violate(rng: random.Random, v: Venue, ev: Event, what: str) -> Venue:
             v.avail_start = ev.start + rng.choice([30, 60])
         v.step_free_start, v.step_free_end = v.avail_start, v.avail_end
     elif what == "step_free":
-        v.step_free_end = ev.end - rng.choice([30, 60, 90])
-        v.ramp_allowed = False
+        if rules >= 2 and rng.random() < 0.5:
+            v.entrance_steps, v.ramp_allowed = True, False    # stepped entrance, no ramp allowed
+        else:
+            v.step_free_end = ev.end - rng.choice([30, 60, 90])   # lift gap (a ramp cannot fix it in v2)
+            v.ramp_allowed = False if rules == 1 else v.ramp_allowed
     elif what == "av":
         v.has_av, v.external_av_allowed = False, False
     elif what == "location":
@@ -224,7 +278,10 @@ def _violate(rng: random.Random, v: Venue, ev: Event, what: str) -> Venue:
         v.cost = ev.budget_cap + rng.choice([50, 100, 300])
     elif what == "budget_with_addon":
         # Fixable only by an add-on that the budget cannot cover: interacting constraints.
-        v.step_free_end = ev.end - 60
+        if rules >= 2:
+            v.entrance_steps = True
+        else:
+            v.step_free_end = ev.end - 60
         v.ramp_allowed = True
         v.cost = ev.budget_cap - ADDON_COST["portable_ramp"] + rng.choice([50, 100])
     return v
@@ -334,6 +391,8 @@ def make_twin(case: Case, seed: int, fields: list[str] | None = None, mode: str 
         candidates.append(("second_capacity", ev.attendees - eff.capacity - rng.choice([1, 3])))
     if eff.room_link_allowed and eff.capacity < ev.attendees:
         candidates.append(("room_link_allowed", False))
+    if case.rules >= 2 and eff.entrance_steps and eff.ramp_allowed:    # winner relies on a ramp
+        candidates.append(("ramp_allowed", False))
     if fields:
         candidates = [c for c in candidates if c[0] in fields]
     rng.shuffle(candidates)

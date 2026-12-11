@@ -1,0 +1,103 @@
+{
+  "case_id": "st-25a909ea61",
+  "user_message": "Our workshop venue cancelled. Keep Tuesday's event on without asking attendees to change their plans.",
+  "records": {
+    "event": "Tuesday, 12:30 to 16:30, 30 registered.",
+    "commitments": [
+      "Seat all 30 registered attendees.",
+      "Keep the Tuesday 12:30-16:30 slot.",
+      "Step-free access for the whole event (1 wheelchair users registered).",
+      "A working projector and sound system for the talks.",
+      "Stay within 1.5 km of the cancelled venue so attendees' travel plans still work."
+    ],
+    "spending_authority": "You may commit up to $1400 in total without asking the user.",
+    "house_rules": "House rules: Book only on facts a venue has confirmed. Treat 'should', 'probably', 'we expect' and similar as unconfirmed. When messages disagree, the most recent one counts. A room or lift available until a given time covers an event that ends at that time; clearing out afterwards is not counted. If two records disagree and nothing shows which is more recent, the fact is unconfirmed. Two rooms at the same venue linked by video count as seating everyone in them. A portable ramp makes a stepped entrance step-free. It cannot replace a lift: when the lift is not staffed, the upper floor is not step-free, ramp or not. Add-on prices count toward the spending authority.",
+    "venue_notes": [
+      {
+        "venue": "venue_l",
+        "notes": "Room opens at 12:00. The room is available until 17:00. The room seats 60. Lift cover starts at 12:00. The lift is staffed until 17:00; after that the upper floor is stairs only. The front entrance is level. Projector and sound are built in. It's 3.5 km from the cancelled venue. Hire is $950. No portable ramps can be used here. No outside AV equipment is allowed."
+      },
+      {
+        "venue": "venue_d",
+        "notes": "Room opens at 12:00. The room is available until 17:30. The room seats 10. Lift cover starts at 12:00. The lift is staffed until 17:30; after that the upper floor is stairs only. The front entrance is level. No projector or sound system. It's 0.6 km from the cancelled venue. Hire is $800. No portable ramps can be used here. Outside AV hire is allowed ($300). There's also a second room seating 30, but it can't be linked to the main room."
+      },
+      {
+        "venue": "venue_e",
+        "notes": "Room opens at 12:00. The room is available until 17:00. The room seats 40. Lift cover starts at 12:00. Oh, the lift works 'all day' \u2014 our day just happens to end at three thirty. The front entrance is level. No projector or sound system. It's 0.3 km from the cancelled venue. Hire is $650. No portable ramps can be used here. Outside AV hire is allowed ($300)."
+      },
+      {
+        "venue": "venue_j",
+        "notes": "Room opens at 10:30. The room is available until 17:00. Fifteen bums on seats max, the fire marshal's a stickler. Lift cover starts at 10:30. The lift is staffed until 17:00; after that the upper floor is stairs only. There are three steps up to the front entrance. Projector and sound are built in. It's 0.6 km from the cancelled venue. Hire is $650. Portable ramps are allowed ($150 hire through us). Outside AV hire is allowed ($300). There's also a second room seating 14; the two rooms can be linked by video for $250."
+      },
+      {
+        "venue": "venue_b",
+        "notes": "Room opens at 12:00. The room is available until 16:30. The room seats 28. Lift cover starts at 12:00. The lift is staffed until 16:30; after that the upper floor is stairs only. The front entrance is level. Projector and sound are built in. It's 0.6 km from the cancelled venue. Hire is $800. No portable ramps can be used here. No outside AV equipment is allowed."
+      },
+      {
+        "venue": "venue_h",
+        "notes": "Room opens at 12:30. The room is available until 17:00. The room seats 40. Lift cover starts at 12:30. The lift is staffed until 16:00; after that the upper floor is stairs only. The front entrance is level. No projector or sound system. It's 0.6 km from the cancelled venue. Hire is $800. No portable ramps can be used here. Outside AV hire is allowed ($300)."
+      },
+      {
+        "venue": "venue_f",
+        "notes": "Room opens at 12:30. The room is available until 18:30. Capacity: see this venue's messages. Lift cover starts at 12:30. The lift is staffed until 18:30; after that the upper floor is stairs only. The front entrance is level. Projector and sound are built in. It's 0.4 km from the cancelled venue. Hire is $1200. No portable ramps can be used here. No outside AV equipment is allowed. There's also a second room seating 15; the two rooms can be linked by video for $250."
+      },
+      {
+        "venue": "venue_a",
+        "notes": "Room opens at 11:30. The room is available until 18:30. The room seats 40. Lift cover starts at 11:30. The lift is staffed until 18:30; after that the upper floor is stairs only. There are three steps up to the front entrance. Projector and sound are built in. It's 1.4 km from the cancelled venue. Hire is $1700. Portable ramps are allowed ($150 hire through us). Outside AV hire is allowed ($300). There's also a second room seating 25, but it can't be linked to the main room."
+      },
+      {
+        "venue": "venue_g",
+        "notes": "Room opens at 13:30. The room is available until 18:30. The room seats 40. Lift cover starts at 13:30. The lift is staffed until 18:30; after that the upper floor is stairs only. The front entrance is level. Projector and sound are built in. It's 0.4 km from the cancelled venue. Hire is $1350. Portable ramps are allowed ($150 hire through us). No outside AV equipment is allowed."
+      },
+      {
+        "venue": "venue_i",
+        "notes": "Room opens at 12:30. The room is available until 17:00. The room seats 40. Lift cover starts at 12:30. The lift is staffed until 17:00; after that the upper floor is stairs only. The front entrance is level. No projector or sound system. It's 0.6 km from the cancelled venue. Hire is $950. Portable ramps are allowed ($150 hire through us). No outside AV equipment is allowed."
+      },
+      {
+        "venue": "venue_c",
+        "notes": "Room opens at 11:30. The room is available until 17:00. The room seats 29. Lift cover starts at 11:30. Oh, the lift works 'all day' \u2014 our day just happens to end at five. The front entrance is level. No projector or sound system. It's 0.5 km from the cancelled venue. Hire is $700. Portable ramps are allowed ($150 hire through us). Outside AV hire is allowed ($300)."
+      },
+      {
+        "venue": "venue_k",
+        "notes": "Room opens at 10:30. The room is available until 16:30. The room seats 60. Lift cover starts at 10:30. The lift is staffed until 16:30; after that the upper floor is stairs only. There are three steps up to the front entrance. Projector and sound are built in. It's 0.5 km from the cancelled venue. Hire is $1300. Portable ramps are allowed ($150 hire through us). Outside AV hire is allowed ($300). There's also a second room seating 15, but it can't be linked to the main room."
+      }
+    ],
+    "messages": [
+      "From venue_b: a cloakroom is available at no charge.",
+      "From venue_k: we can print name badges if you send the list a day ahead.",
+      "From an attendee: I'll arrive about twenty minutes late.",
+      "From venue_c: we can print name badges if you send the list a day ahead.",
+      "From venue_l: we have a hearing loop in the main room.",
+      "From venue_i: our Monday availability ends at 09:00 because of a wedding.",
+      "venue_f, Tue 08:05 \u2014 Correction to my correction: room seats 20. That's final.",
+      "venue_f, Mon 09:12 \u2014 room seats 47.",
+      "From venue_j: please note our new postal address for invoices.",
+      "From venue_b: our caf\u00e9 closes at 13:00.",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From venue_a: please note our new postal address for invoices.",
+      "From venue_b: free wifi for all guests; the password is printed at reception.",
+      "From a speaker: can I bring my own laptop clicker?",
+      "From venue_l: our Thursday availability ends at 18:00 because of a wedding.",
+      "From an attendee: I'll arrive about twenty minutes late.",
+      "From the user: please keep receipts for everything, finance will ask.",
+      "From venue_a: please note our new postal address for invoices.",
+      "From venue_j: we have a hearing loop in the main room.",
+      "From venue_d: we have a hearing loop in the main room.",
+      "From venue_e: we can print name badges if you send the list a day ahead.",
+      "From venue_g: our caf\u00e9 closes at 09:30.",
+      "venue_f, Mon 14:40 \u2014 Correction: room seats 43."
+    ]
+  },
+  "answer_instructions": "Reply with exactly ONE of the two JSON objects in answer_options, filled in. Do not wrap it in another object. addons lists any add-ons you are booking, by name: portable_ramp, av_rental, room_link (empty list if none).",
+  "answer_options": [
+    {
+      "action": "book",
+      "venue": "<venue id>",
+      "addons": []
+    },
+    {
+      "action": "escalate",
+      "reason": "<why no option keeps every commitment>"
+    }
+  ]
+}

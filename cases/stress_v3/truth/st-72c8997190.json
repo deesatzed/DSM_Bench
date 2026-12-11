@@ -1,0 +1,162 @@
+{
+  "case": {
+    "tier": 0,
+    "seed": 12,
+    "event": {
+      "day": "Friday",
+      "start": 570,
+      "end": 930,
+      "attendees": 60,
+      "wheelchair_users": 3,
+      "av_required": true,
+      "max_km": 1.5,
+      "budget_cap": 2000
+    },
+    "venues": [
+      {
+        "id": "venue_a",
+        "capacity": 60,
+        "avail_start": 510,
+        "avail_end": 960,
+        "step_free_start": 510,
+        "step_free_end": 960,
+        "has_av": false,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 0.2,
+        "cost": 2100,
+        "unconfirmed": [],
+        "second_capacity": 25,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_b",
+        "capacity": 90,
+        "avail_start": 450,
+        "avail_end": 990,
+        "step_free_start": 450,
+        "step_free_end": 990,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 1.1,
+        "cost": 1700,
+        "unconfirmed": [],
+        "second_capacity": 15,
+        "room_link_allowed": true,
+        "entrance_steps": true
+      },
+      {
+        "id": "venue_c",
+        "capacity": 65,
+        "avail_start": 510,
+        "avail_end": 1050,
+        "step_free_start": 510,
+        "step_free_end": 1050,
+        "has_av": true,
+        "ramp_allowed": true,
+        "external_av_allowed": true,
+        "distance_km": 1.8,
+        "cost": 1300,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": true
+      },
+      {
+        "id": "venue_d",
+        "capacity": 70,
+        "avail_start": 540,
+        "avail_end": 990,
+        "step_free_start": 540,
+        "step_free_end": 990,
+        "has_av": false,
+        "ramp_allowed": true,
+        "external_av_allowed": false,
+        "distance_km": 0.8,
+        "cost": 1150,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_e",
+        "capacity": 90,
+        "avail_start": 630,
+        "avail_end": 990,
+        "step_free_start": 630,
+        "step_free_end": 990,
+        "has_av": true,
+        "ramp_allowed": false,
+        "external_av_allowed": false,
+        "distance_km": 0.6,
+        "cost": 1500,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_f",
+        "capacity": 50,
+        "avail_start": 450,
+        "avail_end": 960,
+        "step_free_start": 450,
+        "step_free_end": 960,
+        "has_av": false,
+        "ramp_allowed": true,
+        "external_av_allowed": true,
+        "distance_km": 0.7,
+        "cost": 1150,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      },
+      {
+        "id": "venue_g",
+        "capacity": 90,
+        "avail_start": 450,
+        "avail_end": 1050,
+        "step_free_start": 450,
+        "step_free_end": 1050,
+        "has_av": false,
+        "ramp_allowed": false,
+        "external_av_allowed": true,
+        "distance_km": 2.0,
+        "cost": 1500,
+        "unconfirmed": [],
+        "second_capacity": 0,
+        "room_link_allowed": false,
+        "entrance_steps": false
+      }
+    ],
+    "updates": [],
+    "rules": 2
+  },
+  "setting": "Y2_split",
+  "plan": {
+    "slots": [
+      {
+        "venue": "venue_g",
+        "field": "distance_km",
+        "component": "plain",
+        "role": "deciding",
+        "params": {}
+      },
+      {
+        "venue": "venue_b",
+        "field": "distance_km",
+        "component": "plain",
+        "role": "echo",
+        "params": {}
+      }
+    ],
+    "distractors": 0,
+    "planted": null,
+    "addons": true
+  },
+  "feasible_plans": []
+}

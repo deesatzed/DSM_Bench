@@ -8,8 +8,14 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
 - [ ] Task at ceiling for the 4 probe generators. Owner: both directions approved. Structural cases built (cases/stress_v2: add-ons, linked second room, budget interactions; 40 pairs) — not yet run
 - [x] Scoring run: 189 of 194 models graded on 4 stress_v2 pairs (MODEL_SCREEN.md). 16 got 4/4.
-- [ ] Owner to review METHOD_REVIEW.md and decide its section 6 (ramp rule, M1/M2, selection rule, budget split).
-      The earlier strong/weak suggestion is withdrawn: X3_split_mid-w0 has a faulty answer key. Budget left: 3.867, final.
+- [x] Owner decided METHOD_REVIEW.md section 6 (D13-D16, 2026-12-11).
+- [x] M1: rules v2 (ramp fixes entrance only), rule registry + coverage test (tests/test_rules.py; mutation check:
+      removing the ramp sentence is caught in 48/48 cases). Legacy sets re-solve unchanged (760/760).
+- [x] cases/stress_v3: 80 pairs (20 per setting), rules v2. 11 pairs need a ramp.
+- [ ] Owner blind check: human_check/v3_batch_cases.md (8 cases; key in git-ignored human_check/keys/).
+- [ ] Pilot (D16): 16-model D15 panel (runs/panel_D15_2026-12-11.txt) x 20 v3 pairs, run twice for noise,
+      cap 0.30 per run. Analyse with scripts/analyze_pilot.py.
+- [ ] Batch 1 answer key (human_check/answer_key.json) is public on GitHub; batch 1 can no longer be blind for others.
 - [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
 - [ ] Owner blind check (D10) of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json

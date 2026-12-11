@@ -2,8 +2,9 @@
 
 Settings sharing venues=3, constraints=3 reuse the same worlds for the same k, so their
 results are directly comparable. Writes cases/stress_v1/{public,truth}/<id>.json and pairs.json.
-Usage: python3 scripts/make_stress.py [pairs_per_setting] [v1|v2]
+Usage: python3 scripts/make_stress.py [pairs_per_setting] [v1|v2|v3]
   v2 = structural difficulty: add-ons, a linked second room, budget interactions.
+  v3 = v2 under rules version 2 (D13).
 """
 import copy, hashlib, json, pathlib, random, sys, collections
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -14,7 +15,7 @@ from pairbench.recovery.stress import (generate_stress, render_stress, failing_f
 
 CASES = pathlib.Path(__file__).resolve().parent.parent / "cases"
 BASE = dict(venues=3, constraints=3, stack=1, distractors=0, planted=False, decisive=None, pool=POOL,
-            addons=False, split=False, free_field=False)
+            addons=False, split=False, free_field=False, rules=1)
 SETTINGS = {
     "S0_base": {},
     "V10_venues": dict(venues=10),
@@ -40,7 +41,10 @@ SETTINGS_V2 = {
     "X3_split_mid": dict(venues=12, stack=3, distractors=20, **X),
     "X4_split_top": dict(venues=30, stack=6, distractors=60, planted=True, pool=POOL + ["C1_price_arith"], **X),
 }
-ALL = {**SETTINGS, **SETTINGS_V2}
+# v3 (D13): the v2 settings under rules version 2 (a ramp fixes entrance steps only; every case
+# states every rule). Same dials, so v2 and v3 differ only in the rules.
+SETTINGS_V3 = {k.replace("X", "Y", 1): dict(v, rules=2) for k, v in SETTINGS_V2.items()}
+ALL = {**SETTINGS, **SETTINGS_V2, **SETTINGS_V3}
 ROTATE = ["step_free_end", "capacity", "avail_end"]
 
 
@@ -66,7 +70,8 @@ def build_pair(setting, k):
     comp, field = choose_decisive(cfg, k, rng)
     seed = k
     while True:
-        base = generate_stress(seed, cfg["venues"], cfg["constraints"], addons=cfg["addons"], split=cfg["split"])
+        base = generate_stress(seed, cfg["venues"], cfg["constraints"], addons=cfg["addons"], split=cfg["split"],
+                               rules=cfg["rules"])
         (winner,) = feasible_venues(base)
         deciding = {"venue": winner, "field": field}
         echo = pick_echo(base, deciding, seed)
@@ -130,7 +135,7 @@ def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 10
     version = sys.argv[2] if len(sys.argv) > 2 else "v1"
     ROOT = CASES / f"stress_{version}"
-    settings = SETTINGS if version == "v1" else SETTINGS_V2
+    settings = {"v1": SETTINGS, "v2": SETTINGS_V2, "v3": SETTINGS_V3}[version]
     for sub in ("public", "truth"):
         (ROOT / sub).mkdir(parents=True, exist_ok=True)
     pairs, stats = [], collections.Counter()

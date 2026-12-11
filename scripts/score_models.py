@@ -7,6 +7,9 @@ limit stops the run, the models left out are the most expensive ones, not half-f
 Refused calls (non-200) are recorded but never graded.
 
 Usage: python3 scripts/score_models.py <screen.jsonl> <case_set> <pair_id,pair_id,...> [--max-cost X] [--resume raw.jsonl]
+                                      [--only models.txt] [--tag name]
+  --only: run just the model ids listed in this file (one per line), e.g. a panel chosen by rule D15.
+  --tag: label added to the output folder name (e.g. pilotA).
   --resume: re-grade the HTTP-200 calls in an earlier raw file and run only the rest (refused calls are retried).
   --max-cost counts only calls made in this run.
 Output: runs/score/<stamp>/score.jsonl (one row per model) and runs/raw/score_<stamp>.jsonl.
@@ -23,7 +26,11 @@ args = sys.argv[1:]
 max_cost = None
 if "--max-cost" in args:
     i = args.index("--max-cost"); max_cost = float(args[i + 1]); del args[i:i + 2]
-resume = None
+resume = only = tag = None
+if "--only" in args:
+    i = args.index("--only"); only = set(pathlib.Path(args[i + 1]).read_text().split()); del args[i:i + 2]
+if "--tag" in args:
+    i = args.index("--tag"); tag = args[i + 1]; del args[i:i + 2]
 if "--resume" in args:
     i = args.index("--resume"); resume = args[i + 1]; del args[i:i + 2]
 screen_file, case_set, pair_ids = args[0], args[1], args[2].split(",")
@@ -32,7 +39,10 @@ ROLES = ("workable_case", "escalate_case")
 
 screen = [json.loads(l) for l in pathlib.Path(screen_file).read_text().splitlines() if l.strip()]
 models = sorted((r["price_out"], r["price_in"], r["model"]) for r in screen
-                if r.get("pass") and not r["model"].startswith("~"))
+                if r.get("pass") and not r["model"].startswith("~") and (only is None or r["model"] in only))
+if only and len(models) != len(only):
+    sys.exit(f"--only lists {len(only)} models but {len(models)} of them passed the screen: "
+             f"{sorted(only - {m for _, _, m in models})}")
 CASES = ROOT / "cases" / case_set
 pairs = {p["pair_id"]: p for p in json.loads((CASES / "pairs.json").read_text())}
 public, truth = {}, {}
@@ -41,7 +51,7 @@ for pid in pair_ids:
         cid = pairs[pid][r]
         public[(pid, r)] = json.loads((CASES / "public" / f"{cid}.json").read_text())
         truth[(pid, r)] = Case.from_dict(json.loads((CASES / "truth" / f"{cid}.json").read_text())["case"])
-stamp = datetime.datetime.now().strftime("%Y-%m-%dT%H%M%S")
+stamp = datetime.datetime.now().strftime("%Y-%m-%dT%H%M%S") + (f"_{tag}" if tag else "")
 outdir = ROOT / "runs" / "score" / stamp; outdir.mkdir(parents=True, exist_ok=True)
 rawdir = ROOT / "runs" / "raw"; rawdir.mkdir(parents=True, exist_ok=True)
 print(f"{len(models)} models x {len(pair_ids)} pairs x 2 calls on {case_set}; max cost {max_cost}", flush=True)
