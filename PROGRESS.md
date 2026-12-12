@@ -22,9 +22,13 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
       Cap reached after 12 of 20 pairs, all from the easier settings (Y1, Y2, two of Y3); minimax solo was 12/12.
 - [x] Hard-pairs trial (D18, PILOT_RESULTS.md): 12 of 18 pairs; decision model helped neither generator
       (haiku solo 12/12, paired 9/11; minimax solo 9/12, paired 8/12).
-- [ ] Minimax's hard-pair failures are mostly the 16,000-token cap (10 answers cut off). Decide the cap before
-      using minimax as a "half right" generator.
-- [ ] Caps overshoot by up to 11% (in-flight calls). Stop new submissions earlier, or cap workers, before next run.
+- [x] Token cap raised to 32,768 (D19). Trial stop now leaves room for in-flight calls (run_trial.py only;
+      score_models.py still stops late).
+- [ ] NEXT (free, offline): funnel v0 replayed on existing panel data (13 models x 20 pairs x 2 runs), against
+      AgentOpt-style baseline selectors written from the paper (no code reuse, so no license question).
+- [ ] NEXT PAID (when the owner adds money): reference sweep on all 80 stress_v3 pairs at the new cap, run twice:
+      panel generators alone, vote3, and one decision model. Ground truth for the funnel and a decisive
+      decision-model test in one run.
 - [x] Leading questions measured: 2 of 72 minimax and 4 of 64 bonsai question sets name a single venue.
 - [ ] Key expires 2026-12-16T16:15Z (0.075 left).
 - [ ] Batch 1 answer key (human_check/answer_key.json) is public on GitHub; batch 1 can no longer be blind for others.

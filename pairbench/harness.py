@@ -15,7 +15,9 @@ from __future__ import annotations
 import json, pathlib, time, urllib.request, urllib.error
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GEN_MAX_TOKENS = 16000     # PROVISIONAL cap per generator call
+GEN_MAX_TOKENS = 32768     # PROVISIONAL cap per generator call; owner raised from 16000 on 2026-12-12 (D19).
+                           # 32768 = the lowest max output of the D15 panel (lingsante-3.1-air-vl), except
+                           # scaledown/summarize (4000)
 MAX_QUESTIONS = 8          # PROVISIONAL cap on questions per decision call
 SCORE_LEVELS = (2, 10)     # decisions API limit on score levels (HTTP 422 outside it, seen 2026-12-11)
 PROTOCOL = 2               # paired protocol version; v1 (generator copied records into state) in trial 2026-12-11

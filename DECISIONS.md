@@ -151,6 +151,15 @@ the method is sound. Every paid run has its own --max-cost cap.
 - Leading questions (questions naming a venue) are measured from the raw logs, not forbidden, so the protocol
   stays as in D17.
 
+## D19. Token cap raised; trial stopping leaves room for in-flight calls (owner, 2026-12-12)
+
+- GEN_MAX_TOKENS raised from 16,000 to 32,768 per generator call: the lowest maximum output of the D15 panel
+  models (lingsante-3.1-air-vl), so one cap fits all of them except scaledown/summarize (4,000).
+  Reason: in the hard-pairs trial 10 minimax answers stopped at 16,000, so its scores measured the cap.
+  Results before this date used 16,000 and are not pooled with later ones.
+- run_trial.py now stops when reported spend plus (running jobs x largest job cost so far) reaches the cap,
+  because calls already running finish after a stop (overshoot was up to 11%).
+
 ## Open (need the owner's input)
 
 - None at the moment.

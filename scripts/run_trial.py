@@ -70,8 +70,9 @@ def cost_of(out):
     return sum((c.get("usage") or {}).get("cost", 0) or 0 for c in out["calls"])
 
 
-done, spent, stopped = {}, 0.0, False
-with paid_pool(12) as ex, open(rawdir / f"trial_{stamp}.jsonl", "w", buffering=1) as raw:
+WORKERS = 12
+done, spent, stopped, biggest = {}, 0.0, False, 0.0
+with paid_pool(WORKERS) as ex, open(rawdir / f"trial_{stamp}.jsonl", "w", buffering=1) as raw:
     futs = [ex.submit(work, j) for j in jobs]
     for fut in cf.as_completed(futs):
         if fut.cancelled():
@@ -79,9 +80,13 @@ with paid_pool(12) as ex, open(rawdir / f"trial_{stamp}.jsonl", "w", buffering=1
         job, out = fut.result()
         raw.write(json.dumps({"job": job, **out}) + "\n")
         spent += cost_of(out)
+        biggest = max(biggest, cost_of(out))
         done[job] = out
+        # Calls already running still finish after a stop, so stop early enough to leave room for one
+        # more job per worker at the largest job cost seen so far.
+        in_flight = min(WORKERS, sum(1 for f in futs if not f.done()))
         if any("Key limit exceeded" in json.dumps(c.get("error")) for c in out["calls"]) or \
-                (max_cost is not None and spent >= max_cost):
+                (max_cost is not None and spent + in_flight * biggest >= max_cost):
             if not stopped:
                 stopped = True
                 print(f"STOPPING at reported cost {spent:.3f}", flush=True)
