@@ -28,12 +28,18 @@ args = sys.argv[1:]
 max_cost = tag = None
 if "--max-cost" in args:
     i = args.index("--max-cost"); max_cost = float(args[i + 1]); del args[i:i + 2]
+only_dsm = None
+if "--dsm" in args:
+    i = args.index("--dsm"); only_dsm = args[i + 1].split(","); del args[i:i + 2]
 if "--tag" in args:
     i = args.index("--tag"); tag = args[i + 1]; del args[i:i + 2]
 case_set, pair_ids, gens = args[0], args[1].split(","), args[2].split(",")
 env = load_env()
 KEY = env["OPENROUTER_API_KEY"]
 DSMS = [env[k] for k in sorted(env) if k.startswith("DSM_MODEL_")]
+if only_dsm:
+    assert set(only_dsm) <= set(DSMS), f"--dsm must name decision models from .env: {DSMS}"
+    DSMS = only_dsm
 ROLES = ("workable_case", "escalate_case")
 C = ROOT / "cases" / case_set
 pairs = {p["pair_id"]: p for p in json.loads((C / "pairs.json").read_text())}

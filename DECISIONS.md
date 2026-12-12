@@ -134,6 +134,23 @@ the method is sound. Every paid run has its own --max-cost cap.
 - Results from the 2026-12-11 trial used protocol 1 and are not pooled with protocol 2.
 - Rerun: unseen pairs w10–w14 of each stress_v3 setting (20 pairs), same generators and arms, cap $0.55.
 
+## D18. Choosing generators and the decision model for a trial (written 2026-12-12, before the run)
+
+- Generators come from the D15 panel, using pilot runs A and B (pairs w0–w4, not reused in trials).
+- A decision model can only show a gain where the generator alone sometimes fails, and the test has the most
+  power when the generator is right about half the time. So: rank fully graded panel models by how far their
+  solve rate on the two hard settings (Y3, Y4; 20 pair results over both runs) is from 50%. Take the two closest;
+  break ties on lower pilot cost.
+- Result: minimax-m3.1-flash (10 of 20, 50%), then claude-haiku-5.5 and lingsante-3.1-air-vl (13 of 20 each);
+  haiku is cheaper (0.046 against 0.058 per run). Bonsai (2 of 20) is dropped: it fails nearly every hard pair,
+  so a gain from a decision model is too unlikely to measure.
+- Decision model: one only, to fit the budget. liquid/d1.3-ultra, the lowest decision-call cost in trial v2
+  (0.0034 against 0.0040 and 0.0090). Chosen on cost, not on its scores.
+- Pairs: only the hard settings, hardest first. Y4 w10–w19, then Y3 w12–w19 (18 pairs). None of these has been
+  graded before. Arms: solo, vote3, paired with liquid. Cap 0.70 (key has 0.85).
+- Leading questions (questions naming a venue) are measured from the raw logs, not forbidden, so the protocol
+  stays as in D17.
+
 ## Open (need the owner's input)
 
 - None at the moment.
