@@ -56,3 +56,4 @@ Format: date, error, cause, fix.
 - Proposed fix (not yet applied; owner to approve as a protocol change before the rerun): the harness sends
   the case records as `state` itself and the generator writes only questions; the validator mirrors the API's
   limits; one repair retry with the validator's message, its cost counted and its rate reported.
+- Fix applied 2026-12-12 as D17 (pairbench/harness.py, protocol 2; tests/test_harness.py). Effect to be measured in the w10–w14 rerun.

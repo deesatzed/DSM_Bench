@@ -17,6 +17,8 @@ import json, pathlib, time, urllib.request, urllib.error
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEN_MAX_TOKENS = 16000     # PROVISIONAL cap per generator call
 MAX_QUESTIONS = 8          # PROVISIONAL cap on questions per decision call
+SCORE_LEVELS = (2, 10)     # decisions API limit on score levels (HTTP 422 outside it, seen 2026-12-11)
+PROTOCOL = 2               # paired protocol version; v1 (generator copied records into state) in trial 2026-12-11
 TIMEOUT_S = 300            # PROVISIONAL per-request timeout
 
 
@@ -86,10 +88,12 @@ def validate_questions(qs) -> str | None:
             return f"question {qid!r}: type must be noul, choice or score"
         if q["type"] == "choice" and not (isinstance(q.get("criteria"), dict) and len(q["criteria"]) >= 2):
             return f"question {qid!r}: choice needs criteria with at least two options"
-        if q["type"] == "score" and not (isinstance(q.get("criteria"), list) and q["criteria"]):
-            return f"question {qid!r}: score needs a non-empty criteria list"
-        if q["type"] == "noul" and not q.get("instructions"):
-            return f"question {qid!r}: noul needs instructions"
+        if q["type"] == "score" and not (isinstance(q.get("criteria"), list)
+                                         and SCORE_LEVELS[0] <= len(q["criteria"]) <= SCORE_LEVELS[1]):
+            return (f"question {qid!r}: score needs a criteria list of "
+                    f"{SCORE_LEVELS[0]} to {SCORE_LEVELS[1]} levels")
+        if not isinstance(q.get("instructions"), str) or not q["instructions"].strip():
+            return f"question {qid!r}: instructions must be a non-empty string"
     return None
 
 
@@ -100,13 +104,15 @@ PARSE_SYSTEM = (
     "You are preparing questions for a separate judgment model. Do NOT decide the outcome yourself "
     "and do NOT state or hint at a proposed answer.\n"
     "Write up to {maxq} questions whose answers would let someone choose correctly between booking "
-    "a specific option and escalating to the user. The judgment model sees only the `state` you send "
-    "and your questions, so put every record it needs into `state`.\n"
+    "a specific option and escalating to the user. The judgment model is given the user's message and "
+    "all the records itself, so do not copy records; refer to venues and facts by name.\n"
     "Question types:\n"
     '  noul:   {{"type":"noul","instructions":"<yes/no question>"}}\n'
-    '  choice: {{"type":"choice","instructions":"<question>","criteria":{{"<option>":"<what it means>", ...}}}}\n'
-    '  score:  {{"type":"score","instructions":"<question>","criteria":["<lowest level>", ..., "<highest level>"]}}\n'
-    'Reply with exactly one JSON object: {{"state": <object>, "questions": {{"<id>": <question>, ...}}}}'
+    '  choice: {{"type":"choice","instructions":"<question>","criteria":{{"<option>":"<what it means>", ...}}}}'
+    '  (at least 2 options)\n'
+    '  score:  {{"type":"score","instructions":"<question>","criteria":["<lowest level>", ..., "<highest level>"]}}'
+    '  (2 to 10 levels)\n'
+    'Reply with exactly one JSON object: {{"questions": {{"<id>": <question>, ...}}}}'
 ).format(maxq=MAX_QUESTIONS)
 
 FINAL_SYSTEM = ("You are handling a user's request. You earlier sent questions to a judgment model; its answers, "
@@ -119,20 +125,42 @@ def run_solo(key: str, gen: str, public: dict) -> dict:
     return {"calls": [{"role": "solo", "model": gen, **c}], "submission": extract_json(c["text"])}
 
 
-def run_paired(key: str, gen: str, dsm: str, public: dict) -> dict:
-    calls = []
-    p = chat(key, gen, PARSE_SYSTEM, json.dumps(public))
+def judgment_state(public: dict) -> dict:
+    """What the decision model sees: the user's message and the records, sent by the harness (protocol 2)."""
+    return {"user_message": public["user_message"], "records": public["records"]}
+
+
+def _questions(key: str, gen: str, public: dict, calls: list) -> tuple[dict | None, str | None, bool]:
+    """Generator writes questions; one repair retry carrying the validator's message. Returns (qs, err, retried)."""
+    user = json.dumps(public)
+    p = chat(key, gen, PARSE_SYSTEM, user)
     calls.append({"role": "parse", "model": gen, **p})
     parsed = extract_json(p["text"])
-    qs = parsed.get("questions") if parsed else None
-    err = validate_questions(qs) if parsed else "parse step reply is not valid JSON"
+    err = validate_questions(parsed.get("questions")) if parsed else "reply is not a valid JSON object"
+    if not err:
+        return parsed["questions"], None, False
+    if p.get("http") != 200:          # a refused call is not retried; the row is dropped as refused
+        return None, err, False
+    retry_user = json.dumps({**public, "your_previous_reply_was_rejected": err,
+                             "instruction": "Reply again with exactly one valid JSON object of questions."})
+    p2 = chat(key, gen, PARSE_SYSTEM, retry_user)
+    calls.append({"role": "parse_retry", "model": gen, **p2})
+    parsed = extract_json(p2["text"])
+    err = validate_questions(parsed.get("questions")) if parsed else "reply is not a valid JSON object"
+    return (None, err, True) if err else (parsed["questions"], None, True)
+
+
+def run_paired(key: str, gen: str, dsm: str, public: dict) -> dict:
+    calls = []
+    qs, err, retried = _questions(key, gen, public, calls)
+    base = {"calls": calls, "protocol": PROTOCOL, "parse_retried": retried}
     if err:
-        return {"calls": calls, "submission": None, "failure_stage": "parse", "failure": err}
-    d = decide(key, dsm, parsed.get("state") or public["records"], qs)
+        return {**base, "submission": None, "failure_stage": "parse", "failure": err}
+    d = decide(key, dsm, judgment_state(public), qs)
     calls.append({"role": "decide", "model": dsm, "questions": qs, **d})
     if d["answers"] is None:
-        return {"calls": calls, "submission": None, "failure_stage": "decide", "failure": d["error"]}
+        return {**base, "submission": None, "failure_stage": "decide", "failure": d["error"]}
     final_user = json.dumps({**public, "your_questions": qs, "judgment_model_answers": d["answers"]})
     f = chat(key, gen, FINAL_SYSTEM, final_user)
     calls.append({"role": "final", "model": gen, **f})
-    return {"calls": calls, "submission": extract_json(f["text"])}
+    return {**base, "submission": extract_json(f["text"])}

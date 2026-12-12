@@ -123,6 +123,17 @@ calibration items. Evaluation uses held-out items only. No hand edits to the res
 Run small tests with inexpensive models first. The owner raises the key limit only once those show
 the method is sound. Every paid run has its own --max-cost cap.
 
+## D17. Paired protocol v2 (owner, 2026-12-12)
+
+- The harness gives the decision model the user's message and all the records itself; the generator writes
+  questions only (no `state`). The answer options are not shown to the decision model.
+- The question validator mirrors the decisions API: score questions have 2–10 levels, choice questions at least
+  2 options, every question has a non-empty instructions string.
+- A rejected question set gets one retry carrying the validator's message. The retry's cost counts toward the
+  paired arm; the retry rate is reported.
+- Results from the 2026-12-11 trial used protocol 1 and are not pooled with protocol 2.
+- Rerun: unseen pairs w10–w14 of each stress_v3 setting (20 pairs), same generators and arms, cap $0.55.
+
 ## Open (need the owner's input)
 
 - None at the moment.

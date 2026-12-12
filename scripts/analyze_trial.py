@@ -44,3 +44,6 @@ for g in gens:
     fs = collections.Counter((r["arm"], r["failure_stage"]) for r in rows if r["gen"] == g and r.get("failure_stage"))
     if fs:
         print("  paired runs that failed before the final call (arm, stage):", dict(sorted(fs.items())))
+    rt = [r for r in rows if r["gen"] == g and r.get("parse_retried") is not None]
+    if rt:
+        print(f"  question-writing retries: {sum(r['parse_retried'] for r in rt)} of {len(rt)} paired runs")

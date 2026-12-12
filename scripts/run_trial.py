@@ -18,7 +18,7 @@ Output: runs/trial/<stamp>/results.jsonl, raw in runs/raw/trial_<stamp>.jsonl
 """
 import collections, concurrent.futures as cf, datetime, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from pairbench.harness import load_env, run_solo, run_paired
+from pairbench.harness import load_env, run_solo, run_paired, PROTOCOL
 from pairbench.pool import paid_pool
 from pairbench.recovery.world import Case
 from pairbench.recovery.grader import grade
@@ -102,7 +102,7 @@ for g in gens:
         for r in ROLES:
             t = truth[(pid, r)]
             solos = [done.get((g, pid, r, "solo", s)) for s in range(3)]
-            arms = {}
+            arms, retried = {}, {}
             if solos[0] and not refused(solos[0]):
                 arms["solo"] = (solos[0]["submission"], cost_of(solos[0]), None)
             if all(o and not refused(o) for o in solos):
@@ -115,9 +115,11 @@ for g in gens:
                 o = done.get((g, pid, r, f"dsm:{m}", 0))
                 if o and not refused(o):
                     arms[f"dsm:{m}"] = (o["submission"], cost_of(o), o.get("failure_stage"))
+                    retried[f"dsm:{m}"] = o.get("parse_retried")
             for arm, (sub, cost, stage) in arms.items():
                 gr = grade(t, sub)   # a failed question-writing step counts as wrong; its stage is kept
                 rows.append({"gen": g, "pair_id": pid, "role": r, "arm": arm, "outcome": gr["outcome"],
-                             "correct": gr["correct"], "cost": cost, "failure_stage": stage})
+                             "correct": gr["correct"], "cost": cost, "failure_stage": stage,
+                             "parse_retried": retried.get(arm), "protocol": PROTOCOL if arm.startswith("dsm:") else None})
 (outdir / "results.jsonl").write_text("\n".join(json.dumps(x) for x in rows) + "\n")
 print(f"saved {outdir / 'results.jsonl'}: {len(rows)} graded arm-cases; reported cost {spent:.3f}")

@@ -74,3 +74,30 @@ Pairs right on pairs graded for both the arm and solo (arm-only wins / solo-only
 **Conclusion.** The pairing idea has not had a fair test yet. Majority vote of 3 lifted the mid generator
 (16/16 against 12/16; not significant at this size). Decision-model calls cost little (0.02 of 0.80); the
 cost is the generator writing questions and state.
+
+## Trial v2: paired protocol 2 (D17), 2026-12-12
+
+Run: `runs/trial/2026-12-12T073739_v2/`. Unseen pairs w10–w14 of each stress_v3 setting; generators minimax-m3.1-flash
+and ternary-bonsai-2-9b; arms solo, vote3, and one paired arm per decision model. Cap 0.50 reached at reported
+cost 0.502; calls in flight brought it to 0.544. Graded: 12 of 20 pairs (Y1 w10–w14, Y2 w10–w14, Y3 w10–w11).
+The job list runs pairs in order, so the hardest settings (rest of Y3, all of Y4) were never reached.
+
+| Generator | solo | vote3 | gemini | liquid | microsoft |
+|---|---|---|---|---|---|
+| minimax-m3.1-flash | 12/12 | 12/12 | 11/11 | 12/12 | 12/12 |
+| ternary-bonsai-2-9b | 4/11 | 6/11 (2/0, p 0.50) | 5/11 (3/2, p 1.0) | 5/11 (3/2, p 1.0) | 6/11 (5/3, p 0.73) |
+
+(Pairs right, on pairs graded for both the arm and solo; in brackets, pairs only the arm got right / only solo got
+right, exact McNemar p.)
+
+**What the fix changed.** Question-step failures fell from 57 to 4 (bonsai: 3 liquid, 1 gemini; minimax 0). One
+question call of 160 hit the token cap. Retries were needed in 7 of 71 minimax and 13 of 68 bonsai paired runs.
+
+**What it shows.** Nothing yet about whether pairing helps. Minimax solo was already perfect on these pairs, so there
+was no room to gain. Bonsai's paired arms were 1–2 pairs above solo, well within chance at 11 pairs.
+
+**Cost.** Decision-model calls 0.016 of 0.544. Generator question-writing (0.320 with retries) is the main cost of a
+paired arm, about 4–5 times a solo answer for minimax.
+
+**Open concern.** Minimax's questions name the venue it already favours ("Is venue_av within 3.0 km…"). The decision
+model may then be checking the generator's pick rather than judging independently.

@@ -18,8 +18,11 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [x] Panel finish runs: 13/16 fully graded; gpt-6-luna, ripple-65b-preview not reached (PILOT_RESULTS.md).
 - [x] Decision-model pilot trial (PILOT_RESULTS.md): paired arms below solo, mostly because the question-writing
       step failed (token cap from copying records into state; malformed questions). vote3 16/16 vs solo 12/16 on minimax.
-- [ ] Owner: approve paired protocol v2 (ERROR_LOG 2026-12-11) and rerun on fresh pairs w10-w14.
-- [ ] Key expires 2026-12-16T16:15Z (1.417 left).
+- [x] Paired protocol v2 (D17) applied and rerun on w10-w14 (PILOT_RESULTS.md). Question-step failures 57 -> 4.
+      Cap reached after 12 of 20 pairs, all from the easier settings (Y1, Y2, two of Y3); minimax solo was 12/12.
+- [ ] Next trial must reach the hard settings: put hard pairs first (or interleave settings) and fewer arms.
+- [ ] Generator questions name its favoured venue (hints at an answer); decide whether to forbid or measure it.
+- [ ] Key expires 2026-12-16T16:15Z (0.852 left).
 - [ ] Batch 1 answer key (human_check/answer_key.json) is public on GitHub; batch 1 can no longer be blind for others.
 - [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
