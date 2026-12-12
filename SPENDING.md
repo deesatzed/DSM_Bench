@@ -64,3 +64,4 @@ in flight when the first key ran out.
   Key remaining 1.417 (expires 2026-12-16T16:15Z).
 - 2026-12-12: protocol-2 smoke and checks 0.017; trial v2 0.544 (cap set 0.50 against an approved 0.55; parse
   0.289, parse retry 0.031, final 0.106, solo 0.101, decision-model 0.016). Key remaining 0.852.
+- 2026-12-12: hard-pairs trial 0.777 (cap 0.70; in-flight calls overshot by 0.077). Key remaining 0.075.

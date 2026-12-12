@@ -1,0 +1,3 @@
+288 jobs: 18 pairs x 2 x 2 gens x (3 solo + 1 paired); decision models ['liquid/d1.3-ultra']; max cost 0.7
+STOPPING at reported cost 0.703
+saved /Volumes/WS4TB/dsm-bench/runs/trial/2026-12-12T123443_hard/results.jsonl: 142 graded arm-cases; reported cost 0.777

@@ -101,3 +101,25 @@ paired arm, about 4–5 times a solo answer for minimax.
 
 **Open concern.** Minimax's questions name the venue it already favours ("Is venue_av within 3.0 km…"). The decision
 model may then be checking the generator's pick rather than judging independently.
+
+## Trial on hard pairs (D18), 2026-12-12
+
+Run: `runs/trial/2026-12-12T123443_hard/`. Generators chosen by the D18 rule: minimax-m3.1-flash and
+claude-haiku-5.5. Decision model liquid/d1.3-ultra only. Pairs Y4 w10–w19 then Y3 w12–w19, hardest first.
+Cap 0.70 reached at 0.703; calls in flight brought it to 0.777. Graded: 12 of 18 pairs (all ten Y4, Y3 w12–w13).
+
+| Generator | solo | vote3 | paired with liquid |
+|---|---|---|---|
+| claude-haiku-5.5 | 12/12 | 11/11 (0/0) | 9/11 (0/2, p 0.50) |
+| minimax-m3.1-flash | 9/12 | 9/12 (1/1) | 8/12 (1/2, p 1.0) |
+
+**Findings.**
+- The decision model did not help either generator. It made haiku worse on 2 pairs (one breach, one needless
+  escalation) and gained minimax 1 pair while losing 2. Small numbers; not significant.
+- Haiku solved all 12 hard pairs alone, though it solved 13 of 20 hard pair results in the pilot. The D18
+  rule chose it on pilot numbers that did not hold up, the same run-to-run noise seen in the pilot.
+- Minimax's failures on hard pairs are mostly our token cap, not wrong reasoning: 10 of its answers stopped at
+  the provisional 16,000-token limit (7 solo, 1 question retry, 2 final calls), all on escalate twins. It
+  chose minimax as "right about half the time" partly because of that cap.
+- Leading questions (trial v2 logs): every minimax question set names venues, but only 2 of 72 name a single
+  venue (bonsai 4 of 64). Questions that point at one answer are rare.
