@@ -115,3 +115,46 @@ def funnel(pool: Pool, rng: np.random.Generator, prior: dict | None = None, eps=
         x = pool.pull(arms[pick])
         alpha[pick] += x; beta[pick] += 1 - x; n[pick] += 1
     return arms[int(np.argmax(alpha / (alpha + beta)))]
+
+
+def funnel_vs_current(pool: Pool, rng: np.random.Generator, current: str, margin=0.05, delta=0.05,
+                      prior: dict | None = None, draws=2000, check_every=8, **_):
+    """D1 form: is there a configuration that beats the developer's current one by at least `margin`?
+
+    The current configuration is measured like the others. Stops when either the leader beats the current one
+    by the margin with probability >= 1 - delta (recommend the leader), or the chance that any configuration
+    beats it by the margin falls to delta or below (keep the current one). Returns the recommendation or None.
+    """
+    arms = pool.arms
+    ci = arms.index(current)
+    alpha = np.array([1.0 + (prior or {}).get(a, (0, 0))[0] for a in arms])
+    beta = np.array([1.0 + (prior or {}).get(a, (0, 0))[1] for a in arms])
+    step = 0
+    while True:
+        avail = np.array([pool.left(a) > 0 for a in arms])
+        if not avail.any():
+            break
+        step += 1
+        if step % check_every == 0:
+            th = rng.beta(alpha, beta, size=(draws, len(arms)))
+            gain = th - th[:, [ci]] - margin
+            gain[:, ci] = -np.inf
+            p_any = np.mean(gain.max(axis=1) > 0)
+            mean = alpha / (alpha + beta); mean[ci] = -1
+            lead = int(np.argmax(mean))
+            p_lead = np.mean(gain[:, lead] > 0)
+            if p_lead >= 1 - delta:
+                return arms[lead]
+            if p_any <= delta:
+                return None
+        # sample the current setup and the arms most likely to beat it (Thompson on the gain)
+        th = rng.beta(alpha, beta); th[~avail] = -1
+        other = th.copy(); other[ci] = -1
+        pick = ci if (avail[ci] and rng.random() < 0.25) else int(np.argmax(other))
+        if not avail[pick]:
+            pick = int(np.argmax(th))
+        x = pool.pull(arms[pick])
+        alpha[pick] += x; beta[pick] += 1 - x
+    mean = alpha / (alpha + beta)
+    lead = int(np.argmax(np.where(np.arange(len(arms)) == ci, -1, mean)))
+    return arms[lead] if mean[lead] >= mean[ci] + margin else None

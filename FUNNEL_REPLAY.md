@@ -41,3 +41,21 @@ that (UCB-E) or nearly all of it (Arm Elimination) to be as reliable. No new API
 4. The "truth" is itself measured from 160 results per model, and the replay draws from those same results.
 5. The prior saved about 9% of evaluations here but is weak (3 old pairs per model). Its value is not shown.
 6. The D1 question ("beat the developer's current setup") and cost-aware recommendation are not yet replayed.
+
+## The D1 question: "does anything beat my current setup by 5 points?" (`runs/replay_current_v0.txt`)
+
+Each panel model in turn plays the developer's current setup; 100 orderings each; margin 0.05 pair success.
+The funnel (`funnel_vs_current`) measures the current setup too, and stops when it is 95% sure the leader beats
+it by the margin (recommend) or 95% sure nothing does (keep). No AgentOpt baseline answers this question.
+
+- Decisions right: 99.8% (1,596 of 1,600). Missed a better option 0.1%; recommended a not-better option 0.1%.
+- Median cost of a decision: 271 evaluations, 10.6% of brute force ($0.672 against $5.858).
+- Clear cases are cheap: the three weak models (truth 0.06–0.37) switch after 15–23 evaluations; lingsante
+  (0.82) after 135; the best models confirm "keep" after 191–471.
+- **Weakness found:** 6 of 16 current setups ran to exhaustion (2,560 evaluations, the cost of brute force):
+  ripple (0.925) and mimo (0.931), whose gap to the best (0.075, 0.069) sits just above the margin, and haiku,
+  qwen, inkling, hy4 (0.963–0.969), whose gap (0.031–0.037) sits just below it. When the true gap is close to
+  the margin, "beats by 5 points" can never be settled with 95% confidence.
+- Fix for v1, to be tested on a new sweep rather than tuned on this one: an indifference zone (also stop when
+  the gain is 95% likely to be under margin + z or over margin - z, and report "about the margin"), plus a
+  budget cap set by the developer. Recorded in PROGRESS.md.

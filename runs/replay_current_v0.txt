@@ -1,0 +1,21 @@
+margin 0.05; brute force 2560 evaluations, $5.858; 100 orderings per current setup
+
+current setup                        truth  should  right  missed  wrong-pick  evals(med)  $ (med)  most common answer
+upstage/solar-mini-4-5               0.056  switch   100      0         0         15   0.030   anthropic/claude-haiku-5.5
+scaledown/summarize                  0.100  switch   100      0         0         15   0.031   deepseek/deepseek-v4.1-flash-1017
+prism-ml/ternary-bonsai-2-9b         0.369  switch   100      0         0         23   0.056   deepseek/deepseek-v4.1-flash-1017
+inclusionai/lingsante-3.1-air-vl     0.819  switch   100      0         0        135   0.332   meta/muse-ember
+nvidia/nemotron-3.5-super-vl         0.863  switch   100      0         0        215   0.632   meta/muse-ember
+minimax/minimax-m3.1-flash           0.887  switch   100      0         0        303   0.815   meta/muse-ember
+openai/gpt-6-luna                    0.906  switch    99      0         1        439   0.933   meta/muse-ember
+ricursiveai/ripple-65b-preview       0.925  switch    99      1         0       2560   5.858   meta/muse-ember
+xiaomi/mimo-v2.6-flash               0.931  switch    99      1         0       2560   5.858   meta/muse-ember
+anthropic/claude-haiku-5.5           0.963  keep     100      0         0       2560   5.858   keep current
+qwen/qwen4-35b-a3b                   0.963  keep      99      0         1       2560   5.858   keep current
+thinkingmachines/inkling-2-mini      0.963  keep     100      0         0       2560   5.858   keep current
+tencent/hy4-flash                    0.969  keep     100      0         0       2560   5.858   keep current
+particle-ai/particle-1               0.975  keep     100      0         0        471   1.178   keep current
+deepseek/deepseek-v4.1-flash-1017    0.994  keep     100      0         0        219   0.493   keep current
+meta/muse-ember                      1.000  keep     100      0         0        191   0.471   keep current
+
+all: right 99.8%, missed 0.1%, wrong pick 0.1%; median evals 271 (10.6% of brute force), median $ 0.672 (11.5%)

@@ -39,7 +39,11 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [ ] Batch 2 components (A6, A8, A10, B3, B4, B5, B7, C1, C2, C3, C5, C6, C7)
 - [ ] Decide the roles for decision agents 2-7 (needed before any elbow measurement)
 - [ ] Reference sweep (ground truth for the shortcut)
-- [ ] Funnel v0: rule filters → predictor → Monte Carlo selection → stopping rule
+- [x] Funnel v0 offline replay (FUNNEL_REPLAY.md): finds a top model 99-100% of the time with 13-14% of
+      brute-force evaluations; UCB-E needs about twice that, Arm Elimination 87%. D1 form: 99.8% right decisions,
+      median 10.6% of brute force, but setups whose gap to the best is near the margin run to exhaustion.
+- [ ] Funnel v1: indifference zone + developer budget cap; test on a NEW sweep (not tuned on this one).
+- [ ] Funnel replay with decision-model configurations (needs paired data beyond 3 generators).
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7
 
 ## Done
