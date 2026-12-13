@@ -158,3 +158,50 @@ def funnel_vs_current(pool: Pool, rng: np.random.Generator, current: str, margin
     mean = alpha / (alpha + beta)
     lead = int(np.argmax(np.where(np.arange(len(arms)) == ci, -1, mean)))
     return arms[lead] if mean[lead] >= mean[ci] + margin else None
+
+
+def funnel_v1(pool: Pool, rng: np.random.Generator, current: str, margin=0.05, zone=0.02, delta=0.05,
+              budget=None, prior: dict | None = None, draws=2000, check_every=8, **_):
+    """D22: funnel_vs_current plus an indifference zone and a developer budget cap.
+
+    Returns (decision, arm, p): decision is "switch", "keep" or "undecided"; arm is the recommendation
+    (the leader when undecided); p is the estimated chance the leader beats the current setup by `margin`.
+    """
+    arms = pool.arms
+    ci = arms.index(current)
+    alpha = np.array([1.0 + (prior or {}).get(a, (0, 0))[0] for a in arms])
+    beta = np.array([1.0 + (prior or {}).get(a, (0, 0))[1] for a in arms])
+    step = 0
+
+    def leader():
+        m = alpha / (alpha + beta); m[ci] = -1
+        return int(np.argmax(m))
+
+    def check():
+        th = rng.beta(alpha, beta, size=(draws, len(arms)))
+        gain = th - th[:, [ci]]
+        gain[:, ci] = -np.inf
+        lead = leader()
+        if np.mean(gain[:, lead] > margin - zone) >= 1 - delta:
+            return "switch", lead, float(np.mean(gain[:, lead] > margin))
+        if np.mean(gain.max(axis=1) > margin + zone) <= delta:
+            return "keep", lead, float(np.mean(gain[:, lead] > margin))
+        return None, lead, float(np.mean(gain[:, lead] > margin))
+
+    while True:
+        avail = np.array([pool.left(a) > 0 for a in arms])
+        if not avail.any() or (budget and pool.n_evals >= budget):
+            d, lead, p = check()
+            return (d or "undecided"), arms[lead], p
+        step += 1
+        if step % check_every == 0:
+            d, lead, p = check()
+            if d:
+                return d, arms[lead], p
+        th = rng.beta(alpha, beta); th[~avail] = -1
+        other = th.copy(); other[ci] = -1
+        pick = ci if (avail[ci] and rng.random() < 0.25) else int(np.argmax(other))
+        if not avail[pick]:
+            pick = int(np.argmax(th))
+        x = pool.pull(arms[pick])
+        alpha[pick] += x; beta[pick] += 1 - x

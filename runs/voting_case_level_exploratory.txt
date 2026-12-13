@@ -1,0 +1,4 @@
+gpt-6-luna, stress_v3 Y3+Y4                  case-level predicted vote3 0.907
+minimax-m3.1-flash, stress_v3 Y3+Y4          case-level predicted vote3 0.850
+lingsante-3.1-air-vl, stress_v3 Y3+Y4        case-level predicted vote3 0.683
+gpt-6-luna, stress_v3b                       case-level predicted vote3 0.859

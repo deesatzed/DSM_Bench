@@ -59,3 +59,37 @@ it by the margin (recommend) or 95% sure nothing does (keep). No AgentOpt baseli
 - Fix for v1, to be tested on a new sweep rather than tuned on this one: an indifference zone (also stop when
   the gain is 95% likely to be under margin + z or over margin - z, and report "about the margin"), plus a
   budget cap set by the developer. Recorded in PROGRESS.md.
+
+## Funnel v1 (D22): indifference zone and budget cap (`runs/replay_v1.txt`)
+
+Same sweep as v0 (no other sweep exists), so not a held-out test. Parameters fixed in D22 before running:
+margin 0.05, zone 0.02, 95%, budget 640 evaluations (25% of brute force). 100 orderings per current setup.
+
+- Right 97.4%, wrong 1.2%, undecided at budget 1.4%. Median 167 evaluations (6.5% of brute force, $0.430);
+  the worst case is now the cap (640), where v0 ran 6 of 16 setups to 2,560.
+- Wrong answers are 4–5% for setups just above the margin (nemotron, minimax, luna, ripple): a switch to a model
+  that is better, but by less than 0.03. That matches the 95% confidence setting; lowering it to 1% would cost
+  more evaluations.
+- Undecided: qwen 11%, mimo 6%, others 0–3% (gaps 0.031–0.069, inside or at the edge of the zone).
+
+## How many answers to combine (D22, `runs/voting_v0.txt`)
+
+Pre-registered predictor (beta-binomial across pairs, from 2 answers per pair) against measured majority-of-3:
+
+| Generator, items | Solo (mean of 2) | Predicted vote3 | Measured vote3 |
+|---|---|---|---|
+| gpt-6-luna, v3 Y3+Y4 (40) | 0.850 | 0.872 | 0.950 |
+| minimax-m3.1-flash, v3 Y3+Y4 (40) | 0.787 | 0.843 | 0.875 |
+| lingsante-3.1-air-vl, v3 Y3+Y4 (40) | 0.662 | 0.675 | 0.775 |
+| gpt-6-luna, v3b new hard (80) | 0.825 | 0.872 | 0.925 |
+
+- The predictor gets the direction right (voting helps all four) but is low every time, by 3–10 points.
+- Exploratory, not pre-registered (`runs/voting_case_level_exploratory.txt`): predicting per case instead of
+  per pair closes part of the gap (0.907, 0.850, 0.683, 0.859), still 2.5–9 points low.
+- Likely remaining cause: the model treats every wrong answer as the same wrong answer. Real wrong answers
+  often differ (different venues), and when all three answers differ the first one is used, so a right first
+  answer survives. A predictor that uses how often wrong answers agree is the next candidate, to be tested on
+  data it was not built on.
+- Practical reading for the recommender: from 2 answers per pair it can already say which models gain from
+  voting (those whose 2 answers split on many pairs: ripple, mimo, minimax, nemotron, luna) and which cannot
+  (the top models split on 0–4 of 80 pairs), but it understates the size of the gain.

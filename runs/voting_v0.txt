@@ -1,0 +1,24 @@
+Checks where 3 answers were measured:
+  gpt-6-luna, stress_v3 Y3+Y4                  pairs  40  solo (s0,s1 mean) 0.850  predicted vote3 0.872  measured vote3 0.950  (38/40)
+  minimax-m3.1-flash, stress_v3 Y3+Y4          pairs  40  solo (s0,s1 mean) 0.787  predicted vote3 0.843  measured vote3 0.875  (35/40)
+  lingsante-3.1-air-vl, stress_v3 Y3+Y4        pairs  40  solo (s0,s1 mean) 0.662  predicted vote3 0.675  measured vote3 0.775  (31/40)
+  gpt-6-luna, stress_v3b (new hard pairs)      pairs  80  solo (s0,s1 mean) 0.825  predicted vote3 0.872  measured vote3 0.925  (74/80)
+  prediction minus measured: -0.078, -0.032, -0.100, -0.053
+
+Predicted majority-of-3 for every panel model (stress_v3, all 80 pairs, from sweep samples 0 and 1):
+  anthropic/claude-haiku-5.5               solo 0.963  predicted vote3 0.965  gain +0.002  pairs split between the 2 answers  2/80
+  deepseek/deepseek-v4.1-flash-1017        solo 0.994  predicted vote3 1.000  gain +0.006  pairs split between the 2 answers  1/80
+  inclusionai/lingsante-3.1-air-vl         solo 0.819  predicted vote3 0.832  gain +0.013  pairs split between the 2 answers 11/80
+  meta/muse-ember                          solo 1.000  predicted vote3 1.000  gain +0.000  pairs split between the 2 answers  0/80
+  minimax/minimax-m3.1-flash               solo 0.887  predicted vote3 0.922  gain +0.035  pairs split between the 2 answers 12/80
+  nvidia/nemotron-3.5-super-vl             solo 0.863  predicted vote3 0.900  gain +0.037  pairs split between the 2 answers 14/80
+  openai/gpt-6-luna                        solo 0.906  predicted vote3 0.929  gain +0.023  pairs split between the 2 answers  9/80
+  particle-ai/particle-1                   solo 0.975  predicted vote3 0.979  gain +0.004  pairs split between the 2 answers  2/80
+  prism-ml/ternary-bonsai-2-9b             solo 0.369  predicted vote3 0.358  gain -0.011  pairs split between the 2 answers 19/80
+  qwen/qwen4-35b-a3b                       solo 0.963  predicted vote3 0.975  gain +0.012  pairs split between the 2 answers  4/80
+  ricursiveai/ripple-65b-preview           solo 0.925  predicted vote3 0.984  gain +0.059  pairs split between the 2 answers 12/80
+  scaledown/summarize                      solo 0.100  predicted vote3 0.085  gain -0.015  pairs split between the 2 answers  8/80
+  tencent/hy4-flash                        solo 0.969  predicted vote3 0.977  gain +0.008  pairs split between the 2 answers  3/80
+  thinkingmachines/inkling-2-mini          solo 0.963  predicted vote3 0.975  gain +0.012  pairs split between the 2 answers  4/80
+  upstage/solar-mini-4-5                   solo 0.056  predicted vote3 0.045  gain -0.012  pairs split between the 2 answers  5/80
+  xiaomi/mimo-v2.6-flash                   solo 0.931  predicted vote3 0.986  gain +0.055  pairs split between the 2 answers 11/80

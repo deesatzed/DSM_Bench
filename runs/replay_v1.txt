@@ -1,0 +1,21 @@
+margin 0.05, zone 0.02, budget 640 evaluations (25% of 2560); 100 orderings each
+
+current setup                        truth  gap   should      right  wrong  undecided  evals(med)  $ (med)  most common
+upstage/solar-mini-4-5               0.056 0.944  switch       100     0         0         15   0.024   switch qwen4-35b-a3b
+scaledown/summarize                  0.100 0.900  switch       100     0         0         15   0.030   switch particle-1
+prism-ml/ternary-bonsai-2-9b         0.369 0.631  switch       100     0         0         23   0.056   switch muse-ember
+inclusionai/lingsante-3.1-air-vl     0.819 0.181  switch       100     0         0        119   0.305   switch muse-ember
+nvidia/nemotron-3.5-super-vl         0.863 0.137  switch        96     4         0        167   0.495   switch muse-ember
+minimax/minimax-m3.1-flash           0.887 0.113  switch        96     4         0        203   0.542   switch muse-ember
+openai/gpt-6-luna                    0.906 0.094  switch        95     5         0        263   0.589   switch muse-ember
+ricursiveai/ripple-65b-preview       0.925 0.075  switch        95     5         0        351   1.153   switch muse-ember
+xiaomi/mimo-v2.6-flash               0.931 0.069  either        93     1         6        435   1.010   switch muse-ember
+anthropic/claude-haiku-5.5           0.963 0.037  either        98     0         2        299   0.736   keep
+qwen/qwen4-35b-a3b                   0.963 0.037  either        89     0        11        335   0.787   keep
+thinkingmachines/inkling-2-mini      0.963 0.037  either        97     0         3        363   0.904   keep
+tencent/hy4-flash                    0.969 0.031  either       100     0         0        283   0.616   keep
+particle-ai/particle-1               0.975 0.025  keep         100     0         0        239   0.549   keep
+deepseek/deepseek-v4.1-flash-1017    0.994 0.006  keep         100     0         0        143   0.351   keep
+meta/muse-ember                      1.000 -0.006  keep         100     0         0        135   0.351   keep
+
+all: right 97.4%, wrong 1.2%, undecided at budget 1.4%; median evals 167 (6.5% of brute force); max evals 640; median $ 0.430 (7.3%)

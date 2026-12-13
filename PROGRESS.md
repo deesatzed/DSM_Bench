@@ -44,7 +44,10 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [x] Funnel v0 offline replay (FUNNEL_REPLAY.md): finds a top model 99-100% of the time with 13-14% of
       brute-force evaluations; UCB-E needs about twice that, Arm Elimination 87%. D1 form: 99.8% right decisions,
       median 10.6% of brute force, but setups whose gap to the best is near the margin run to exhaustion.
-- [ ] Funnel v1: indifference zone + developer budget cap; test on a NEW sweep (not tuned on this one).
+- [x] Funnel v1 (D22) replay: 97.4% right, 1.4% undecided, median 6.5% of brute force, worst case capped at 25%.
+      Same sweep as v0; a new sweep is needed for a clean test.
+- [x] Majority-of-3 predictor from 2 answers (D22): right direction, 3-10 points low in all 4 checks.
+- [ ] Voting predictor v2: use how often wrong answers agree; test on data it was not built on.
 - [ ] Funnel replay with decision-model configurations (needs paired data beyond 3 generators).
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7
 
