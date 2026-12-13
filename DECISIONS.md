@@ -190,6 +190,7 @@ All runs at GEN_MAX_TOKENS 32,768 (D19), protocol 2 (D17), on stress_v3 (80 pair
 - Primary test (only one): paired against solo, matched-pair success, exact two-sided McNemar, alpha 0.05.
   Confirmed only if paired is ahead and p < 0.05. Secondary, reported but not a claim: paired against vote3.
 - Cap 1.20 (key has 2.17). Jobs run pair by pair, so a stop leaves complete comparisons.
+- Outcome (2026-12-13): not confirmed. Paired 69/80, solo 70/80, p 1.0 (PILOT_RESULTS.md).
 
 ## Open (need the owner's input)
 

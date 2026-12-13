@@ -29,9 +29,9 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [x] Reference sweep (D20): stage 1 16 models x 80 pairs x 2 samples, all graded; stage 2 decision-model test on
       3 rule-chosen generators (PILOT_RESULTS.md). luna + liquid 40/40 vs solo 34/40 (p 0.031, not significant
       after correcting for 6 tests); vote3 38/40 at lower cost. Spent 7.913 of 9.0 planned.
-- [ ] Confirm luna + liquid on new hard items before claiming it (needs new Y3/Y4 pairs; none unused remain).
+- [x] D21 confirmation on 80 new hard pairs (cases/stress_v3b): NOT confirmed (paired 69/80, solo 70/80, vote3 74/80).
 - [x] Leading questions measured: 2 of 72 minimax and 4 of 64 bonsai question sets name a single venue.
-- [ ] Key expires 2026-12-16T16:15Z (2.169 left).
+- [ ] Key expires 2026-12-16T16:15Z (1.508 left).
 - [ ] Batch 1 answer key (human_check/answer_key.json) is public on GitHub; batch 1 can no longer be blind for others.
 - [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder

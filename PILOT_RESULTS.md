@@ -192,3 +192,22 @@ lingsante 0.181, 0.559, 0.597. lingsante's question step failed in 7 paired runs
   (luna 38/40 for 0.181 against 40/40 for 0.214). Against that baseline the decision model is not shown to add value.
 - For minimax the decision model made no difference; for lingsante it hurt, partly through failed question sets.
 - So the gain, if real, depends on the generator. That is the kind of result the recommender is meant to predict.
+
+## Confirmation test D21: gpt-6-luna with liquid on 80 new hard pairs, 2026-12-13
+
+Run: `runs/trial/2026-12-13T121136_confirm/`. cases/stress_v3b (40 Y3 + 40 Y4, never used before). All 640 jobs
+ran; reported cost 0.647 (cap 1.20).
+
+| Arm | Pairs right of 80 | vs solo (arm-only / solo-only) | p | cost |
+|---|---|---|---|---|
+| solo | 70 | | | 0.122 |
+| vote3 | 74 | 4 / 0 | 0.125 | 0.233 |
+| paired with liquid | 69 | 6 / 7 | 1.000 | 0.414 |
+
+Paired against vote3: 3 / 8, p 0.23. Question-writing retries: 1 of 160.
+
+**Outcome of the pre-registered test: not confirmed.** Paired was not ahead of solo (69 against 70). The stage 2
+result (40/40 against 34/40) did not repeat on new items; it was most likely chance among six comparisons.
+The decision model changed which pairs luna got right (13 discordant) without improving the total, and it cost
+3.4 times solo. Majority of three solo answers was again the best arm (74/80), at 1.9 times solo, but that is
+also not significant (p 0.125).
