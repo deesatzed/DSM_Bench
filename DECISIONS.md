@@ -192,6 +192,24 @@ All runs at GEN_MAX_TOKENS 32,768 (D19), protocol 2 (D17), on stress_v3 (80 pair
 - Cap 1.20 (key has 2.17). Jobs run pair by pair, so a stop leaves complete comparisons.
 - Outcome (2026-12-13): not confirmed. Paired 69/80, solo 70/80, p 1.0 (PILOT_RESULTS.md).
 
+## D22. Funnel v1 and "how many answers to combine" (owner approved 2026-12-13; written before running)
+
+Funnel v1 = v0 plus two changes, parameters fixed here and not tuned:
+- Indifference zone z = 0.02 around the margin m = 0.05. Recommend switching when the leader is 95% likely to
+  beat the current setup by at least m - z; keep the current setup when it is 95% likely that nothing beats it by
+  more than m + z. Graded right if a switch is to a configuration truly better by at least m - z, or a keep when
+  nothing is truly better by m + z or more; inside the zone either answer is right.
+- Developer budget cap: 25% of brute-force evaluations. At the cap, report the leader and the estimated chance
+  it beats the current setup by m, labelled "undecided at budget".
+- Test data: the same reference sweep, because no other sweep exists. Labelled as such; a clean test needs a new
+  sweep.
+
+How many answers to combine (D2 step 5, elbow idea), first test, no new calls:
+- Prediction from 2 answers per pair (available for all 16 models): per pair, estimate the chance p of being
+  right as (right answers + 1) / (2 + 2); predicted majority-of-3 success = mean of p^3 + 3p^2(1 - p).
+- Checked against the measured majority-of-3 wherever 3 answers exist: luna, minimax, lingsante on stress_v3
+  Y3+Y4 (40 pairs), and luna on stress_v3b (80 pairs, prediction from samples 0 and 1).
+
 ## Open (need the owner's input)
 
 - None at the moment.
