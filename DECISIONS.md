@@ -160,6 +160,26 @@ the method is sound. Every paid run has its own --max-cost cap.
 - run_trial.py now stops when reported spend plus (running jobs x largest job cost so far) reaches the cap,
   because calls already running finish after a stop (overshoot was up to 11%).
 
+## D20. Reference sweep with the added funds (written 2026-12-12, before any spend; owner: "use it wisely")
+
+Funds: key limit_remaining 10.07, expires 2026-12-16T16:15Z. Planned caps total 9.0, leaving 1.07 unspent.
+All runs at GEN_MAX_TOKENS 32,768 (D19), protocol 2 (D17), on stress_v3 (80 pairs).
+
+- Stage 0, check (cap 0.40): the stage 1 job list run with a small cap. Sample-major, settings-interleaved
+  order, so it covers the first pairs of all four settings for all 16 panel models. Checks the new cap, refusal
+  and cut-off rates, and the cost of the three models never reached (gpt-6-luna, ripple-65b-preview,
+  muse-ember). Its results are kept and resumed into stage 1, so nothing is spent twice.
+  Go/no-go: stop and report to the owner if any model is refused on more than half its calls, or more than
+  10% of answers stop at the token cap.
+- Stage 1, solo sweep (cap 6.0 including stage 0): all 16 D15 panel models, every pair, 2 independent samples
+  (scripts/run_sweep.py). Ground truth for the funnel replay and run-to-run noise. A cost stop leaves a
+  balanced set (same pairs for every model).
+- Stage 2, decision-model test (cap 3.0): generators whose stage 1 pair success on Y3+Y4 (both samples) is
+  between 25% and 85%; up to 3, cheapest stage 1 cost first. On Y3+Y4 pairs: a third solo sample (vote3 uses
+  samples 0-2) and a paired run with liquid/d1.3-ultra (lowest decision-call cost, D18). The selection is made
+  by the rule from stage 1 numbers, not by hand.
+- Stage 1 data are not pooled with runs at the old 16,000 cap.
+
 ## Open (need the owner's input)
 
 - None at the moment.
