@@ -205,8 +205,10 @@ Funnel v1 = v0 plus two changes, parameters fixed here and not tuned:
   sweep.
 
 How many answers to combine (D2 step 5, elbow idea), first test, no new calls:
-- Prediction from 2 answers per pair (available for all 16 models): per pair, estimate the chance p of being
-  right as (right answers + 1) / (2 + 2); predicted majority-of-3 success = mean of p^3 + 3p^2(1 - p).
+- Prediction from 2 answers per pair (available for all 16 models). Amended before any run (the per-pair
+  (k+1)/(n+2) estimate would cap a pair answered right twice at 0.75): fit a beta-binomial across the model's
+  pairs from the counts of right answers (0, 1 or 2 of 2) by the method of moments; predicted majority-of-3
+  success = E[3p^2 - 2p^3] under the fitted Beta. Pair-level approximation: votes are really taken per case.
 - Checked against the measured majority-of-3 wherever 3 answers exist: luna, minimax, lingsante on stress_v3
   Y3+Y4 (40 pairs), and luna on stress_v3b (80 pairs, prediction from samples 0 and 1).
 
