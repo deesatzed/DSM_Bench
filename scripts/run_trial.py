@@ -28,6 +28,9 @@ args = sys.argv[1:]
 max_cost = tag = None
 if "--max-cost" in args:
     i = args.index("--max-cost"); max_cost = float(args[i + 1]); del args[i:i + 2]
+no_solo = "--no-solo" in args     # paired arms only; solo samples come from a reference sweep (D20 stage 2)
+if no_solo:
+    args.remove("--no-solo")
 only_dsm = None
 if "--dsm" in args:
     i = args.index("--dsm"); only_dsm = args[i + 1].split(","); del args[i:i + 2]
@@ -55,7 +58,7 @@ rawdir = ROOT / "runs" / "raw"; rawdir.mkdir(parents=True, exist_ok=True)
 
 # job = (gen, pid, role, kind, sample); kind is "solo" (samples 0-2) or "dsm:<model>"
 jobs = [(g, pid, r, k, s) for pid in pair_ids for g in gens for r in ROLES
-        for k, s in [("solo", 0), ("solo", 1), ("solo", 2)] + [(f"dsm:{m}", 0) for m in DSMS]]
+        for k, s in ([] if no_solo else [("solo", 0), ("solo", 1), ("solo", 2)]) + [(f"dsm:{m}", 0) for m in DSMS]]
 print(f"{len(jobs)} jobs: {len(pair_ids)} pairs x 2 x {len(gens)} gens x (3 solo + {len(DSMS)} paired); "
       f"decision models {DSMS}; max cost {max_cost}", flush=True)
 

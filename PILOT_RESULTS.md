@@ -123,3 +123,43 @@ Cap 0.70 reached at 0.703; calls in flight brought it to 0.777. Graded: 12 of 18
   chose minimax as "right about half the time" partly because of that cap.
 - Leading questions (trial v2 logs): every minimax question set names venues, but only 2 of 72 name a single
   venue (bonsai 4 of 64). Questions that point at one answer are rare.
+
+## Reference sweep, stage 1 (D20), 2026-12-12
+
+Runs: `runs/sweep/2026-12-12T200401_s0` (check), `..._s1` (sweep, resumed from s0), `..._s1fill` (5 calls to
+scaledown/summarize refused with HTTP 429 upstream rate limit, retried; this folder holds the complete set).
+16 D15 panel models x 80 stress_v3 pairs x 2 cases x 2 independent samples = 5,120 answers, all graded.
+Token cap 32,768: 4 answers hit it (inkling 3, minimax 1). Reported cost 5.859 (s0 0.318, s1 5.540, fill 0.001);
+key usage_daily 5.858.
+
+Pairs right of 76 (pairs graded for every model in both samples before the fill), by sample, and solves by
+setting summed over both samples (Y1 of 40, Y2 38, Y3 38, Y4 36):
+
+| Model | s0 | s1 | Y1 | Y2 | Y3 | Y4 | flips | cost |
+|---|---|---|---|---|---|---|---|---|
+| meta/muse-ember | 76 | 76 | 40 | 38 | 38 | 36 | 0 | 0.505 |
+| deepseek/deepseek-v4.1-flash-1017 | 76 | 75 | 40 | 38 | 37 | 36 | 1 | 0.280 |
+| particle-ai/particle-1 | 74 | 74 | 40 | 38 | 36 | 34 | 2 | 0.346 |
+| thinkingmachines/inkling-2-mini | 74 | 72 | 40 | 38 | 35 | 33 | 4 | 0.472 |
+| tencent/hy4-flash | 73 | 74 | 40 | 38 | 35 | 34 | 3 | 0.187 |
+| anthropic/claude-haiku-5.5 | 73 | 73 | 40 | 38 | 38 | 30 | 2 | 0.357 |
+| qwen/qwen4-35b-a3b | 72 | 74 | 39 | 38 | 38 | 31 | 4 | 0.248 |
+| ricursiveai/ripple-65b-preview | 71 | 69 | 40 | 36 | 36 | 28 | 12 | 0.962 |
+| xiaomi/mimo-v2.6-flash | 69 | 73 | 39 | 37 | 35 | 31 | 10 | 0.299 |
+| openai/gpt-6-luna | 68 | 69 | 39 | 36 | 35 | 27 | 9 | 0.161 |
+| minimax/minimax-m3.1-flash | 67 | 69 | 40 | 37 | 36 | 23 | 10 | 0.495 |
+| nvidia/nemotron-3.5-super-vl | 65 | 67 | 36 | 38 | 31 | 27 | 14 | 0.764 |
+| inclusionai/lingsante-3.1-air-vl | 63 | 63 | 38 | 38 | 31 | 19 | 10 | 0.496 |
+| prism-ml/ternary-bonsai-2-9b | 27 | 29 | 31 | 19 | 4 | 2 | 18 | 0.237 |
+| scaledown/summarize | 8 | 7 | 7 | 6 | 2 | 0 | 7 | 0.037 |
+| upstage/solar-mini-4-5 | 5 | 4 | 4 | 5 | 0 | 0 | 5 | 0.011 |
+
+(flips = pairs whose result differed between the two samples, of 76.)
+
+**Findings.**
+- Difficulty order holds for the field: Y1 > Y2 > Y3 > Y4.
+- The top is crowded: 7 models within 4 pairs of each other. Cost differs about 2.7 times among them
+  (hy4-flash 0.187, muse-ember 0.505). This is the case a recommender has to settle cheaply.
+- Run-to-run flips range from 0 (muse-ember) to 18 (bonsai). Mid-ranked models flip on 9-14 of 76 pairs,
+  so a single run cannot separate them.
+- D20 stage 2 rule picks gpt-6-luna (hard success 0.84), minimax-m3.1-flash (0.80), lingsante-3.1-air-vl (0.68).
