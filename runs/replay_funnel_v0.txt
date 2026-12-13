@@ -1,0 +1,16 @@
+16 configurations, 160-160 results each; best success 1.000; within 0.02: ['deepseek/deepseek-v4.1-flash-1017', 'meta/muse-ember']
+brute force: 2560 evaluations, $5.858
+
+arm elimination (delta 0.05)       right 100.0%  evals median   2227 (87.0% of brute force)  $ median 5.700 (97.3%)  top picks [('meta/muse-ember', 200)]
+arm elimination, eps 0.02          right 100.0%  evals median   2227 (87.0% of brute force)  $ median 5.700 (97.3%)  top picks [('meta/muse-ember', 200)]
+funnel v0, prior from earlier runs right 99.0%  evals median    335 (13.1% of brute force)  $ median 0.763 (13.0%)  top picks [('meta/muse-ember', 170), ('deepseek/deepseek-v4.1-flash-1017', 28)]
+funnel v0, no prior                right 100.0%  evals median    367 (14.3% of brute force)  $ median 0.916 (15.6%)  top picks [('meta/muse-ember', 167), ('deepseek/deepseek-v4.1-flash-1017', 33)]
+UCB-E, budget 335, a 0.5           right 89.5%  evals median    335 (13.1% of brute force)  $ median 0.815 (13.9%)  top picks [('deepseek/deepseek-v4.1-flash-1017', 113), ('meta/muse-ember', 66)]
+UCB-E, budget 335, a 2.0           right 79.5%  evals median    335 (13.1% of brute force)  $ median 0.835 (14.2%)  top picks [('deepseek/deepseek-v4.1-flash-1017', 124), ('anthropic/claude-haiku-5.5', 41)]
+UCB-E, budget 335, a 8.0           right 73.0%  evals median    335 (13.1% of brute force)  $ median 0.844 (14.4%)  top picks [('deepseek/deepseek-v4.1-flash-1017', 121), ('anthropic/claude-haiku-5.5', 54)]
+UCB-E, budget 670, a 0.5           right 100.0%  evals median    670 (26.2% of brute force)  $ median 1.609 (27.5%)  top picks [('meta/muse-ember', 183), ('deepseek/deepseek-v4.1-flash-1017', 17)]
+UCB-E, budget 670, a 2.0           right 99.0%  evals median    670 (26.2% of brute force)  $ median 1.663 (28.4%)  top picks [('meta/muse-ember', 111), ('deepseek/deepseek-v4.1-flash-1017', 87)]
+UCB-E, budget 670, a 8.0           right 97.0%  evals median    670 (26.2% of brute force)  $ median 1.684 (28.7%)  top picks [('deepseek/deepseek-v4.1-flash-1017', 108), ('meta/muse-ember', 86)]
+UCB-E, budget 1340, a 0.5          right 100.0%  evals median   1340 (52.3% of brute force)  $ median 3.155 (53.9%)  top picks [('meta/muse-ember', 200)]
+UCB-E, budget 1340, a 2.0          right 100.0%  evals median   1340 (52.3% of brute force)  $ median 3.239 (55.3%)  top picks [('meta/muse-ember', 200)]
+UCB-E, budget 1340, a 8.0          right 100.0%  evals median   1340 (52.3% of brute force)  $ median 3.350 (57.2%)  top picks [('meta/muse-ember', 191), ('deepseek/deepseek-v4.1-flash-1017', 9)]
