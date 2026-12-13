@@ -180,6 +180,17 @@ All runs at GEN_MAX_TOKENS 32,768 (D19), protocol 2 (D17), on stress_v3 (80 pair
   by the rule from stage 1 numbers, not by hand.
 - Stage 1 data are not pooled with runs at the old 16,000 cap.
 
+## D21. Confirmation test: gpt-6-luna with liquid (owner approved 2026-12-13; written before the run)
+
+- Hypothesis from D20 stage 2 (luna + liquid 40/40 against luna alone 34/40, p 0.031, one of six tests).
+- New items: cases/stress_v3b, 80 never-used hard pairs (Y3_split_mid and Y4_split_top, worlds 20-59), same
+  generator, rules v2. Generated before any luna result on them.
+- Generator openai/gpt-6-luna; decision model liquid/d1.3-ultra; protocol 2 (D17); token cap 32,768 (D19).
+- Arms: 3 solo samples (solo = sample 0; vote3 = majority of all 3) and 1 paired run, per case.
+- Primary test (only one): paired against solo, matched-pair success, exact two-sided McNemar, alpha 0.05.
+  Confirmed only if paired is ahead and p < 0.05. Secondary, reported but not a claim: paired against vote3.
+- Cap 1.20 (key has 2.17). Jobs run pair by pair, so a stop leaves complete comparisons.
+
 ## Open (need the owner's input)
 
 - None at the moment.
