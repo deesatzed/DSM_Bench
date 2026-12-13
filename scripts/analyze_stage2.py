@@ -34,7 +34,7 @@ for f in raw_files:
     for line in open(f):
         o = json.loads(line)
         g, pid, r, s = o["job"]
-        if g in gens and pid in truth and all(c.get("http") == 200 for c in o["calls"]):
+        if g in gens and (pid, r) in truth and all(c.get("http") == 200 for c in o["calls"]):
             sub[(g, pid, r, s)] = o["submission"]
             cost[(g, "solo_call")] += sum((c.get("usage") or {}).get("cost", 0) or 0 for c in o["calls"])
 

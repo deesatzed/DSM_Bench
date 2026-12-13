@@ -57,3 +57,12 @@ Format: date, error, cause, fix.
   the case records as `state` itself and the generator writes only questions; the validator mirrors the API's
   limits; one repair retry with the validator's message, its cost counted and its rate reported.
 - Fix applied 2026-12-12 as D17 (pairbench/harness.py, protocol 2; tests/test_harness.py). Effect to be measured in the w10–w14 rerun.
+
+## 2026-12-12: run_sweep.py crashed after a resumed run; analyze_stage2.py matched nothing
+- Symptom 1: the stage 2 third-sample run ended with KeyError ('Y1_addons-w0', 'escalate_case') while grading.
+  Cause: --resume loaded every row of the stage 1 raw file, including models and pairs outside this run, and
+  the grading step looked them up in this run's truth table. All paid calls had finished and were saved in the raw
+  file before the crash (240 sample-2 calls, none refused), so nothing was lost or re-bought.
+  Fix: resumed rows outside the current job list are ignored.
+- Symptom 2: analyze_stage2.py reported 0/0 for every arm. Cause: it tested `pid in truth`, but truth is keyed
+  by (pair, role). Fix: test `(pid, r) in truth`. Found on the first run, before any result was reported.

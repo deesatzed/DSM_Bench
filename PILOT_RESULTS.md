@@ -163,3 +163,32 @@ setting summed over both samples (Y1 of 40, Y2 38, Y3 38, Y4 36):
 - Run-to-run flips range from 0 (muse-ember) to 18 (bonsai). Mid-ranked models flip on 9-14 of 76 pairs,
   so a single run cannot separate them.
 - D20 stage 2 rule picks gpt-6-luna (hard success 0.84), minimax-m3.1-flash (0.80), lingsante-3.1-air-vl (0.68).
+
+## Reference sweep, stage 2: decision-model test (D20), 2026-12-12
+
+Runs: paired `runs/trial/2026-12-12T214157_s2paired/` (240 jobs, all ran, 1.586); third solo sample
+`runs/raw/sweep_*_s2vote.jsonl` (240 calls, none refused, 0.468). Generators by the D20 rule: gpt-6-luna,
+minimax-m3.1-flash, lingsante-3.1-air-vl. Pairs: all 40 Y3 + Y4 pairs. Decision model liquid/d1.3-ultra.
+Solo = sweep sample 0; solo1 = sample 1; vote3 = majority of samples 0-2.
+
+Pairs right of 40 (arm-only / solo-only discordant pairs, exact McNemar p against solo):
+
+| Generator | solo | solo1 | vote3 | paired with liquid |
+|---|---|---|---|---|
+| gpt-6-luna | 34 | 34 (3/3) | 38 (4/0, p 0.125) | 40 (6/0, p 0.031) |
+| minimax-m3.1-flash | 31 | 32 (6/5) | 35 (5/1, p 0.22) | 34 (5/2, p 0.45) |
+| lingsante-3.1-air-vl | 27 | 26 (4/5) | 31 (4/0, p 0.125) | 24 of 39 (7/10, p 0.63) |
+
+Paired against vote3 (the same-spend baseline): luna 2/0 (p 0.50), minimax 1/2 (p 1.0), lingsante 5/12 (p 0.14).
+Cost on these 80 cases: luna solo 0.061, vote3 0.181, paired 0.214; minimax 0.182, 0.608, 0.773;
+lingsante 0.181, 0.559, 0.597. lingsante's question step failed in 7 paired runs.
+
+**What this shows.**
+- First positive signal for a decision model: luna with liquid got all 40 hard pairs, against 34 alone, and it never
+  lost a pair solo got. The two solo samples differ on 6 pairs (3/3), so 6/0 is more than run-to-run noise.
+- It is not conclusive. Six arm-vs-solo tests were run; with that many, p 0.031 does not clear a corrected
+  threshold (0.05/6 = 0.008). It needs a confirmation on new items before it is claimed.
+- Asking the same generator three times and taking the majority did nearly as well at slightly lower cost
+  (luna 38/40 for 0.181 against 40/40 for 0.214). Against that baseline the decision model is not shown to add value.
+- For minimax the decision model made no difference; for lingsante it hurt, partly through failed question sets.
+- So the gain, if real, depends on the generator. That is the kind of result the recommender is meant to predict.

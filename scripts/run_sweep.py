@@ -60,6 +60,7 @@ outdir = ROOT / "runs" / "sweep" / stamp; outdir.mkdir(parents=True, exist_ok=Tr
 rawdir = ROOT / "runs" / "raw"; rawdir.mkdir(parents=True, exist_ok=True)
 
 jobs = [(g, pid, r, s) for s in range(samples) for pid in pair_ids for g in models for r in ROLES]
+done = {j: o for j, o in done.items() if j in set(jobs)}   # resumed rows outside this run's jobs are ignored
 todo = [j for j in jobs if j not in done]
 print(f"{len(jobs)} jobs ({len(models)} models x {len(pair_ids)} pairs x 2 x {samples} samples), "
       f"{len(done)} already done, {len(todo)} to run; max_tokens {GEN_MAX_TOKENS}; max cost {max_cost}", flush=True)
