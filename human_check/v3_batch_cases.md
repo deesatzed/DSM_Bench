@@ -1,3 +1,6 @@
+> **Superseded 2026-12-13 by human_check/v3_audit.md.** Owner: a person cannot work through full cases
+> (about 30 venues and 65 messages each). The audit sheet asks about one venue per item instead.
+
 # Blind human check: stress_v3 (v3_batch)
 
 For each case, decide **book** (which venue, and which add-ons) or **escalate** (no venue keeps every

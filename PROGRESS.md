@@ -12,7 +12,9 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [x] M1: rules v2 (ramp fixes entrance only), rule registry + coverage test (tests/test_rules.py; mutation check:
       removing the ramp sentence is caught in 48/48 cases). Legacy sets re-solve unchanged (760/760).
 - [x] cases/stress_v3: 80 pairs (20 per setting), rules v2. 11 pairs need a ramp.
-- [ ] Owner blind check: human_check/v3_batch_cases.md (8 cases; key in git-ignored human_check/keys/).
+- [x] Blind check sheet v3_batch_cases.md judged unusable by the owner (full cases: ~30 venues, ~65 messages).
+- [ ] Owner answer-key audit: human_check/v3_audit.md (12 items, one venue described two ways; key in
+      git-ignored human_check/keys/v3_audit_key.json). Other venues are checked by code, not by a person.
 - [~] Pilot (D16): ran twice (PILOT_RESULTS.md). 9 of 16 panel models fully graded; 6 pricier ones not reached
       at the 0.30 cap. Run-to-run: 26/184 pair results changed. Difficulty order now holds (Y1>Y2>Y3>Y4).
 - [x] Panel finish runs: 13/16 fully graded; gpt-6-luna, ripple-65b-preview not reached (PILOT_RESULTS.md).
