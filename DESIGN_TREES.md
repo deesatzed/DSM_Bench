@@ -113,13 +113,14 @@ weaken it (major), or just needs care (minor).
 | 11 | **Template wording effects.** Decision models may be sensitive to phrasing. | Minor | Two wordings per template in the offline/first check; keep the better one fixed before scoring. |
 | 12 | **Latency depends on the network and on rate limits,** not just the models. | Minor | Report the sum of call times and wall-clock time at a fixed concurrency. Record the serving provider per call (the gap found in D23). |
 | 13 | **API limits.** The Decisions API is alpha. It allows 2–10 score levels, and some models have 8k–16k context. | Minor | Pruning keeps each fork's input small. The validator already mirrors the limits. A refusal is counted as a failed fork, not dropped. |
-| 14 | **What counts as success is undefined,** so any result could be spun as a win. | Critical | Before any paid run: success means pair accuracy no more than 3 points below the best comparison arm, at no more than half its cost per case or half its latency. A spending cap and a stop rule are fixed in the numbered decision. |
+| 14 | **What counts as success is undefined,** so any result could be spun as a win. | Critical | REVISED with the owner: no arbitrary cut-offs. Fixed in advance: the graphs (pair accuracy against cost per case, and against latency, with 95% intervals) and one test: is the tree setup *beaten outright*, i.e. is some other setup at least as accurate, cheap and fast, and clearly better (beyond chance) on at least one? Beaten outright means "no" on this task. Otherwise the owner judges the trade-off from the graphs. The spending cap and stop rule are still fixed first. |
 
 ### What changes in the plan
 - Default 3 is reversed: code does all comparisons and arithmetic; decision models only read and interpret.
 - New comparison arm, the one to beat: "read once + code".
 - The tree is a schema expanded per case; the call cap and cheapest-first ordering are on.
-- Stage 1 is small (one tree arm against three comparisons); the success rule and spending cap are written first.
+- Stage 1 is small (one tree arm against three comparisons). The graphs, the "beaten outright" test and the spending cap
+  are written first; the owner judges any remaining trade-off from the data.
 - The scored tree is built by a generator, never by hand; templates are fixed before looking at the case
   generator's difficulty list.
 
