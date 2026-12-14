@@ -254,6 +254,33 @@ its limit is 65,536. Catalog search fixed: always query /models?output_modalitie
 **Outcome (2026-12-14):** solo 38/40, vote3 40/40, liquid 36/40, Clef 2 34/40; Clef 2 vs liquid p 0.688. Clef 2
 not better; its decision step cost 6x liquid's.
 
+## D25. Salvage Phase 1: is the funnel feasible? (owner approved 2026-12-14; written before any replay)
+
+No API spend. Question: does the funnel's "switch / keep / can't tell" answer hold up on data it was not built on?
+Data (all real, already measured):
+- Development: reference sweep stage 1 (16 models x 80 pairs x 2 samples), the data v0/v1 were built on.
+- Held-out, public: HELM "capabilities" per-question scores (crfm-helm-public bucket, all releases v1.0-1.15;
+  later release wins on duplicates), 70 models each on GPQA (446 questions), MMLU-Pro (1000), Omni-MATH (1000).
+  Right = chain_of_thought_correctness = 1 (GPQA, MMLU-Pro); omni_math_accuracy >= 0.5 (Omni-MATH: 2.3% of
+  scores are fractional judge averages). Kept in data/public/ (git-ignored; code Apache-2.0, data license not
+  stated). Every evaluation costs 1 unit (HELM gives no prices). Questions missing for any model are dropped.
+- Held-out, ours (reported only, too few options): D21 (luna: solo, vote3, +liquid; 80 pairs), D23 (4 models,
+  40 pairs x 3), D24 (luna: solo, vote3, +liquid, +Clef 2; 40 pairs).
+Methods, parameters unchanged from D22 (margin 0.05, zone 0.02, 95%, budget 25% of brute force):
+- v1: funnel_v1 as committed.
+- v2 (paired): every option answers the same questions in the same random order; the current setup answers each
+  question any challenger has reached. Stop rule uses paired differences (Dirichlet over "only challenger right /
+  only current right / same" on shared questions). Choice of next option: Thompson sampling as v1.
+- Both: the stop check runs every 8 evaluations or every 1% of evaluations so far, whichever is larger (speed;
+  70 options). Truth = full-data rates. Graded as D22.
+- Current setup: every option on the sweep (100 orderings); on HELM, 20 options evenly spaced by true rank
+  (30 orderings each).
+Pass rules (per dataset): right >= 95%, wrong <= 3%, undecided <= 10%, median evaluations <= 25% of brute force.
+- FEASIBLE if v1 or v2 passes on the sweep AND on at least 2 of 3 HELM datasets. Otherwise Phase 2 does not start
+  and the project ends at the write-up.
+- v2 replaces v1 if, on at least 2 of 3 HELM datasets, its median evaluations are lower and its wrong rate is
+  no more than 1 point higher.
+
 ## Open (need the owner's input)
 
 - None at the moment.

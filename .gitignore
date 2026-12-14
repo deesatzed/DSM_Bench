@@ -6,3 +6,4 @@ __pycache__/
 runs/raw/
 .DS_Store
 human_check/keys/
+data/public/
