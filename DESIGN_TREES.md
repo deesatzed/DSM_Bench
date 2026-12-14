@@ -129,6 +129,59 @@ weaken it (major), or just needs care (minor).
 - If "read once + code" wins, the honest conclusion is that decision-model trees are not worth it for tasks an
   exact solver can finish. Their value would then have to be shown on fuzzy tasks.
 
+## Learned tree (classic classification tree), added 2026-12-14 at the owner's request
+
+**Idea.** Use the standard decision-tree method (CART, as in scikit-learn) instead of having the generator design
+the tree by reasoning. The generator *proposes* candidate yes/no questions from the templates. Decision models
+*answer* them; their percentages become the columns of a table. Then the data decides which questions to ask,
+in what order, and where to prune.
+
+| Classic tree | Here |
+|---|---|
+| feature (a column) | template question answered by a decision model |
+| split threshold | cut-off on the answer percentage |
+| leaf | end result (venue works / does not) |
+| depth limit | decision-model calls per venue (only the questions on the path are asked) |
+| cost-complexity pruning | the pruning the owner asked for, by a tested method |
+| feature cost | each question's measured call cost and latency |
+| soft tree | "walk every fork" mode |
+| random forest | voting |
+
+**Unit:** one venue in one case ("does this venue work?"). Label: the venue appears in the truth `feasible_plans`.
+The case answer follows: book the venue that works, or escalate if none does.
+
+**Plan if it goes ahead:** fit on stress_v3, test on stress_v3b and stress_v3c (different worlds, so twins never
+straddle train and test). Compare with the generator alone, "read once + code", and the generator-designed tree.
+Training cost is set before any run by a labelled formula: questions × venues × cases × measured price per call.
+
+**Closest published idea:** concept bottleneck models (a model answers human-readable intermediate questions, then
+a simple model decides). What we add is the per-question cost and latency.
+
+### Free oracle check (done, no API calls): `scripts/oracle_tree.py`, output `runs/oracle_tree.txt`
+
+Features taken from the TRUE values, not from model answers. This is the best case for the method. Train: 2,240
+venues in 160 cases. Test: 5,040 venues in 240 cases (2.4% of venues work; half the cases are escalations).
+Always answering "does not work" scores 97.6% of venues and 50.0% of cases, so the case figure is the one to read.
+
+| Features | Depth | Venue accuracy | Whole case right | Questions per venue (mean) |
+|---|---|---|---|---|
+| raw numbers (22 listed fields and event requirements) | any | ≤ 97.6% | ≤ 50.0% | — |
+| 13 reading questions (+ cost headroom by code) | 3 | 98.0% | 57.1% | 2.81 |
+| same | 6 | 98.5% | 69.2% | 3.86 |
+| same | 8 (best) | 99.7% | 94.6% | 4.03 |
+| same | no limit | 99.6% | 92.1% | 4.03 |
+
+**What it shows:**
+1. On raw numbers the tree learns nothing beyond "always no": a tree cannot compare two columns (capacity against
+   attendees). The questions must be phrased as comparisons, so the question design carries the work.
+2. With well-phrased questions and perfect answers, a learned tree gets 94.6% of whole cases right with about
+   4 questions per venue. That is the ceiling: real decision-model answers can only lower it.
+3. It does not reach 100%, although exact code (`check_plan`) does by definition. With only about 80 working
+   venues to learn from, the tree learns some rules wrongly (its printed tree contains an odd branch: "seats
+   everyone on its own AND could also link a second room → does not work").
+4. So, on this task, a learned tree is a worse copy of the exact rules. Its real use would be tasks with no exact
+   rules, which again points to finding a real, fuzzy second task.
+
 ## Still open (my suggested default in brackets)
 
 1. **End results:** final answers, or does the generator make the final call after reading the path

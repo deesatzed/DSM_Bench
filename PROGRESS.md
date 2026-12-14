@@ -5,6 +5,9 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 ## Status: STOPPED 2026-12-14 (D26). Items below are left as they were, for the record.
 
 ## Open
+- [ ] Tree redirect (owner exploration, free steps only, DESIGN_TREES.md): learned-tree oracle check done
+      (scripts/oracle_tree.py: 94.6% of test cases right at depth 8, ~4 questions/venue, with perfect answers).
+      Next free steps await owner choice: real fuzzy public task (license first); hand-built tree walked offline.
 - [x] Salvage Phase 0: tag salvage-baseline.
 - [x] Salvage Phase 1 (D25): funnel NOT FEASIBLE as designed on public HELM data (70 models); see FUNNEL_REPLAY.md.
 - [x] D26 last attempt (v3, HELM lite, 95 models): NOT FEASIBLE. Project stopped 2026-12-14 by prior agreement.

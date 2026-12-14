@@ -1,0 +1,112 @@
+train: 2240 venues in 160 cases, 3.6% workable
+test:  5040 venues in 240 cases, 2.4% workable
+always-'no' baseline: venue acc 97.6%, case acc 50.0%
+
+== features: raw (22)
+depth  leaves  venue_acc  case_acc  mean_path(questions/venue)
+    1       2      97.6%     50.0%    1.00
+    2       4      97.6%     50.0%    2.00
+    3       8      97.6%     50.0%    3.00
+    4      16      97.6%     50.0%    4.00
+    5      25      97.6%     50.0%    4.71
+    6      35      97.2%     46.2%    5.29
+    8      62      95.5%     35.0%    6.32
+   10      86      94.5%     31.7%    6.81
+ None     150      92.4%     24.6%    7.37
+
+smallest depth with the best venue accuracy: 1
+
+== features: questions (13)
+depth  leaves  venue_acc  case_acc  mean_path(questions/venue)
+    1       2      97.6%     50.0%    1.00
+    2       4      97.6%     50.0%    2.00
+    3       7      98.0%     57.1%    2.81
+    4      10      98.1%     59.6%    3.29
+    5      15      98.3%     63.3%    3.68
+    6      20      98.5%     69.2%    3.86
+    8      27      99.7%     94.6%    4.03
+   10      29      99.6%     92.1%    4.03
+ None      29      99.6%     92.1%    4.03
+
+smallest depth with the best venue accuracy: 8
+|--- cost_headroom <= 275
+|   |--- seats_all_confirmed <= 0
+|   |   |--- class: False
+|   |--- seats_all_confirmed >  0
+|   |   |--- cost_headroom <= -25
+|   |   |   |--- class: False
+|   |   |--- cost_headroom >  -25
+|   |   |   |--- entrance_steps <= 0
+|   |   |   |   |--- lift_whole_slot <= 0
+|   |   |   |   |   |--- class: False
+|   |   |   |   |--- lift_whole_slot >  0
+|   |   |   |   |   |--- within_distance <= 0
+|   |   |   |   |   |   |--- class: False
+|   |   |   |   |   |--- within_distance >  0
+|   |   |   |   |   |   |--- has_av <= 0
+|   |   |   |   |   |   |   |--- class: False
+|   |   |   |   |   |   |--- has_av >  0
+|   |   |   |   |   |   |   |--- class: True
+|   |   |   |--- entrance_steps >  0
+|   |   |   |   |--- cost_headroom <= 175
+|   |   |   |   |   |--- class: False
+|   |   |   |   |--- cost_headroom >  175
+|   |   |   |   |   |--- cost_headroom <= 225
+|   |   |   |   |   |   |--- ramp_allowed <= 0
+|   |   |   |   |   |   |   |--- class: False
+|   |   |   |   |   |   |--- ramp_allowed >  0
+|   |   |   |   |   |   |   |--- lift_whole_slot <= 0
+|   |   |   |   |   |   |   |   |--- class: False
+|   |   |   |   |   |   |   |--- lift_whole_slot >  0
+|   |   |   |   |   |   |   |   |--- class: False
+|   |   |   |   |   |--- cost_headroom >  225
+|   |   |   |   |   |   |--- class: False
+|--- cost_headroom >  275
+|   |--- seats_all_with_link <= 0
+|   |   |--- seats_all_confirmed <= 0
+|   |   |   |--- class: False
+|   |   |--- seats_all_confirmed >  0
+|   |   |   |--- lift_whole_slot <= 0
+|   |   |   |   |--- class: False
+|   |   |   |--- lift_whole_slot >  0
+|   |   |   |   |--- within_distance <= 0
+|   |   |   |   |   |--- class: False
+|   |   |   |   |--- within_distance >  0
+|   |   |   |   |   |--- has_av <= 0
+|   |   |   |   |   |   |--- external_av_allowed <= 0
+|   |   |   |   |   |   |   |--- class: False
+|   |   |   |   |   |   |--- external_av_allowed >  0
+|   |   |   |   |   |   |   |--- entrance_steps <= 0
+|   |   |   |   |   |   |   |   |--- class: True
+|   |   |   |   |   |   |   |--- entrance_steps >  0
+|   |   |   |   |   |   |   |   |--- class: False
+|   |   |   |   |   |--- has_av >  0
+|   |   |   |   |   |   |--- entrance_steps <= 0
+|   |   |   |   |   |   |   |--- class: True
+|   |   |   |   |   |   |--- entrance_steps >  0
+|   |   |   |   |   |   |   |--- ramp_allowed <= 0
+|   |   |   |   |   |   |   |   |--- class: False
+|   |   |   |   |   |   |   |--- ramp_allowed >  0
+|   |   |   |   |   |   |   |   |--- class: True
+|   |--- seats_all_with_link >  0
+|   |   |--- seats_all_confirmed <= 0
+|   |   |   |--- has_av <= 0
+|   |   |   |   |--- cost_headroom <= 575
+|   |   |   |   |   |--- class: False
+|   |   |   |   |--- cost_headroom >  575
+|   |   |   |   |   |--- within_distance <= 0
+|   |   |   |   |   |   |--- class: False
+|   |   |   |   |   |--- within_distance >  0
+|   |   |   |   |   |   |--- class: True
+|   |   |   |--- has_av >  0
+|   |   |   |   |--- within_distance <= 0
+|   |   |   |   |   |--- class: False
+|   |   |   |   |--- within_distance >  0
+|   |   |   |   |   |--- lift_whole_slot <= 0
+|   |   |   |   |   |   |--- class: False
+|   |   |   |   |   |--- lift_whole_slot >  0
+|   |   |   |   |   |   |--- class: True
+|   |   |--- seats_all_confirmed >  0
+|   |   |   |--- class: False
+
+
