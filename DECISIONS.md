@@ -216,8 +216,8 @@ How many answers to combine (D2 step 5, elbow idea), first test, no new calls:
 
 Owner asked whether deepseek/deepseek-v4.1-flash-1214 and cloudflare/clef-2 change costs or results, then said
 proceed with the added funds (key: 5.497 left, expires 2026-12-16T16:15Z).
-- cloudflare/clef-2: not in the OpenRouter catalog on 2026-12-14 (searched ids and names for "cloudflare" and
-  "clef"). Not run.
+- cloudflare/clef-2: CORRECTION. It is in the catalog; the default /models list omits decision-output models
+  and only `?output_modalities=all` shows them. See D24.
 - deepseek-v4.1-flash-1214 lists at 0.15 in / 0.60 out per million tokens; the panel's -1017 lists at 0.026 /
   0.26 (5.8x input, 2.3x output). -1017 was 2nd of 16 in the sweep (76 and 75 of 76 pairs).
 
@@ -240,6 +240,16 @@ plus measured cost per answer and output tokens. Answer to the owner's question 
 **Outcome (2026-12-14, PILOT_RESULTS.md):** v2 inside the interval for 4 of 4 models (2 of them trivially, at
 100%). DeepSeek 1214 = 1017 on every matched pair; 10% cheaper per answer, half the output tokens. 43 of 240
 1214 calls refused by rate limits.
+
+## D24. Clef 2 as a decision model (owner asked 2026-12-14; written before the run)
+
+cloudflare/clef-2 is a decision model (state + typed questions -> probabilities), 0.24 per M input tokens, the
+highest-priced decision model in the catalog (liquid/d1.3-ultra 0.042). Our decision prompts are ~2,350 tokens;
+its limit is 65,536. Catalog search fixed: always query /models?output_modalities=all.
+- Generator openai/gpt-6-luna (D21 generator); cases stress_v3c (40 fresh pairs, not used with luna).
+- Arms: solo x3 (solo = sample 0, vote3 = majority), dsm:liquid/d1.3-ultra, dsm:cloudflare/clef-2. Protocol 2.
+- Test: each paired arm against solo and Clef 2 against liquid, exact McNemar on matched pairs. One look,
+  no follow-up tuning. Measured cost per arm reported. Cap 1.00 after a 1-pair smoke.
 
 ## Open (need the owner's input)
 

@@ -227,7 +227,7 @@ calls refused by upstream rate limits (ERROR_LOG.md). Cost 1.397.
 
 **DeepSeek 1214 against 1017.** Same result on every pair both answered (27, 39 and 18 pairs by sample; no
 pair differed). 1214 used about half the output tokens and cost 10% less per answer, measured. These cases do
-not separate the two: 1017 was already perfect. cloudflare/clef-2 is not in the catalog.
+not separate the two: 1017 was already perfect. (Earlier draft said cloudflare/clef-2 is not in the catalog: wrong, see D24.)
 
 **Majority-of-3 predictor v2: passed the pre-registered test** (inside the 95% interval for 4 of 4 models).
 Weak evidence: the two DeepSeek models were perfect, so only minimax (predicted 0.803, measured 0.800, solo
