@@ -76,3 +76,11 @@ Format: date, error, cause, fix.
 - Action: two resume retries (23 then 10 recovered); 43 still rate-limited, left ungraded. No further retries.
 - Gap: the harness does not record which provider served a call, so the 197 answers cannot be tied to a
   provider. Fix to add: save the response's provider field in each call record.
+
+## 2026-12-14: told the owner cloudflare/clef-2 did not exist
+- Symptom: I searched GET /api/v1/models for "clef" and "cloudflare", found nothing, and reported the model as
+  absent. The owner showed its page.
+- Cause: the default /models list returns only text-output models. Decision models (output "decisions") appear
+  only with `?output_modalities=all` (or the per-model /endpoints route). scripts/screen_models.py screens
+  generators, so the default list is right there; only my ad-hoc search was wrong.
+- Fix: catalog searches use `?output_modalities=all`; D23 and PILOT_RESULTS corrected (D24).

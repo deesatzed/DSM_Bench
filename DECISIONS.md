@@ -251,6 +251,9 @@ its limit is 65,536. Catalog search fixed: always query /models?output_modalitie
 - Test: each paired arm against solo and Clef 2 against liquid, exact McNemar on matched pairs. One look,
   no follow-up tuning. Measured cost per arm reported. Cap 1.00 after a 1-pair smoke.
 
+**Outcome (2026-12-14):** solo 38/40, vote3 40/40, liquid 36/40, Clef 2 34/40; Clef 2 vs liquid p 0.688. Clef 2
+not better; its decision step cost 6x liquid's.
+
 ## Open (need the owner's input)
 
 - None at the moment.

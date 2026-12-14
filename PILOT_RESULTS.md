@@ -232,3 +232,20 @@ not separate the two: 1017 was already perfect. (Earlier draft said cloudflare/c
 **Majority-of-3 predictor v2: passed the pre-registered test** (inside the 95% interval for 4 of 4 models).
 Weak evidence: the two DeepSeek models were perfect, so only minimax (predicted 0.803, measured 0.800, solo
 0.800) and mimo (predicted 0.990, measured 1.000, solo 0.912) test anything. v1 was off by +0.014 and -0.022.
+
+## D24: Clef 2 as a decision model, 2026-12-14
+
+Run: `runs/trial/2026-12-14T091550_d24/` (report `runs/d24_report.txt`). gpt-6-luna on the 40 fresh pairs
+(stress_v3c); 400 jobs, every call HTTP 200; 1 question-writing retry in 160 paired runs. Cost 0.589 (+0.006 smoke).
+
+| Arm | Pairs right | vs solo (arm-only / solo-only) | p | Cost |
+|---|---|---|---|---|
+| solo | 38/40 | | | 0.062 |
+| majority of 3 | 40/40 | 2 / 0 | 0.500 | 0.120 |
+| luna + liquid | 36/40 | 2 / 4 | 0.688 | 0.209 |
+| luna + Clef 2 | 34/40 | 2 / 6 | 0.289 | 0.260 |
+
+Clef 2 against liquid: 2 pairs only Clef 2 got, 4 only liquid got (p 0.688). Clef 2's decision step cost 6.0x
+liquid's (0.001113 against 0.000186 per case). Clef 2 is not better on this task; neither decision model beat
+solo, matching D21. Its 4 "avoidable breach" errors (booked a plan that broke a rule when a valid one existed)
+are the most of any arm.

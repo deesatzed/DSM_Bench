@@ -1,0 +1,11 @@
+
+openai/gpt-6-luna
+  arm                                      pairs right  vs solo: arm-only / solo-only  p(McNemar)  cost
+  solo                                     38/40                                       0.0616
+  vote3                                    40/40       2 /  0              0.500       0.1204
+  dsm:cloudflare/clef-2                    34/40       2 /  6              0.289       0.2601
+  dsm:liquid/d1.3-ultra                    36/40       2 /  4              0.688       0.2086
+  wrong outcomes: {('dsm:cloudflare/clef-2', 'avoidable_breach'): 4, ('dsm:cloudflare/clef-2', 'breach_when_impossible'): 1, ('dsm:cloudflare/clef-2', 'unnecessary_escalation'): 1, ('dsm:liquid/d1.3-ultra', 'breach_when_impossible'): 3, ('dsm:liquid/d1.3-ultra', 'unnecessary_escalation'): 1, ('solo', 'breach_when_impossible'): 2}
+  question-writing retries: 1 of 160 paired runs
+Clef 2 vs liquid, matched pairs: clef-only 2, liquid-only 4, exact McNemar p 0.688.
+Decision step alone: liquid 0.01489 (0.000186 per case), clef-2 0.08903 (0.001113 per case).

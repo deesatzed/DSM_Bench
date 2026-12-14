@@ -1,0 +1,2 @@
+{"gen": "openai/gpt-6-luna", "pair_id": "Y3_split_mid-w60", "role": "workable_case", "arm": "dsm:cloudflare/clef-2", "outcome": "workable_plan", "correct": true, "cost": 0.002512035, "failure_stage": null, "parse_retried": false, "protocol": 2}
+{"gen": "openai/gpt-6-luna", "pair_id": "Y3_split_mid-w60", "role": "escalate_case", "arm": "dsm:cloudflare/clef-2", "outcome": "correct_escalation", "correct": true, "cost": 0.003124855, "failure_stage": null, "parse_retried": false, "protocol": 2}

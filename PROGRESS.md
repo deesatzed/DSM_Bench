@@ -33,7 +33,7 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
       after correcting for 6 tests); vote3 38/40 at lower cost. Spent 7.913 of 9.0 planned.
 - [x] D21 confirmation on 80 new hard pairs (cases/stress_v3b): NOT confirmed (paired 69/80, solo 70/80, vote3 74/80).
 - [x] Leading questions measured: 2 of 72 minimax and 4 of 64 bonsai question sets name a single venue.
-- [ ] Key expires 2026-12-16T16:15Z (4.117 left).
+- [ ] Key expires 2026-12-16T16:15Z (3.520 left).
 - [ ] Batch 1 answer key (human_check/answer_key.json) is public on GitHub; batch 1 can no longer be blind for others.
 - [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
@@ -49,6 +49,7 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
 - [x] Voting predictor v2 (D23): passed on 40 fresh pairs (4 of 4 inside the interval; only minimax and mimo
       informative). Next: test on more models and on 5-answer votes.
 - [x] DeepSeek 1214 vs 1017 (D23): identical on every matched pair; 10% cheaper per answer. 43 calls rate-limited.
+- [x] Clef 2 decision-model test (D24): 34/40 vs liquid 36/40 vs solo 38/40; not better, 6x liquid's decision cost.
 - [ ] Record the serving provider per call (harness gap found in D23; ERROR_LOG.md).
 - [ ] Funnel replay with decision-model configurations (needs paired data beyond 3 generators).
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7

@@ -1,0 +1,2 @@
+400 jobs: 40 pairs x 2 x 1 gens x (3 solo + 2 paired); decision models ['liquid/d1.3-ultra', 'cloudflare/clef-2']; max cost 1.0
+saved /Volumes/WS4TB/dsm-bench/runs/trial/2026-12-14T091550_d24/results.jsonl: 320 graded arm-cases; reported cost 0.589

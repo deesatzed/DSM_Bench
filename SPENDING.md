@@ -70,3 +70,4 @@ in flight when the first key ran out.
 - 2026-12-13: D21 confirmation 0.647 (cap 1.20). Key remaining 1.508 (expires 2026-12-16T16:15Z).
 - 2026-12-14 (added funds; key remaining 5.497 before; D23): fresh-pair sweep 1.367 (cap 2.50), two retries of
   rate-limited calls 0.016 + 0.014. Total reported 1.397. Key remaining 4.117 (expires 2026-12-16T16:15Z).
+- 2026-12-14: D24 Clef 2 smoke 0.006, trial 0.589 (cap 1.00). Key remaining 3.520.
