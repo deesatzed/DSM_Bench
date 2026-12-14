@@ -295,3 +295,87 @@ def funnel_v2_paired(pool: PairedPool, rng: np.random.Generator, current: str, m
         hist[pick].append(x); alpha[pick] += x; beta[pick] += 1 - x
         while len(cur_hist) < len(hist[pick]):     # current answers every item a challenger has reached
             cur_hist.append(pool.pull(current))
+
+
+def _gain_stats(b, c, n):
+    """Mean and sd of p_b - p_c under Dirichlet(1 + b, 1 + c, 1 + n - b - c) (exact moments)."""
+    a1, a2 = 1 + b, 1 + c
+    a0 = 3 + n
+    mean = (a1 - a2) / a0
+    var = (a1 * (a0 - a1) + a2 * (a0 - a2) + 2 * a1 * a2) / (a0 * a0 * (a0 + 1))
+    return mean, np.sqrt(var)
+
+
+def _upper_tail(x):
+    """P(Z > x) for a standard normal, vectorised."""
+    from math import erfc, sqrt
+    return np.vectorize(lambda v: 0.5 * erfc(v / sqrt(2)))(x)
+
+
+def funnel_v3(pool: PairedPool, rng: np.random.Generator, current: str, margin=0.05, zone=0.02, delta=0.05,
+              budget=None, check_every=8, check_frac=0.0, **_):
+    """D26: v2 (shared items) plus a correction for comparing many options at once.
+
+    Gain of challenger a over the current setup on shared items: normal approximation to the Dirichlet
+    posterior of p_b - p_c (b = only a right, c = only current right).
+    - switch: the leader's P(gain > margin - zone) >= 1 - delta / (K - 1)   (Bonferroni over challengers)
+    - keep:   sum over challengers of P(gain > margin + zone) <= delta     (union bound)
+    Choosing what to test: half the time Thompson sampling on the challengers' own success rates (find the
+    leader), half the time the challenger with the largest P(gain > margin + zone) (rule out the rest).
+    The current setup answers every item any challenger has reached. Returns (decision, arm, p)."""
+    arms = pool.arms
+    ci = arms.index(current)
+    K = len(arms)
+    cur_hist = []
+    hist = {i: [] for i in range(K) if i != ci}
+    b = np.zeros(K); c = np.zeros(K); n = np.zeros(K)
+    alpha = np.ones(K); beta = np.ones(K)
+    others = np.array([i != ci for i in range(K)])
+
+    def stats():
+        mean, sd = _gain_stats(b, c, n)
+        p_switch = _upper_tail((margin - zone - mean) / sd)
+        p_beat = _upper_tail((margin + zone - mean) / sd)
+        p_m = _upper_tail((margin - mean) / sd)
+        mean = np.where(others, mean, -np.inf)
+        return mean, p_switch, p_beat, p_m
+
+    def check():
+        mean, p_switch, p_beat, p_m = stats()
+        lead = int(np.argmax(mean))
+        if p_switch[lead] >= 1 - delta / (K - 1):
+            return "switch", lead, float(p_m[lead])
+        if np.sum(p_beat[others]) <= delta:
+            return "keep", lead, float(p_m[lead])
+        return None, lead, float(p_m[lead])
+
+    def record(i, x):
+        hist[i].append(x); alpha[i] += x; beta[i] += 1 - x
+        while len(cur_hist) < len(hist[i]):
+            cur_hist.append(pool.pull(current))
+        y = cur_hist[len(hist[i]) - 1]
+        n[i] += 1; b[i] += (x == 1 and y == 0); c[i] += (x == 0 and y == 1)
+
+    step = 0
+    next_check = check_every
+    while True:
+        avail = np.array([i != ci and pool.left(arms[i]) > 0 for i in range(K)])
+        if not avail.any() or (budget and pool.n_evals >= budget):
+            d, lead, p = check()
+            return (d or "undecided"), arms[lead], p
+        step += 1
+        due = (step % check_every == 0) if not check_frac else (step >= next_check)
+        if due:
+            if check_frac:
+                next_check = step + max(check_every, int(check_frac * step))
+            d, lead, p = check()
+            if d:
+                return d, arms[lead], p
+        if rng.random() < 0.5:
+            th = rng.beta(alpha, beta); th[~avail] = -1
+            pick = int(np.argmax(th))
+        else:
+            _, _, p_beat, _ = stats()
+            p_beat = np.where(avail, p_beat, -1)
+            pick = int(np.argmax(p_beat))
+        record(pick, pool.pull(arms[pick]))

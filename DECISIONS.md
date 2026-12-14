@@ -285,6 +285,26 @@ Pass rules (per dataset): right >= 95%, wrong <= 3%, undecided <= 10%, median ev
 on (wrong 12-20% on HELM); v2 passes on Omni-MATH only. Phase 2 does not start. Cause: winner's curse with
 70 options; stops after 0.1-0.3% of brute force.
 
+## D26. Last attempt: funnel v3 on untouched public data (owner approved 2026-12-14; written before download)
+
+Owner: one last free attempt, then stop whatever the result. No API spend.
+Method v3 (pairbench/funnel.py funnel_v3, frozen with this commit): v2's shared questions, plus a correction
+for comparing many options at once. Normal approximation to the paired-gain posterior;
+- switch if the leader's P(gain > 0.03) >= 1 - 0.05 / (number of challengers);
+- keep if the sum over challengers of P(gain > 0.07) <= 0.05;
+- choosing what to test: half Thompson sampling, half the challenger most likely to beat the current setup by
+  0.07. Margin, zone, budget (25%) and check timing as D25.
+Toy sanity check only (3 made-up options, not data): right on all 3 current setups.
+Test data, never used before: HELM "lite" (crfm-helm-public, all releases, later release wins). Tasks scored right
+or wrong: mmlu (exact_match), med_qa (exact_match), legalbench (quasi_exact_match), math
+(math_equiv_chain_of_thought), gsm (final_number_exact_match), commonsense (exact_match); value >= 0.5 = right.
+A task's subsets are pooled; item = subset + instance id. Models missing more than 10% of a task's items are
+dropped, then items missing for any remaining model are dropped. A task is used if >= 30 models and >= 200 items
+remain. Current setups: 20 evenly spaced by true rank, 30 orderings each.
+Pass rules per dataset as D25 (right >= 95%, wrong <= 3%, undecided <= 10%, median evaluations <= 25%).
+FEASIBLE if v3 passes on our sweep AND on more than half of the HELM lite tasks used. v1 and v2 are reported
+alongside. If not feasible, the project stops at the write-up (owner, 2026-12-14).
+
 ## Open (need the owner's input)
 
 - None at the moment.
