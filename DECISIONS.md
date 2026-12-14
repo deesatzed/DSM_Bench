@@ -212,6 +212,31 @@ How many answers to combine (D2 step 5, elbow idea), first test, no new calls:
 - Checked against the measured majority-of-3 wherever 3 answers exist: luna, minimax, lingsante on stress_v3
   Y3+Y4 (40 pairs), and luna on stress_v3b (80 pairs, prediction from samples 0 and 1).
 
+## D23. Fresh test: majority-of-3 prediction v2, and the new DeepSeek release (owner approved 2026-12-14; written before the run)
+
+Owner asked whether deepseek/deepseek-v4.1-flash-1214 and cloudflare/clef-2 change costs or results, then said
+proceed with the added funds (key: 5.497 left, expires 2026-12-16T16:15Z).
+- cloudflare/clef-2: not in the OpenRouter catalog on 2026-12-14 (searched ids and names for "cloudflare" and
+  "clef"). Not run.
+- deepseek-v4.1-flash-1214 lists at 0.15 in / 0.60 out per million tokens; the panel's -1017 lists at 0.026 /
+  0.26 (5.8x input, 2.3x output). -1017 was 2nd of 16 in the sweep (76 and 75 of 76 pairs).
+
+Cases: cases/stress_v3c, 40 new pairs (Y3, Y4; worlds 60-79), no overlap with stress_v3 or stress_v3b; all
+80 cases pass the rule-stated and answer checks.
+Run: run_sweep.py, 3 independent samples, models minimax-m3.1-flash and mimo-v2.6-flash (most run-to-run flips
+among good models, so most to gain from voting), deepseek-v4.1-flash-1017 and -1214. Cap 2.50.
+
+Voting predictor v2 (scripts/analyze_voting_v2.py, frozen now): per case, Beta posterior from 2 answers, plus q =
+how often two wrong answers are identical; majority-of-3 right = 3p^2 - 2p^3 + (1-q) p (1-p)^2; pair = product.
+Development check on the data v1 was built on (runs/voting_v2_dev.txt): errors -0.037, -0.004, -0.038, -0.066
+(v1: -0.078, -0.032, -0.100, -0.053). Not a clean test.
+Clean test: predict from samples 0 and 1, measure majority of samples 0-2, all 4 models. Pass if the prediction
+falls inside the 95% Wilson interval of the measured score for every model. v1 is reported alongside.
+
+DeepSeek comparison: pairs right per sample for -1214 vs -1017, exact McNemar on matched pairs (samples 0-2
+pooled as 120 matched pair-samples is not independent, so the test uses sample 0 only; other samples reported),
+plus measured cost per answer and output tokens. Answer to the owner's question = these measured numbers.
+
 ## Open (need the owner's input)
 
 - None at the moment.

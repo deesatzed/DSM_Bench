@@ -1,0 +1,5 @@
+D23 development check (same data v1 was checked on; not a clean test)
+  gpt-6-luna                   pairs  40  solo 0.850  predicted vote3 0.913  measured 0.950 (38/40)  error -0.037  q 0.45 (of 2)
+  minimax-m3.1-flash           pairs  40  solo 0.787  predicted vote3 0.871  measured 0.875 (35/40)  error -0.004  q 0.45 (of 3)
+  lingsante-3.1-air-vl         pairs  40  solo 0.662  predicted vote3 0.737  measured 0.775 (31/40)  error -0.038  q 0.12 (of 8)
+  gpt-6-luna                   pairs  80  solo 0.825  predicted vote3 0.859  measured 0.925 (74/80)  error -0.066  q 1.00 (of 6)

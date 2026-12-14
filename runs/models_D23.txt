@@ -1,0 +1,4 @@
+minimax/minimax-m3.1-flash
+xiaomi/mimo-v2.6-flash
+deepseek/deepseek-v4.1-flash-1017
+deepseek/deepseek-v4.1-flash-1214

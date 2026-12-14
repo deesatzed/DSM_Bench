@@ -2,7 +2,7 @@
 
 Settings sharing venues=3, constraints=3 reuse the same worlds for the same k, so their
 results are directly comparable. Writes cases/stress_v1/{public,truth}/<id>.json and pairs.json.
-Usage: python3 scripts/make_stress.py [pairs_per_setting] [v1|v2|v3]
+Usage: python3 scripts/make_stress.py [pairs_per_setting] [v1|v2|v3|v3b|v3c] [start_world]
   v2 = structural difficulty: add-ons, a linked second room, budget interactions.
   v3 = v2 under rules version 2 (D13).
 """
@@ -136,7 +136,7 @@ def main():
     version = sys.argv[2] if len(sys.argv) > 2 else "v1"
     start = int(sys.argv[3]) if len(sys.argv) > 3 else 0       # first world index (new items for confirmation)
     ROOT = CASES / f"stress_{version}"
-    if version == "v3b":   # D21: new hard items (Y3, Y4 only), worlds start.. start+n-1, never used before
+    if version in ("v3b", "v3c"):   # D21/D23: new hard items (Y3, Y4 only), worlds start..start+n-1, never used before
         settings = {k: v for k, v in SETTINGS_V3.items() if k.startswith(("Y3", "Y4"))}
     else:
         settings = {"v1": SETTINGS, "v2": SETTINGS_V2, "v3": SETTINGS_V3}[version]
