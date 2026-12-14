@@ -116,3 +116,19 @@ looked best after a few questions by luck (the "winner's curse" from comparing m
 With 16 options this did not show. Paired testing (v2) cut wrong answers by more than half on all three HELM
 sets but was too cautious on our sweep.
 Untouched public data for any future attempt: HELM "lite" (95 models on several tasks), HELM "mmlu" (81).
+
+## D26: last attempt, funnel v3 on untouched HELM lite data (`runs/replay_d26.txt`) — NOT FEASIBLE; project stops
+
+| Data | Options | v3 right / wrong / undecided, median evals | v2 | v1 |
+|---|---|---|---|---|
+| Our sweep | 16 | 39.4 / 0.0 / 60.6%, 25.0% — fail | 53.9 / 0.4 / 45.8% — fail | 96.7 / 1.2 / 2.1% — PASS |
+| HELM lite MMLU | 95 | 87.8 / 0.3 / 11.8%, 3.4% — fail | 82.8 / 11.2 / 6.0% — fail | 72.3 / 26.2 / 1.5% — fail |
+| HELM lite MedQA | 95 | 93.3 / 0.0 / 6.7%, 1.5% — fail | 90.3 / 2.8 / 6.8% — fail | 82.8 / 16.0 / 1.2% — fail |
+| HELM lite commonsense | 95 | 73.8 / 0.0 / 26.2%, 11.7% — fail | 69.7 / 2.8 / 27.5% — fail | 93.3 / 6.0 / 0.7% — fail |
+
+LegalBench, math and GSM were excluded by the D26 data rules (too few models with 90% of questions).
+**Verdict by the rules: not feasible.** What was learned: the correction for many options works for safety.
+v3 was almost never wrong (0.0-0.3%), but it says "can't tell" too often (7-61%). The trade-off between being
+wrong and being undecided did not reach the bar (>= 95% right, <= 3% wrong, <= 10% undecided) on any dataset.
+The earlier efficiency claims (7-14% of brute force) came from a 16-option setting and do not hold up with
+70-95 options.

@@ -83,6 +83,18 @@ The funnel was tested on public HELM results (70 models, 3 benchmarks), with pas
 failed: 12-20% wrong answers. It works with 16 options but becomes overconfident with 70. A paired version
 halved the errors but passed on only 1 of 3 benchmarks. No money was spent on this test.
 
+## Final outcome (D26, same day): project stopped
+
+One last free attempt added a correction for comparing many options and was tested on public data never used
+before (HELM lite: 95 models; MMLU, MedQA, commonsense). It was almost never wrong (0.0-0.3%) but answered
+"can't tell" too often (7-61%), and it passed none of the three tasks. By the rule agreed in advance, the
+project stops here. Both public-data tests together cost nothing.
+
+**Bottom line:** the recommender's efficiency looked strong with 16 options and does not hold up with 70-95.
+What remains useful: the test bench, the twin-pair cases, the finding that a majority vote of 3 answers beat
+every decision-model setup we tried, and a public-data replay harness (scripts/replay_d25.py, replay_d26.py)
+that can test any future selection method for free.
+
 ## Options (before the public-data test)
 
 1. **Stop here.** The bench, the cases and these findings are saved and documented in the repository.

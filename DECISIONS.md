@@ -305,6 +305,9 @@ Pass rules per dataset as D25 (right >= 95%, wrong <= 3%, undecided <= 10%, medi
 FEASIBLE if v3 passes on our sweep AND on more than half of the HELM lite tasks used. v1 and v2 are reported
 alongside. If not feasible, the project stops at the write-up (owner, 2026-12-14).
 
+**Outcome (2026-12-14):** NOT FEASIBLE. v3 passed 0 of 3 HELM lite tasks and failed our sweep: almost never
+wrong (0.0-0.3%) but undecided 7-61%. Project stops.
+
 ## Open (need the owner's input)
 
 - None at the moment.
