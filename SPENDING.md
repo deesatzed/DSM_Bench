@@ -68,3 +68,5 @@ in flight when the first key ran out.
 - 2026-12-12 (added funds, key limit 36; D20): stage 0 0.318, stage 1 5.540, fill 0.001, stage 2 paired 1.586,
   stage 2 third solo 0.468. Total 7.913 against planned caps of 9.0. Key usage_daily 7.906; remaining 2.169.
 - 2026-12-13: D21 confirmation 0.647 (cap 1.20). Key remaining 1.508 (expires 2026-12-16T16:15Z).
+- 2026-12-14 (added funds; key remaining 5.497 before; D23): fresh-pair sweep 1.367 (cap 2.50), two retries of
+  rate-limited calls 0.016 + 0.014. Total reported 1.397. Key remaining 4.117 (expires 2026-12-16T16:15Z).

@@ -237,6 +237,10 @@ DeepSeek comparison: pairs right per sample for -1214 vs -1017, exact McNemar on
 pooled as 120 matched pair-samples is not independent, so the test uses sample 0 only; other samples reported),
 plus measured cost per answer and output tokens. Answer to the owner's question = these measured numbers.
 
+**Outcome (2026-12-14, PILOT_RESULTS.md):** v2 inside the interval for 4 of 4 models (2 of them trivially, at
+100%). DeepSeek 1214 = 1017 on every matched pair; 10% cheaper per answer, half the output tokens. 43 of 240
+1214 calls refused by rate limits.
+
 ## Open (need the owner's input)
 
 - None at the moment.

@@ -1,0 +1,17 @@
+Pairs right by sample (of pairs graded in that sample), cost and output tokens per answer:
+  minimax/minimax-m3.1-flash           s0 33/40  s1 31/40  s2 30/40  answers 240  cost 0.6403  per answer 0.002668  mean out tokens 4005  hit token cap 1
+  deepseek/deepseek-v4.1-flash-1017    s0 40/40  s1 40/40  s2 40/40  answers 240  cost 0.2068  per answer 0.000861  mean out tokens 3648  hit token cap 0
+  xiaomi/mimo-v2.6-flash               s0 36/40  s1 37/40  s2 39/40  answers 240  cost 0.3973  per answer 0.001655  mean out tokens 2174  hit token cap 1
+  deepseek/deepseek-v4.1-flash-1214    s0 27/27  s1 39/39  s2 18/18  answers 197  cost 0.1532  per answer 0.000778  mean out tokens 1993  hit token cap 0
+
+DeepSeek 1214 vs 1017, matched pairs:
+  sample 0: pairs 27  1214 27  1017 27  only 1214 right 0  only 1017 right 0  exact McNemar p 1.000  (D23 test)
+  sample 1: pairs 39  1214 39  1017 39  only 1214 right 0  only 1017 right 0  exact McNemar p 1.000
+  sample 2: pairs 18  1214 18  1017 18  only 1214 right 0  only 1017 right 0  exact McNemar p 1.000
+
+Majority of 3 (D23 clean test): prediction from samples 0 and 1, measured on samples 0-2
+  minimax-m3.1-flash           pairs 40  solo 0.800  measured vote3 0.800 [0.652, 0.895]  v2 0.803 (+0.003) inside  v1 0.814 (+0.014)  q 0.67 (of 6)
+  deepseek-v4.1-flash-1017     pairs 40  solo 1.000  measured vote3 1.000 [0.912, 1.000]  v2 1.000 (+0.000) inside  v1 1.000 (+0.000)  q 0.67 (of 0)
+  mimo-v2.6-flash              pairs 40  solo 0.912  measured vote3 1.000 [0.912, 1.000]  v2 0.990 (-0.010) inside  v1 0.978 (-0.022)  q 0.67 (of 0)
+  deepseek-v4.1-flash-1214     pairs 11  solo 1.000  measured vote3 1.000 [0.741, 1.000]  v2 1.000 (+0.000) inside  v1 1.000 (+0.000)  q 0.67 (of 0)
+  v2 inside the 95% interval for 4 of 4 models (pass needs all)

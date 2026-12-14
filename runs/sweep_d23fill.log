@@ -1,0 +1,2 @@
+960 jobs (4 models x 40 pairs x 2 x 3 samples), 884 already done, 76 to run; max_tokens 32768; max cost 1.1
+saved /Volumes/WS4TB/dsm-bench/runs/sweep/2026-12-14T090738_d23fill/results.jsonl: 907 graded cases; reported cost this run 0.016

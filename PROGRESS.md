@@ -3,7 +3,7 @@
 Read this file, DECISIONS.md, and `git log` before doing anything after a restart.
 
 ## Open
-- [ ] Check AgentOpt code license before reusing its selectors as a baseline
+- [x] AgentOpt license question avoided: baselines written from the papers, no code reused
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
 - [ ] Task at ceiling for the 4 probe generators. Owner: both directions approved. Structural cases built (cases/stress_v2: add-ons, linked second room, budget interactions; 40 pairs) — not yet run
@@ -26,28 +26,30 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
       (haiku solo 12/12, paired 9/11; minimax solo 9/12, paired 8/12).
 - [x] Token cap raised to 32,768 (D19). Trial stop now leaves room for in-flight calls (run_trial.py only;
       score_models.py still stops late).
-- [ ] NEXT (free, offline): funnel v0 replayed on existing panel data (13 models x 20 pairs x 2 runs), against
+- [x] Funnel v0 replayed on existing panel data (13 models x 20 pairs x 2 runs), against
       AgentOpt-style baseline selectors written from the paper (no code reuse, so no license question).
 - [x] Reference sweep (D20): stage 1 16 models x 80 pairs x 2 samples, all graded; stage 2 decision-model test on
       3 rule-chosen generators (PILOT_RESULTS.md). luna + liquid 40/40 vs solo 34/40 (p 0.031, not significant
       after correcting for 6 tests); vote3 38/40 at lower cost. Spent 7.913 of 9.0 planned.
 - [x] D21 confirmation on 80 new hard pairs (cases/stress_v3b): NOT confirmed (paired 69/80, solo 70/80, vote3 74/80).
 - [x] Leading questions measured: 2 of 72 minimax and 4 of 64 bonsai question sets name a single venue.
-- [ ] Key expires 2026-12-16T16:15Z (1.508 left).
+- [ ] Key expires 2026-12-16T16:15Z (4.117 left).
 - [ ] Batch 1 answer key (human_check/answer_key.json) is public on GitHub; batch 1 can no longer be blind for others.
 - [ ] Role quizzes (stage 1) on 3 difficulty levels — held until owner reviews spending
 - [ ] Role experiment (D12): design approved (strongest + weakest generator; generator makes final call). Stage 1 quizzes built (pairbench/roles.py, scripts/run_roles.py; 1-pair live smoke OK, 18/18 calls). Next: run on 3 difficulty levels chosen from the ladder
 - [ ] Owner blind check (D10) of human_check/batch1_cases.md (24 items); answer key in human_check/answer_key.json
 - [ ] Batch 2 components (A6, A8, A10, B3, B4, B5, B7, C1, C2, C3, C5, C6, C7)
 - [ ] Decide the roles for decision agents 2-7 (needed before any elbow measurement)
-- [ ] Reference sweep (ground truth for the shortcut)
 - [x] Funnel v0 offline replay (FUNNEL_REPLAY.md): finds a top model 99-100% of the time with 13-14% of
       brute-force evaluations; UCB-E needs about twice that, Arm Elimination 87%. D1 form: 99.8% right decisions,
       median 10.6% of brute force, but setups whose gap to the best is near the margin run to exhaustion.
 - [x] Funnel v1 (D22) replay: 97.4% right, 1.4% undecided, median 6.5% of brute force, worst case capped at 25%.
       Same sweep as v0; a new sweep is needed for a clean test.
 - [x] Majority-of-3 predictor from 2 answers (D22): right direction, 3-10 points low in all 4 checks.
-- [ ] Voting predictor v2: use how often wrong answers agree; test on data it was not built on.
+- [x] Voting predictor v2 (D23): passed on 40 fresh pairs (4 of 4 inside the interval; only minimax and mimo
+      informative). Next: test on more models and on 5-answer votes.
+- [x] DeepSeek 1214 vs 1017 (D23): identical on every matched pair; 10% cheaper per answer. 43 calls rate-limited.
+- [ ] Record the serving provider per call (harness gap found in D23; ERROR_LOG.md).
 - [ ] Funnel replay with decision-model configurations (needs paired data beyond 3 generators).
 - [ ] Elbow predictor from 1–3 agent runs, checked against the reference sweep's 1–7
 

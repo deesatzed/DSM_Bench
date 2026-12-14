@@ -66,3 +66,13 @@ Format: date, error, cause, fix.
   Fix: resumed rows outside the current job list are ignored.
 - Symptom 2: analyze_stage2.py reported 0/0 for every arm. Cause: it tested `pid in truth`, but truth is keyed
   by (pair, role). Fix: test `(pid, r) in truth`. Found on the first run, before any result was reported.
+
+## 2026-12-14: deepseek-v4.1-flash-1214 calls refused (HTTP 404 and 429)
+- Symptom: 76 of 240 calls refused in the D23 sweep: 31 HTTP 404, 45 HTTP 429. Refused calls are never graded.
+- Cause 404: "Paid model training violation (account settings)" — the account privacy setting excludes an
+  endpoint of this model. The model has two providers (Cloudflare 0.075/0.30, DeepSeek 0.15/0.60 per M tokens);
+  the error says only 1 endpoint was considered when routing failed, so which one was excluded is not recorded.
+  Cause 429: "temporarily rate-limited upstream".
+- Action: two resume retries (23 then 10 recovered); 43 still rate-limited, left ungraded. No further retries.
+- Gap: the harness does not record which provider served a call, so the 197 answers cannot be tied to a
+  provider. Fix to add: save the response's provider field in each call record.
