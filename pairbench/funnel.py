@@ -161,7 +161,7 @@ def funnel_vs_current(pool: Pool, rng: np.random.Generator, current: str, margin
 
 
 def funnel_v1(pool: Pool, rng: np.random.Generator, current: str, margin=0.05, zone=0.02, delta=0.05,
-              budget=None, prior: dict | None = None, draws=2000, check_every=8, **_):
+              budget=None, prior: dict | None = None, draws=2000, check_every=8, check_frac=0.0, **_):
     """D22: funnel_vs_current plus an indifference zone and a developer budget cap.
 
     Returns (decision, arm, p): decision is "switch", "keep" or "undecided"; arm is the recommendation
@@ -188,13 +188,17 @@ def funnel_v1(pool: Pool, rng: np.random.Generator, current: str, margin=0.05, z
             return "keep", lead, float(np.mean(gain[:, lead] > margin))
         return None, lead, float(np.mean(gain[:, lead] > margin))
 
+    next_check = check_every          # used only when check_frac > 0 (D25)
     while True:
         avail = np.array([pool.left(a) > 0 for a in arms])
         if not avail.any() or (budget and pool.n_evals >= budget):
             d, lead, p = check()
             return (d or "undecided"), arms[lead], p
         step += 1
-        if step % check_every == 0:
+        due = (step % check_every == 0) if not check_frac else (step >= next_check)
+        if due:
+            if check_frac:
+                next_check = step + max(check_every, int(check_frac * step))
             d, lead, p = check()
             if d:
                 return d, arms[lead], p
@@ -205,3 +209,89 @@ def funnel_v1(pool: Pool, rng: np.random.Generator, current: str, margin=0.05, z
             pick = int(np.argmax(th))
         x = pool.pull(arms[pick])
         alpha[pick] += x; beta[pick] += 1 - x
+
+
+class PairedPool:
+    """D25: every arm answers the same items in one shared random order (common items, so item difficulty
+    cancels out in comparisons). results: {arm: {item: 0/1}}; only items present for every arm are used."""
+
+    def __init__(self, results: dict, cost: dict, rng: np.random.Generator):
+        self.arms = sorted(results)
+        common = set.intersection(*(set(v) for v in results.values()))
+        items = sorted(common, key=str)
+        self.order = [items[i] for i in rng.permutation(len(items))]   # tuples stay tuples
+        self.res = results
+        self.cost = cost
+        self.pos = {a: 0 for a in self.arms}
+        self.n_evals = 0
+        self.spent = 0.0
+
+    def left(self, a):
+        return len(self.order) - self.pos[a]
+
+    def pull(self, a) -> int:
+        item = self.order[self.pos[a]]
+        self.pos[a] += 1
+        self.n_evals += 1
+        self.spent += self.cost[a]
+        return int(self.res[a][item])
+
+
+def funnel_v2_paired(pool: PairedPool, rng: np.random.Generator, current: str, margin=0.05, zone=0.02,
+                     delta=0.05, budget=None, draws=2000, check_every=8, check_frac=0.0, **_):
+    """D25: D1 question on shared items. The current setup answers every item any challenger has reached.
+    For challenger a over its n_a shared items: b = only a right, c = only current right. Gain posterior
+    Dirichlet(1 + b, 1 + c, 1 + n_a - b - c) -> gain = p_b - p_c. Decision rules as funnel_v1.
+    Returns (decision, arm, p)."""
+    arms = pool.arms
+    ci = arms.index(current)
+    K = len(arms)
+    cur_hist = []                                   # current's results in item order
+    hist = {i: [] for i in range(K) if i != ci}     # challenger results in item order
+    alpha = np.ones(K); beta = np.ones(K)           # marginal Beta posteriors, for choosing what to test
+
+    def cells():
+        b = np.zeros(K); c = np.zeros(K); n = np.zeros(K)
+        for i, h in hist.items():
+            m = len(h)
+            if m:
+                x = np.array(h); y = np.array(cur_hist[:m])
+                b[i] = np.sum((x == 1) & (y == 0)); c[i] = np.sum((x == 0) & (y == 1)); n[i] = m
+        return b, c, n
+
+    def check():
+        b, c, n = cells()
+        g = rng.gamma(np.stack([1 + b, 1 + c, 1 + n - b - c], -1)[None].repeat(draws, 0))   # draws x K x 3
+        p = g / g.sum(-1, keepdims=True)
+        gain = p[..., 0] - p[..., 1]
+        gain[:, ci] = -np.inf
+        mean = (1 + b) / (3 + n) - (1 + c) / (3 + n); mean[ci] = -np.inf
+        lead = int(np.argmax(mean))
+        p_m = float(np.mean(gain[:, lead] > margin))
+        if np.mean(gain[:, lead] > margin - zone) >= 1 - delta:
+            return "switch", lead, p_m
+        if np.mean(gain.max(axis=1) > margin + zone) <= delta:
+            return "keep", lead, p_m
+        return None, lead, p_m
+
+    step = 0
+    next_check = check_every
+    while True:
+        avail = np.array([i != ci and pool.left(arms[i]) > 0 for i in range(K)])
+        if not avail.any() or (budget and pool.n_evals >= budget):
+            d, lead, p = check()
+            return (d or "undecided"), arms[lead], p
+        step += 1
+        due = (step % check_every == 0) if not check_frac else (step >= next_check)
+        if due:
+            if check_frac:
+                next_check = step + max(check_every, int(check_frac * step))
+            d, lead, p = check()
+            if d:
+                return d, arms[lead], p
+        th = rng.beta(alpha, beta); th[~avail] = -1
+        pick = int(np.argmax(th))
+        x = pool.pull(arms[pick])
+        hist[pick].append(x); alpha[pick] += x; beta[pick] += 1 - x
+        while len(cur_hist) < len(hist[pick]):     # current answers every item a challenger has reached
+            cur_hist.append(pool.pull(current))

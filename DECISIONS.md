@@ -281,6 +281,10 @@ Pass rules (per dataset): right >= 95%, wrong <= 3%, undecided <= 10%, median ev
 - v2 replaces v1 if, on at least 2 of 3 HELM datasets, its median evaluations are lower and its wrong rate is
   no more than 1 point higher.
 
+**Outcome (2026-12-14, FUNNEL_REPLAY.md):** NOT FEASIBLE by the rules. v1 passes only on the sweep it was built
+on (wrong 12-20% on HELM); v2 passes on Omni-MATH only. Phase 2 does not start. Cause: winner's curse with
+70 options; stops after 0.1-0.3% of brute force.
+
 ## Open (need the owner's input)
 
 - None at the moment.

@@ -93,3 +93,26 @@ Pre-registered predictor (beta-binomial across pairs, from 2 answers per pair) a
 - Practical reading for the recommender: from 2 answers per pair it can already say which models gain from
   voting (those whose 2 answers split on many pairs: ripple, mimo, minimax, nemotron, luna) and which cannot
   (the top models split on 0–4 of 80 pairs), but it understates the size of the gain.
+
+## D25: held-out test on public data (salvage Phase 1, `runs/replay_d25.txt`) — NOT FEASIBLE as designed
+
+Pass rules fixed before running (DECISIONS.md D25): right >= 95%, wrong <= 3%, undecided <= 10%, median
+evaluations <= 25% of brute force; feasible if a version passes on our sweep and on 2 of 3 HELM datasets.
+
+| Data | Options | v1 right / wrong / undecided, median evals | v2 (paired) |
+|---|---|---|---|
+| Our sweep (development) | 16 | 96.7 / 1.2 / 2.1%, 7.1% — PASS | 53.9 / 0.4 / 45.8%, 20.0% — fail |
+| HELM GPQA | 70 | 78.7 / 20.0 / 1.3%, 0.3% — fail | 88.0 / 6.0 / 6.0%, 0.7% — fail |
+| HELM MMLU-Pro | 70 | 87.7 / 12.0 / 0.3%, 0.3% — fail | 87.3 / 5.5 / 7.2%, 0.5% — fail |
+| HELM Omni-MATH | 70 | 81.2 / 17.8 / 1.0%, 0.1% — fail | 96.8 / 2.0 / 1.2%, 0.3% — PASS |
+
+Our D21, D23 and D24 data have 3-4 options and 40-120 items; the 25% budget is too small for any decision
+there (mostly "undecided"), as expected; reported only.
+
+**Verdict by the rules: not feasible.** v1 passes only on the data it was built on. v2 passes on one of three.
+Diagnosis (not a rescue): with 70 options the funnel stops far too early (0.1-0.3% of brute force) and is
+overconfident. Wrong answers cluster where the current setup is near the top: it switches to an option that
+looked best after a few questions by luck (the "winner's curse" from comparing many options at once).
+With 16 options this did not show. Paired testing (v2) cut wrong answers by more than half on all three HELM
+sets but was too cautious on our sweep.
+Untouched public data for any future attempt: HELM "lite" (95 models on several tasks), HELM "mmlu" (81).

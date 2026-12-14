@@ -1,0 +1,204 @@
+
+== sweep: 16 options, 160-160 items each, brute force 2560 evaluations, budget 640; 16 current setups x 100 orderings
+  v1: right 96.7%  wrong 1.2%  undecided 2.1%  median evals 183 (7.1% of brute force; cost 8.1%)  max 640  -> PASS
+      upstage/solar-mini-4-5                       truth 0.056 gap +0.944  right 100 wrong   0 undecided   0
+      scaledown/summarize                          truth 0.100 gap +0.900  right 100 wrong   0 undecided   0
+      prism-ml/ternary-bonsai-2-9b                 truth 0.369 gap +0.631  right 100 wrong   0 undecided   0
+      inclusionai/lingsante-3.1-air-vl             truth 0.819 gap +0.181  right 100 wrong   0 undecided   0
+      nvidia/nemotron-3.5-super-vl                 truth 0.863 gap +0.137  right  97 wrong   3 undecided   0
+      minimax/minimax-m3.1-flash                   truth 0.887 gap +0.113  right  98 wrong   2 undecided   0
+      openai/gpt-6-luna                            truth 0.906 gap +0.094  right  94 wrong   6 undecided   0
+      ricursiveai/ripple-65b-preview               truth 0.925 gap +0.075  right  89 wrong   5 undecided   6
+      xiaomi/mimo-v2.6-flash                       truth 0.931 gap +0.069  right  93 wrong   0 undecided   7
+      anthropic/claude-haiku-5.5                   truth 0.963 gap +0.037  right  91 wrong   0 undecided   9
+      qwen/qwen4-35b-a3b                           truth 0.963 gap +0.037  right  93 wrong   2 undecided   5
+      thinkingmachines/inkling-2-mini              truth 0.963 gap +0.037  right  92 wrong   2 undecided   6
+      tencent/hy4-flash                            truth 0.969 gap +0.031  right 100 wrong   0 undecided   0
+      particle-ai/particle-1                       truth 0.975 gap +0.025  right 100 wrong   0 undecided   0
+      deepseek/deepseek-v4.1-flash-1017            truth 0.994 gap +0.006  right 100 wrong   0 undecided   0
+      meta/muse-ember                              truth 1.000 gap -0.006  right 100 wrong   0 undecided   0
+  v2: right 53.9%  wrong 0.4%  undecided 45.8%  median evals 512 (20.0% of brute force; cost 22.0%)  max 641  -> fail
+      upstage/solar-mini-4-5                       truth 0.056 gap +0.944  right 100 wrong   0 undecided   0
+      scaledown/summarize                          truth 0.100 gap +0.900  right 100 wrong   0 undecided   0
+      prism-ml/ternary-bonsai-2-9b                 truth 0.369 gap +0.631  right 100 wrong   0 undecided   0
+      inclusionai/lingsante-3.1-air-vl             truth 0.819 gap +0.181  right  99 wrong   0 undecided   1
+      nvidia/nemotron-3.5-super-vl                 truth 0.863 gap +0.137  right  95 wrong   1 undecided   4
+      minimax/minimax-m3.1-flash                   truth 0.887 gap +0.113  right  93 wrong   1 undecided   6
+      openai/gpt-6-luna                            truth 0.906 gap +0.094  right  95 wrong   1 undecided   4
+      ricursiveai/ripple-65b-preview               truth 0.925 gap +0.075  right  89 wrong   1 undecided  10
+      xiaomi/mimo-v2.6-flash                       truth 0.931 gap +0.069  right  90 wrong   1 undecided   9
+      anthropic/claude-haiku-5.5                   truth 0.963 gap +0.037  right   1 wrong   0 undecided  99
+      qwen/qwen4-35b-a3b                           truth 0.963 gap +0.037  right   0 wrong   1 undecided  99
+      thinkingmachines/inkling-2-mini              truth 0.963 gap +0.037  right   0 wrong   0 undecided 100
+      tencent/hy4-flash                            truth 0.969 gap +0.031  right   0 wrong   0 undecided 100
+      particle-ai/particle-1                       truth 0.975 gap +0.025  right   0 wrong   0 undecided 100
+      deepseek/deepseek-v4.1-flash-1017            truth 0.994 gap +0.006  right   0 wrong   0 undecided 100
+      meta/muse-ember                              truth 1.000 gap -0.006  right   0 wrong   0 undecided 100
+
+== helm_gpqa: 70 options, 446-446 items each, brute force 31220 evaluations, budget 7805; 20 current setups x 30 orderings
+  v1: right 78.7%  wrong 20.0%  undecided 1.3%  median evals 103 (0.3% of brute force; cost 0.3%)  max 7805  -> fail
+      marin-community_marin-8b-instruct            truth 0.168 gap +0.635  right  30 wrong   0 undecided   0
+      mistralai_mixtral-8x7b-instruct-v0.1         truth 0.296 gap +0.507  right  29 wrong   1 undecided   0
+      ibm_granite-4.0-micro                        truth 0.307 gap +0.496  right  29 wrong   1 undecided   0
+      mistralai_mixtral-8x22b-instruct-v0.1        truth 0.334 gap +0.469  right  27 wrong   3 undecided   0
+      writer_palmyra-med                           truth 0.368 gap +0.435  right  28 wrong   2 undecided   0
+      google_gemini-2.5-flash-preview-04-17        truth 0.390 gap +0.413  right  28 wrong   2 undecided   0
+      writer_palmyra-fin                           truth 0.422 gap +0.381  right  26 wrong   4 undecided   0
+      mistralai_mistral-large-2411                 truth 0.435 gap +0.368  right  28 wrong   2 undecided   0
+      google_gemini-2.0-flash-lite-preview-02-05   truth 0.500 gap +0.303  right  26 wrong   4 undecided   0
+      openai_gpt-4o-2024-08-06                     truth 0.518 gap +0.285  right  28 wrong   2 undecided   0
+      anthropic_claude-3-5-sonnet-20240620         truth 0.529 gap +0.274  right  23 wrong   7 undecided   0
+      anthropic_claude-3-5-sonnet-20241022         truth 0.565 gap +0.238  right  24 wrong   6 undecided   0
+      anthropic_claude-3-7-sonnet-20250219         truth 0.608 gap +0.195  right  26 wrong   4 undecided   0
+      qwen_qwen3-next-80b-a3b-thinking             truth 0.630 gap +0.173  right  24 wrong   6 undecided   0
+      moonshotai_kimi-k2-instruct                  truth 0.652 gap +0.150  right  16 wrong  14 undecided   0
+      anthropic_claude-opus-4-20250514             truth 0.666 gap +0.137  right  18 wrong  12 undecided   0
+      openai_gpt-oss-120b                          truth 0.684 gap +0.119  right  14 wrong  16 undecided   0
+      qwen_qwen3-235b-a22b-instruct-2507-fp8       truth 0.726 gap +0.076  right  12 wrong  18 undecided   0
+      google_gemini-2.5-pro-preview-03-25          truth 0.749 gap +0.054  right   9 wrong  13 undecided   8
+      google_gemini-3-pro-preview                  truth 0.803 gap -0.011  right  27 wrong   3 undecided   0
+  v2: right 88.0%  wrong 6.0%  undecided 6.0%  median evals 218 (0.7% of brute force; cost 0.7%)  max 7805  -> fail
+      marin-community_marin-8b-instruct            truth 0.168 gap +0.635  right  30 wrong   0 undecided   0
+      mistralai_mixtral-8x7b-instruct-v0.1         truth 0.296 gap +0.507  right  30 wrong   0 undecided   0
+      ibm_granite-4.0-micro                        truth 0.307 gap +0.496  right  30 wrong   0 undecided   0
+      mistralai_mixtral-8x22b-instruct-v0.1        truth 0.334 gap +0.469  right  30 wrong   0 undecided   0
+      writer_palmyra-med                           truth 0.368 gap +0.435  right  30 wrong   0 undecided   0
+      google_gemini-2.5-flash-preview-04-17        truth 0.390 gap +0.413  right  30 wrong   0 undecided   0
+      writer_palmyra-fin                           truth 0.422 gap +0.381  right  30 wrong   0 undecided   0
+      mistralai_mistral-large-2411                 truth 0.435 gap +0.368  right  30 wrong   0 undecided   0
+      google_gemini-2.0-flash-lite-preview-02-05   truth 0.500 gap +0.303  right  28 wrong   2 undecided   0
+      openai_gpt-4o-2024-08-06                     truth 0.518 gap +0.285  right  29 wrong   1 undecided   0
+      anthropic_claude-3-5-sonnet-20240620         truth 0.529 gap +0.274  right  29 wrong   1 undecided   0
+      anthropic_claude-3-5-sonnet-20241022         truth 0.565 gap +0.238  right  29 wrong   1 undecided   0
+      anthropic_claude-3-7-sonnet-20250219         truth 0.608 gap +0.195  right  28 wrong   2 undecided   0
+      qwen_qwen3-next-80b-a3b-thinking             truth 0.630 gap +0.173  right  29 wrong   1 undecided   0
+      moonshotai_kimi-k2-instruct                  truth 0.652 gap +0.150  right  25 wrong   5 undecided   0
+      anthropic_claude-opus-4-20250514             truth 0.666 gap +0.137  right  26 wrong   4 undecided   0
+      openai_gpt-oss-120b                          truth 0.684 gap +0.119  right  27 wrong   3 undecided   0
+      qwen_qwen3-235b-a22b-instruct-2507-fp8       truth 0.726 gap +0.076  right  20 wrong  10 undecided   0
+      google_gemini-2.5-pro-preview-03-25          truth 0.749 gap +0.054  right  13 wrong   6 undecided  11
+      google_gemini-3-pro-preview                  truth 0.803 gap -0.011  right   5 wrong   0 undecided  25
+
+== helm_mmlu_pro: 70 options, 1000-1000 items each, brute force 70000 evaluations, budget 17500; 20 current setups x 30 orderings
+  v1: right 87.7%  wrong 12.0%  undecided 0.3%  median evals 183 (0.3% of brute force; cost 0.3%)  max 17500  -> fail
+      allenai_olmoe-1b-7b-0125-instruct            truth 0.169 gap +0.734  right  30 wrong   0 undecided   0
+      allenai_olmo-2-1124-13b-instruct             truth 0.310 gap +0.593  right  30 wrong   0 undecided   0
+      ibm_granite-4.0-micro                        truth 0.395 gap +0.508  right  30 wrong   0 undecided   0
+      mistralai_mixtral-8x22b-instruct-v0.1        truth 0.460 gap +0.443  right  30 wrong   0 undecided   0
+      openai_gpt-4.1-nano-2025-04-14               truth 0.550 gap +0.353  right  30 wrong   0 undecided   0
+      writer_palmyra-fin                           truth 0.591 gap +0.312  right  28 wrong   2 undecided   0
+      anthropic_claude-3-5-haiku-20241022          truth 0.605 gap +0.298  right  27 wrong   3 undecided   0
+      google_gemini-2.5-flash-preview-04-17        truth 0.639 gap +0.264  right  30 wrong   0 undecided   0
+      google_gemini-1.5-flash-002                  truth 0.678 gap +0.225  right  30 wrong   0 undecided   0
+      deepseek-ai_deepseek-v3                      truth 0.723 gap +0.180  right  27 wrong   3 undecided   0
+      anthropic_claude-3-5-sonnet-20240620         truth 0.735 gap +0.168  right  27 wrong   3 undecided   0
+      meta_llama-4-scout-17b-16e-instruct          truth 0.742 gap +0.161  right  28 wrong   2 undecided   0
+      openai_gpt-5-nano-2025-08-07                 truth 0.778 gap +0.125  right  27 wrong   3 undecided   0
+      qwen_qwen3-next-80b-a3b-thinking             truth 0.786 gap +0.117  right  25 wrong   5 undecided   0
+      xai_grok-3-mini-beta                         truth 0.799 gap +0.104  right  27 wrong   3 undecided   0
+      openai_gpt-4.1-2025-04-14                    truth 0.811 gap +0.092  right  24 wrong   6 undecided   0
+      openai_gpt-5-mini-2025-08-07                 truth 0.835 gap +0.068  right  12 wrong  18 undecided   0
+      xai_grok-4-0709                              truth 0.851 gap +0.052  right  13 wrong  15 undecided   2
+      google_gemini-2.5-pro-preview-03-25          truth 0.863 gap +0.040  right  22 wrong   8 undecided   0
+      google_gemini-3-pro-preview                  truth 0.903 gap -0.028  right  29 wrong   1 undecided   0
+  v2: right 87.3%  wrong 5.5%  undecided 7.2%  median evals 378 (0.5% of brute force; cost 0.5%)  max 17500  -> fail
+      allenai_olmoe-1b-7b-0125-instruct            truth 0.169 gap +0.734  right  30 wrong   0 undecided   0
+      allenai_olmo-2-1124-13b-instruct             truth 0.310 gap +0.593  right  30 wrong   0 undecided   0
+      ibm_granite-4.0-micro                        truth 0.395 gap +0.508  right  30 wrong   0 undecided   0
+      mistralai_mixtral-8x22b-instruct-v0.1        truth 0.460 gap +0.443  right  30 wrong   0 undecided   0
+      openai_gpt-4.1-nano-2025-04-14               truth 0.550 gap +0.353  right  29 wrong   1 undecided   0
+      writer_palmyra-fin                           truth 0.591 gap +0.312  right  30 wrong   0 undecided   0
+      anthropic_claude-3-5-haiku-20241022          truth 0.605 gap +0.298  right  30 wrong   0 undecided   0
+      google_gemini-2.5-flash-preview-04-17        truth 0.639 gap +0.264  right  30 wrong   0 undecided   0
+      google_gemini-1.5-flash-002                  truth 0.678 gap +0.225  right  30 wrong   0 undecided   0
+      deepseek-ai_deepseek-v3                      truth 0.723 gap +0.180  right  28 wrong   2 undecided   0
+      anthropic_claude-3-5-sonnet-20240620         truth 0.735 gap +0.168  right  29 wrong   1 undecided   0
+      meta_llama-4-scout-17b-16e-instruct          truth 0.742 gap +0.161  right  29 wrong   1 undecided   0
+      openai_gpt-5-nano-2025-08-07                 truth 0.778 gap +0.125  right  28 wrong   2 undecided   0
+      qwen_qwen3-next-80b-a3b-thinking             truth 0.786 gap +0.117  right  27 wrong   3 undecided   0
+      xai_grok-3-mini-beta                         truth 0.799 gap +0.104  right  27 wrong   3 undecided   0
+      openai_gpt-4.1-2025-04-14                    truth 0.811 gap +0.092  right  25 wrong   5 undecided   0
+      openai_gpt-5-mini-2025-08-07                 truth 0.835 gap +0.068  right  26 wrong   4 undecided   0
+      xai_grok-4-0709                              truth 0.851 gap +0.052  right  24 wrong   6 undecided   0
+      google_gemini-2.5-pro-preview-03-25          truth 0.863 gap +0.040  right  10 wrong   5 undecided  15
+      google_gemini-3-pro-preview                  truth 0.903 gap -0.028  right   2 wrong   0 undecided  28
+
+== helm_omni_math: 70 options, 1000-1000 items each, brute force 70000 evaluations, budget 17500; 20 current setups x 30 orderings
+  v1: right 81.2%  wrong 17.8%  undecided 1.0%  median evals 63 (0.1% of brute force; cost 0.1%)  max 17500  -> fail
+      mistralai_mistral-7b-instruct-v0.3           truth 0.070 gap +0.648  right  29 wrong   1 undecided   0
+      meta_llama-3.1-8b-instruct-turbo             truth 0.139 gap +0.579  right  27 wrong   3 undecided   0
+      marin-community_marin-8b-instruct            truth 0.158 gap +0.560  right  29 wrong   1 undecided   0
+      ibm_granite-4.0-micro                        truth 0.210 gap +0.508  right  29 wrong   1 undecided   0
+      amazon_nova-lite-v1:0                        truth 0.233 gap +0.485  right  28 wrong   2 undecided   0
+      mistralai_mistral-small-2503                 truth 0.247 gap +0.471  right  25 wrong   5 undecided   0
+      openai_gpt-4o-mini-2024-07-18                truth 0.280 gap +0.438  right  26 wrong   4 undecided   0
+      qwen_qwen2.5-7b-instruct-turbo               truth 0.295 gap +0.423  right  29 wrong   1 undecided   0
+      qwen_qwen2.5-72b-instruct-turbo              truth 0.327 gap +0.391  right  23 wrong   7 undecided   0
+      xai_grok-3-mini-beta                         truth 0.359 gap +0.359  right  26 wrong   4 undecided   0
+      google_gemini-2.0-flash-lite-preview-02-05   truth 0.372 gap +0.346  right  23 wrong   7 undecided   0
+      deepseek-ai_deepseek-v3                      truth 0.401 gap +0.317  right  22 wrong   8 undecided   0
+      deepseek-ai_deepseek-r1-0528                 truth 0.424 gap +0.294  right  23 wrong   7 undecided   0
+      openai_gpt-4.1-2025-04-14                    truth 0.470 gap +0.248  right  27 wrong   3 undecided   0
+      openai_gpt-4.1-mini-2025-04-14               truth 0.487 gap +0.231  right  27 wrong   3 undecided   0
+      openai_gpt-5-nano-2025-08-07                 truth 0.547 gap +0.171  right  21 wrong   9 undecided   0
+      google_gemini-3-pro-preview                  truth 0.568 gap +0.150  right  23 wrong   7 undecided   0
+      anthropic_claude-opus-4-20250514-thinking-10 truth 0.613 gap +0.105  right  21 wrong   9 undecided   0
+      openai_gpt-oss-120b                          truth 0.682 gap +0.036  right  10 wrong  14 undecided   6
+      openai_gpt-5-mini-2025-08-07                 truth 0.718 gap -0.005  right  19 wrong  11 undecided   0
+  v2: right 96.8%  wrong 2.0%  undecided 1.2%  median evals 218 (0.3% of brute force; cost 0.3%)  max 17500  -> PASS
+      mistralai_mistral-7b-instruct-v0.3           truth 0.070 gap +0.648  right  30 wrong   0 undecided   0
+      meta_llama-3.1-8b-instruct-turbo             truth 0.139 gap +0.579  right  30 wrong   0 undecided   0
+      marin-community_marin-8b-instruct            truth 0.158 gap +0.560  right  30 wrong   0 undecided   0
+      ibm_granite-4.0-micro                        truth 0.210 gap +0.508  right  30 wrong   0 undecided   0
+      amazon_nova-lite-v1:0                        truth 0.233 gap +0.485  right  30 wrong   0 undecided   0
+      mistralai_mistral-small-2503                 truth 0.247 gap +0.471  right  30 wrong   0 undecided   0
+      openai_gpt-4o-mini-2024-07-18                truth 0.280 gap +0.438  right  30 wrong   0 undecided   0
+      qwen_qwen2.5-7b-instruct-turbo               truth 0.295 gap +0.423  right  30 wrong   0 undecided   0
+      qwen_qwen2.5-72b-instruct-turbo              truth 0.327 gap +0.391  right  30 wrong   0 undecided   0
+      xai_grok-3-mini-beta                         truth 0.359 gap +0.359  right  29 wrong   1 undecided   0
+      google_gemini-2.0-flash-lite-preview-02-05   truth 0.372 gap +0.346  right  30 wrong   0 undecided   0
+      deepseek-ai_deepseek-v3                      truth 0.401 gap +0.317  right  30 wrong   0 undecided   0
+      deepseek-ai_deepseek-r1-0528                 truth 0.424 gap +0.294  right  30 wrong   0 undecided   0
+      openai_gpt-4.1-2025-04-14                    truth 0.470 gap +0.248  right  30 wrong   0 undecided   0
+      openai_gpt-4.1-mini-2025-04-14               truth 0.487 gap +0.231  right  28 wrong   2 undecided   0
+      openai_gpt-5-nano-2025-08-07                 truth 0.547 gap +0.171  right  30 wrong   0 undecided   0
+      google_gemini-3-pro-preview                  truth 0.568 gap +0.150  right  29 wrong   1 undecided   0
+      anthropic_claude-opus-4-20250514-thinking-10 truth 0.613 gap +0.105  right  30 wrong   0 undecided   0
+      openai_gpt-oss-120b                          truth 0.682 gap +0.036  right  23 wrong   4 undecided   3
+      openai_gpt-5-mini-2025-08-07                 truth 0.718 gap -0.005  right  22 wrong   4 undecided   4
+
+== d21: 3 options, 80-80 items each, brute force 240 evaluations, budget 60; 3 current setups x 100 orderings
+  v1: right 12.0%  wrong 3.3%  undecided 84.7%  median evals 60 (25.0% of brute force; cost 23.5%)  max 60  -> fail
+      dsm:liquid/d1.3-ultra                        truth 0.863 gap +0.062  right  10 wrong   2 undecided  88
+      solo                                         truth 0.875 gap +0.050  right  12 wrong   4 undecided  84
+      vote3                                        truth 0.925 gap -0.050  right  14 wrong   4 undecided  82
+  v2: right 3.7%  wrong 0.7%  undecided 95.7%  median evals 60 (25.0% of brute force; cost 25.2%)  max 61  -> fail
+      dsm:liquid/d1.3-ultra                        truth 0.863 gap +0.062  right   5 wrong   1 undecided  94
+      solo                                         truth 0.875 gap +0.050  right   0 wrong   1 undecided  99
+      vote3                                        truth 0.925 gap -0.050  right   6 wrong   0 undecided  94
+
+== d23: 4 options, 84-120 items each, brute force 444 evaluations, budget 111; 4 current setups x 100 orderings
+  v1: right 36.8%  wrong 0.0%  undecided 63.2%  median evals 111 (25.0% of brute force; cost 16.1%)  max 111  -> fail
+      minimax/minimax-m3.1-flash                   truth 0.783 gap +0.217  right  95 wrong   0 undecided   5
+      xiaomi/mimo-v2.6-flash                       truth 0.933 gap +0.067  right  24 wrong   0 undecided  76
+      deepseek/deepseek-v4.1-flash-1017            truth 1.000 gap +0.000  right  11 wrong   0 undecided  89
+      deepseek/deepseek-v4.1-flash-1214            truth 1.000 gap +0.000  right  17 wrong   0 undecided  83
+  v2: right 24.5%  wrong 0.0%  undecided 75.5%  median evals 111 (25.0% of brute force; cost 18.1%)  max 112  -> fail
+      minimax/minimax-m3.1-flash                   truth 0.783 gap +0.217  right  98 wrong   0 undecided   2
+      xiaomi/mimo-v2.6-flash                       truth 0.933 gap +0.067  right   0 wrong   0 undecided 100
+      deepseek/deepseek-v4.1-flash-1017            truth 1.000 gap +0.000  right   0 wrong   0 undecided 100
+      deepseek/deepseek-v4.1-flash-1214            truth 1.000 gap +0.000  right   0 wrong   0 undecided 100
+
+== d24: 4 options, 40-40 items each, brute force 160 evaluations, budget 40; 4 current setups x 100 orderings
+  v1: right 6.8%  wrong 0.2%  undecided 93.0%  median evals 40 (25.0% of brute force; cost 22.7%)  max 40  -> fail
+      dsm:cloudflare/clef-2                        truth 0.850 gap +0.150  right  20 wrong   0 undecided  80
+      dsm:liquid/d1.3-ultra                        truth 0.900 gap +0.100  right   6 wrong   0 undecided  94
+      solo                                         truth 0.950 gap +0.050  right   1 wrong   1 undecided  98
+      vote3                                        truth 1.000 gap -0.050  right   0 wrong   0 undecided 100
+  v2: right 1.2%  wrong 0.0%  undecided 98.8%  median evals 40 (25.0% of brute force; cost 24.6%)  max 41  -> fail
+      dsm:cloudflare/clef-2                        truth 0.850 gap +0.150  right   5 wrong   0 undecided  95
+      dsm:liquid/d1.3-ultra                        truth 0.900 gap +0.100  right   0 wrong   0 undecided 100
+      solo                                         truth 0.950 gap +0.050  right   0 wrong   0 undecided 100
+      vote3                                        truth 1.000 gap -0.050  right   0 wrong   0 undecided 100
+
+D25 verdict: feasible by v1 False, by v2 False -> NOT FEASIBLE; v2 replaces v1: False (0 of 3)

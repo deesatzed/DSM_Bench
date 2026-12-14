@@ -77,7 +77,13 @@ I also put the clean funnel test behind side questions. It should have come firs
   Findings 2 and 3 show the need is real.
 - **Proven, no.** A single clean test would settle it, with pass or fail rules written down before it runs.
 
-## Options
+## Update after the free public-data test (D25, same day)
+
+The funnel was tested on public HELM results (70 models, 3 benchmarks), with pass rules written first. It
+failed: 12-20% wrong answers. It works with 16 options but becomes overconfident with 70. A paired version
+halved the errors but passed on only 1 of 3 benchmarks. No money was spent on this test.
+
+## Options (before the public-data test)
 
 1. **Stop here.** The bench, the cases and these findings are saved and documented in the repository.
 2. **Run one decisive test, then stop or continue.** Do one fresh full comparison and judge the funnel against

@@ -3,7 +3,9 @@
 Read this file, DECISIONS.md, and `git log` before doing anything after a restart.
 
 ## Open
-- [ ] Owner decision after FINAL_REPORT.md (2026-12-14): stop, or fund one decisive fresh funnel test.
+- [x] Salvage Phase 0: tag salvage-baseline.
+- [x] Salvage Phase 1 (D25): funnel NOT FEASIBLE as designed on public HELM data (70 models); see FUNNEL_REPLAY.md.
+- [ ] Owner decision: stop, or one free, pre-registered redesign tested on untouched HELM lite data.
 - [x] AgentOpt license question avoided: baselines written from the papers, no code reused
 - [ ] Verify AgentOpt numbers marked *(unverified)* against the PDF
 - [ ] Make recovery cases harder: pilot showed all 3 generators solve v0 alone. Design in DIFFICULTY_DESIGN.md awaiting owner review (probe models, human checker, locale items)
