@@ -93,13 +93,48 @@ was pruned away, because that error cannot be recovered.
 - The same tree walked by the generator instead of a decision model. This tests whether decision models add
   anything as walkers.
 
+## Independent review (2026-12-14): holes found and how each is fixed
+
+Written as an outside reviewer would. The severity says whether the hole could make the result wrong (critical),
+weaken it (major), or just needs care (minor).
+
+| # | Hole | Severity | Fix |
+|---|---|---|---|
+| 1 | **The strongest cheap competitor is missing.** Our task has an exact solver. One cheap model call can pull out every venue's facts as a JSON table, and then code solves the case exactly. If that beats the tree, the tree adds nothing on this task. | Critical | Add the "read once, code solves" arm: one cheap generator call extracts all facts, then our solver decides. The tree must beat it on cost or latency at equal accuracy. |
+| 2 | **Repeats the lesson we just learned.** Default 3 ("decision-model forks only") would ask a one-pass model to do arithmetic and time comparisons: lift 13:00–18:00 against the event, budget plus add-ons, linked-room capacity. | Critical | Flip default 3. Decision models only read and interpret: which value is stated, confirmed or hedged, which message is the latest. Code does every comparison and sum. Forks pick among candidate values that code finds in the text (e.g. "venue_c's confirmed end time: 17:00 / 18:00 / not stated"). |
+| 3 | **A fixed tree cannot hold a variable case.** Cases have 12 venues and 20 messages; "one branch per statement found" changes per case. | Major | A tree is a reusable schema with "for each venue" and "for each requirement" steps. Code expands it per case by name (mechanical). Calls are counted after expansion. |
+| 4 | **Call count can explode.** 12 venues x 6 requirements x 2 reading steps = 144 calls per case before pruning; latency and rate limits (we saw 43 of 240 calls refused) follow. | Major | Order checks so the cheapest disqualifier runs first. Pruning C (stop checking a ruled-out venue) is on by default. Hard cap on calls per case. Calls, cost and latency reported per case. |
+| 5 | **Errors compound along a path.** 10 forks at 95% each give about 60% end to end. | Major | Keep paths short (each venue: about one reading step per requirement). Report accuracy per fork and check that it predicts end accuracy. Low-confidence forks take a fallback path (re-read, or hand that one item to the generator); the fallback's cost is counted. |
+| 6 | **Path percentages are not probabilities yet.** Multiplying assumes independent forks and trustworthy percentages. Liquid gave "none" 93% on cases where it was often wrong. | Major | Call them scores, not probabilities, until a calibration check on separate cases shows they can be trusted. Report calibration per fork. |
+| 7 | **Teaching to the test.** I know the 12 kinds of difficulty our case generator plants (slang, sarcasm, polite refusal, correction chains, price arithmetic...). A hand-made tree or templates could mirror them. | Major | The hand-made tree is used only for the offline logic check. The tree that is scored is built by a generator from the task description and house rules only. Templates are written before looking at the difficulty list, from general critical-reading moves. Scoring uses held-out cases (stress_v3b, stress_v3c). |
+| 8 | **Wrong showcase.** After extraction, venue booking is solvable by code, so decision models may add little here. Their natural home is fuzzy criteria with no exact solver. | Major | Keep venue booking as the first, well-measured test (exact answers per fork). Name a second, real task with fuzzy criteria and human labels before claiming general value (free search of public labelled datasets first). |
+| 9 | **Too many arms for 160 pairs.** Generator x decision model x shape x walk x pruning repeats the many-weak-tests pattern that cost us before. | Major | Stage it. Stage 1 fixes one generator, one decision model, one shape, top-branch walk and pruning A+C, against 3 comparison arms (generator alone, read once + code, depth-1). Further factors only if stage 1 passes. One primary comparison, written down first. |
+| 10 | **One tree build is a sample of one.** The generator's tree varies between builds. | Minor | Build 3 trees; report the spread; score the median build. |
+| 11 | **Template wording effects.** Decision models may be sensitive to phrasing. | Minor | Two wordings per template in the offline/first check; keep the better one fixed before scoring. |
+| 12 | **Latency depends on the network and on rate limits,** not just the models. | Minor | Report the sum of call times and wall-clock time at a fixed concurrency. Record the serving provider per call (the gap found in D23). |
+| 13 | **API limits.** The Decisions API is alpha. It allows 2–10 score levels, and some models have 8k–16k context. | Minor | Pruning keeps each fork's input small. The validator already mirrors the limits. A refusal is counted as a failed fork, not dropped. |
+| 14 | **What counts as success is undefined,** so any result could be spun as a win. | Critical | Before any paid run: success means pair accuracy no more than 3 points below the best comparison arm, at no more than half its cost per case or half its latency. A spending cap and a stop rule are fixed in the numbered decision. |
+
+### What changes in the plan
+- Default 3 is reversed: code does all comparisons and arithmetic; decision models only read and interpret.
+- New comparison arm, the one to beat: "read once + code".
+- The tree is a schema expanded per case; the call cap and cheapest-first ordering are on.
+- Stage 1 is small (one tree arm against three comparisons); the success rule and spending cap are written first.
+- The scored tree is built by a generator, never by hand; templates are fixed before looking at the case
+  generator's difficulty list.
+
+### What this review cannot fix
+- The venue task is synthetic and of our own making. A second, real task is needed before any general claim.
+- If "read once + code" wins, the honest conclusion is that decision-model trees are not worth it for tasks an
+  exact solver can finish. Their value would then have to be shown on fuzzy tasks.
+
 ## Still open (my suggested default in brackets)
 
 1. **End results:** final answers, or does the generator make the final call after reading the path
    percentages? [Final answers. That is the cleanest test, and it keeps the generator out of each case.]
 2. **Walking:** top branch, top 2, or every fork? [All three, compared: they trade latency against tokens.]
-3. **Plain code for exact rule checks** (time, budget, capacity), or decision-model forks only? [Decision-model
-   forks only, for the first test, so results are about the models. A version with code checks comes second.]
+3. **Plain code for exact rule checks** (time, budget, capacity)? [REVISED after review: yes. Code does every
+   comparison and sum; decision models only read and interpret (review items 2 and 8).]
 4. **Number of end results:** fixed, or free per tree? [Free; the tree shape sets it.]
 5. **Pass rules:** to be written with the numbered decision, before any paid run.
 
