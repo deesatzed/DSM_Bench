@@ -17,7 +17,10 @@ latency and token use, and compare against the generator working alone.
   specific case, so the tree cannot contain a case's answer. The same tree is used for every case of that type.
 - Fork questions come from fixed critical-thinking templates chosen by topic or task type. The generator picks
   and fills templates; it does not write free-form questions.
-- The metrics are accuracy, latency and token use. Cost is reported as measured, alongside them.
+- The metrics are accuracy, latency and token cost (measured dollars per case). Raw token counts are kept for
+  diagnosis only. Decision models are cheap, so what matters is the dollar cost, not the token count.
+- Pruning is part of the design: parts of a case that have no bearing on the next level are cut before the next
+  fork sees them (see "Pruning" below).
 
 ## Terms
 
@@ -42,6 +45,7 @@ These are generic critical-thinking moves, worded so they carry over to other do
 | Strongest candidate | "Which of these remaining items best fits every requirement?" | each item / none / need more information |
 | Blocking reason | "Which requirement cannot be met?" | one per requirement |
 | Enough to act | "Is there enough confirmed information to act without asking the user?" | act / ask |
+| Bearing | "Does this section bear on <next decision>?" | keep / drop |
 
 ## Metrics (every one is already recorded per call: `seconds`, token usage, `cost`)
 
@@ -50,8 +54,9 @@ These are generic critical-thinking moves, worded so they carry over to other do
 - **Latency:** wall-clock time per case.
   - Walking only the top branch is sequential: time is the sum over the forks visited.
   - Walking every fork can run each level in parallel: time is the sum over levels.
-- **Tokens:** input and output per case, including the generator's hidden reasoning tokens. Tree-building tokens
-  are reported separately, plus their share per case (build tokens / number of cases).
+- **Token cost:** measured dollars per case (OpenRouter's per-call `cost`), including the generator's hidden
+  reasoning. Tree-building cost is reported separately, plus its share per case (build cost / number of cases).
+  Raw tokens are kept for diagnosis.
 
 ## What we vary
 
@@ -60,11 +65,24 @@ These are generic critical-thinking moves, worded so they carry over to other do
 3. Tree shape: depth 1 to 4, and 2 to 6 branches per fork. Set by us first; letting the generator choose comes
    later.
 4. How the tree is walked: top branch only, top 2, or every fork.
-5. How much of the case each fork sees:
-   - the whole case (about 2,500 tokens per fork in our cases);
-   - only the slice that fork needs (one venue's notes and the messages mentioning it).
-   
-   Token use grows with the number of forks unless forks see only their slice.
+5. Pruning (below).
+
+## Pruning: deciding what each level does not need to see
+
+A case holds 12 venues and 20 messages (about 2,500 tokens). Most of it has no bearing on any one fork.
+There are three ways to cut it; they are compared, not assumed:
+
+| Option | Who prunes | When | Extra calls |
+|---|---|---|---|
+| A. Split by design | The generator, while building the tree. It splits the task into component parts (one sub-tree per requirement, and per candidate), and tags each fork with the sections it needs, e.g. "this venue's notes + messages that mention it". | Once per task type | None |
+| B. Prune by decision | A decision-model fork using a "Bearing" template: "Does this section bear on the next decision?" (keep / drop). Dropped sections are not passed down. | Per case, at run time | One cheap call per section or group |
+| C. Prune whole branches | An upper fork that rules out an item ends that item's sub-tree (e.g. a venue that cannot seat 90 is not checked for lift hours). | Per case, at run time | Negative: fewer calls |
+
+The baseline is no pruning: every fork sees the whole case.
+Cutting a case into sections (one venue's notes, the messages mentioning it) is plain text matching on names.
+It is mechanical, not a judgment.
+Risk to measure: a wrong prune can hide the decisive fact. We count how often the decisive fact of a twin pair
+was pruned away, because that error cannot be recovered.
 
 ## Comparisons
 
