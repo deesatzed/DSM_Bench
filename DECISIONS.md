@@ -341,3 +341,18 @@ free classifier 74.0% / 94%).
 **Not yet shown:** (1) tree against ONE flat decision call (151 options); this is the real tree-or-no-tree test.
 (2) Tree against a generator alone. (3) Possible training-data contamination: CLINC150 has been public since 2019.
 (4) Only 100 out-of-scope queries, hence the wide intervals.
+
+## D28. Tree vs one flat call on CLINC150 (owner chose this next test 2026-12-15; plan written before any spend; NOT YET APPROVED)
+
+**Question:** does the tree structure itself add value, or does one decision call choosing from all 151 options
+(150 intents + "none of these") do as well?
+1. **Probe (1 call):** one 151-option choice question on a validation query. If the API rejects it, stop and
+   report; there is no flat test to run.
+2. **Run:** the same 550 queries (`runs/clinc_tree/2026-12-15T065111/sample.json`), the same model
+   (liquid/d1.3-ultra), one call each. Options are the intent names, mechanical as before, plus "none of these".
+3. **Cost by formula, after the probe:** 550 × the probe's measured cost per call. Measured price so far is
+   $0.042 per million input tokens (the fork-1 call: 587 tokens, $0.0000247). **Cap:** the key's balance, $3.488.
+4. **Judged by:** the same pre-set graph. Flat call's cut-off curve against the tree's (top 2) and the free
+   classifier's, plus cost and seconds per query. "Beaten outright" means above and right of the other curve.
+   Otherwise the owner judges from the graph.
+5. **Data sent out:** CLINC queries only (public, CC BY 3.0).
