@@ -369,3 +369,27 @@ Paired over all 550: tree right 510, flat right 517 (tree-only right 11, flat-on
 Neither curve is above and right of the other everywhere: at the highest catch rates the tree reaches 97–98%
 caught (at 84–91% in-scope), which flat does not. **Conclusion:** on CLINC150 the tree structure adds no measured
 accuracy, and costs more and takes longer than one flat call. What helped was the decision model itself, not the tree.
+
+## D29. CUAD: whole contract vs split-and-combine (owner chose a CUAD test 2026-12-15; plan written before any spend; NOT YET APPROVED)
+
+**Question:** on long, attorney-labelled contracts, does splitting each contract into parts beat reading it whole in
+one decision call, and do either beat the free classifier's per-flag scores (DATASETS.md)? This is the owner's
+"generator splits the task into components" idea (pruning A), on a task where one call may be too long to read well.
+- **Data:** CUAD v1, all 510 contracts (public SEC filings, CC BY 4.0), 33 yes/no flags. The question per flag is
+  CUAD's own category description, verbatim (no tuning).
+- **Model:** liquid/d1.3-ultra (as D27/D28; input limit 65,536 tokens per the catalog).
+- **Probe (2 calls):** (a) one median-length contract with all 33 flags as yes/no questions in one call; this
+  measures tokens per character and whether 33 questions fit in one call. (b) The longest contract, to see how
+  the length limit is enforced.
+- **Arm W, whole:** one call per contract, 33 yes/no questions. Contracts rejected for length are recorded and
+  excluded from both arms' comparison.
+- **Arm S, split:** each contract cut at paragraph breaks into parts of up to 8,000 characters. One call per part,
+  same 33 questions. Contract score per flag = the highest part's probability (code, no model).
+- **Cost by formula after the probe:** (total characters ÷ measured characters per token) × $0.042 per million,
+  plus question overhead per call, for each arm. Total contract text is 26,807,133 characters. **Cap:** key balance,
+  $3.47. If the formula exceeds the balance, stop and report before running.
+- **If 33 questions don't fit in one call:** use the largest number that fits, redo the formula, and continue only if
+  it is within the balance.
+- **Judged by:** per-flag ROC AUC for W, S and the free classifier, shown as a pre-set graph (33 flags, three
+  markers each), plus cost and seconds per contract. Owner judges; "beaten outright" means higher AUC on most
+  flags at no more cost.
