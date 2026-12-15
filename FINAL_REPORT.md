@@ -110,3 +110,46 @@ that can test any future selection method for free.
 - Errors and fixes: `ERROR_LOG.md`.
 - Progress and checklist: `PROGRESS.md`.
 - Code: https://github.com/deesatzed/DSM_Bench (public). The last four local commits are not pushed yet.
+
+## Redirect after the stop (2026-12-14 to 12-15): cheap decision models on real public tasks
+
+**Plain version for the partner.** After the recommender was stopped, we tested a simpler idea on real, public,
+human-labelled data. A very cheap "decision model" answers short multiple-choice or yes/no questions about a piece
+of text. On two real tasks it clearly beat the free, standard method, for a small fraction of a cent per item:
+- sorting customer requests, including spotting requests that fit no category;
+- spotting contract clauses that lawyers flag for review.
+Splitting the work into steps (a decision tree) or into pieces did not make it more accurate, and it cost more.
+So the value is in the cheap model reading text against clear definitions, not in the tree structure.
+
+**What was tested** (all with liquid/d1.3-ultra, owner's pick; data licenses checked at source; DATASETS.md)
+
+| Task | Data | Free classifier (this machine) | Decision model | Cost per item (measured) |
+|---|---|---|---|---|
+| Route requests to 150 types, or "none of these" | CLINC150, 550 test requests | 90.4% right; 16% of "none" caught | one call: 96.7% right; 82% caught. Tree (2–3 calls): 96.4%; 76% | $0.000028 (one call) |
+| Flag 33 kinds of contract clause | CUAD, 501 contracts, attorney labels | median score 0.870 | median score 0.973; better on 33 of 33 flags | $0.00053 per contract |
+
+The score is ROC AUC: how well a method ranks flagged contracts above unflagged ones. 0.5 is guessing; 1 is perfect.
+
+**What did not help**
+- **The tree on routing:** 510 of 550 right, against 517 for one flat call (p = 0.265). It was slower
+  (0.29 s against 0.16 s per request) and dearer.
+- **Splitting contracts into parts:** the same accuracy (p = 0.296) at twice the cost. It is only needed for the
+  9 contracts longer than the model's input limit.
+- **A tree learned from perfect answers on our own venue task:** 94.6% of cases right, while exact code gets 100%
+  (`scripts/oracle_tree.py`).
+
+**Caveats (not tested)**
+- Both datasets have been public for years, so the model may have seen them in training. A check on fresh or
+  private data is the next thing to do before relying on these numbers.
+- Only one decision model was tried. There were only 100 "none of these" requests, so that figure is loose:
+  76% has a 95% range of 67–83%.
+- These are ranking scores and accuracies on public benchmarks, not results on the owner's own documents.
+  Sensitive documents would need approval before being sent to a hosted model.
+
+**Spend for the redirect** (measured per call): CLINC tree $0.019, flat call $0.016, CUAD $0.855; about $0.89 in
+all. The key balance fell from $3.504 to $2.634. Project total is now about $51.53 (earlier $50.64 plus $0.89).
+Details: DECISIONS.md D27–D29; graphs in `runs/clinc_tree/2026-12-15T065111/graph.png` and
+`runs/cuad/2026-12-15T093253_W/graph.png`.
+
+**Possible uses, if the contamination check holds up:** triage of incoming requests, with "none of these" sent to
+a person; first-pass flagging of documents for expert review; both at well under a tenth of a cent per item.

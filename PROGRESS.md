@@ -17,7 +17,7 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
       faster. On CLINC the tree adds nothing; the decision model is what helped.
       D29 RUN ($0.855): CUAD 33 flags, decision model median AUC 0.973 (whole) / 0.974 (split) vs free 0.870;
       beats free on 33/33 flags; split = whole (p=0.296), split costs 2x but handles over-long contracts.
-      Open: contamination check; owner decision on next step.
+      Written up for the partner in FINAL_REPORT.md (2026-12-15). Open: contamination check.
 - [x] Salvage Phase 0: tag salvage-baseline.
 - [x] Salvage Phase 1 (D25): funnel NOT FEASIBLE as designed on public HELM data (70 models); see FUNNEL_REPLAY.md.
 - [x] D26 last attempt (v3, HELM lite, 95 models): NOT FEASIBLE. Project stopped 2026-12-14 by prior agreement.
