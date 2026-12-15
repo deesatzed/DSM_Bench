@@ -153,3 +153,59 @@ Details: DECISIONS.md D27–D29; graphs in `runs/clinc_tree/2026-12-15T065111/gr
 
 **Possible uses, if the contamination check holds up:** triage of incoming requests, with "none of these" sent to
 a person; first-pass flagging of documents for expert review; both at well under a tenth of a cent per item.
+
+## Contamination checks (D30, 2026-12-15, $0.121 measured)
+
+| Check | Result | Reading |
+|---|---|---|
+| CUAD: model shown only the contract title | median AUC 0.707, against 0.692 for a free classifier on titles (p = 0.163), and 0.973 with full text | No sign the model knows the labels without reading |
+| CLINC: same 550 requests, reworded by fixed code | 521 right, against 517 on the exact text (p = 0.344) | No sign of memorised exact wording (mild rewording, weak test) |
+| Banking77: a second routing set, never used before | 91.8% right, against 89.4% for the free classifier; 3,078 queries; p < 0.0001 | The model wins again, by a smaller margin |
+
+## Independent review of the redirect (D27–D30): holes, and what each one means
+
+Written as a skeptical outside reviewer. Severity: **Critical** would change the conclusion; **Major** limits it;
+**Minor** is worth noting.
+
+| # | Hole | Severity | Status |
+|---|---|---|---|
+| 1 | **The baseline is weak.** The "free classifier" is TF-IDF + logistic regression, a basic method. Stronger free methods (sentence embeddings, small fine-tuned models) exist and were not run, so "beats the free method" means beating a basic one. | Major | Open. Cheap to close: free, on this machine. |
+| 2 | **No cheap chat model was compared.** A general chat model at a similar price might do as well as the decision model. "Use decision models" is not shown against that alternative. | Major | Open (small paid run). |
+| 3 | **One decision model.** Every result is liquid/d1.3-ultra. Others may be better or worse. | Major | Open. |
+| 4 | **The tree idea was tested only in simple shapes:** a 2-level label tree, cutting text into parts, and a tree learned from perfect answers. The owner's fuller design was never tested: forks that read different evidence, with critical-thinking templates per node. "Trees add nothing" holds only for these shapes. | Major | Stated as a limit. |
+| 5 | **Contamination is only checked indirectly.** The title-only and rewording checks found nothing, but neither can rule memory out. All three datasets are public. | Major | Partly mitigated. Only fresh data would settle it. |
+| 6 | **For contracts, AUC (a ranking score) is not a working setting.** How many clauses would be missed, and how many false alarms raised, at a usable cut-off was not measured. | Minor | Open (free, from saved answers). |
+| 7 | **Sample sizes.** Only 100 "none of these" requests (the 76% catch rate has a 95% range of 67–83%); CLINC used 550 of 5,500 test requests. | Minor | Stated with intervals. |
+| 8 | **Rate limits.** At 8 calls side by side, 12% of the split arm's calls were turned away at first. All succeeded on retry, but throughput is limited. | Minor | Recorded. |
+| 9 | **Cost bookkeeping.** Per-call measured costs and the key-balance drop differ slightly (the balance updates with a lag). | Minor | Both reported. |
+| 10 | **Fairness to the free classifier.** It was trained on each dataset's training split. The decision model was not trained at all, and only saw label names and definitions. This favours the free classifier, so it is not a hole in the model's favour. | — | Noted. |
+
+**What the review does not find:** prompts were mechanical, built from label names and CUAD's own definitions.
+Each plan was written down before any spend. Labels were checked: CUAD's two label formats agree on 16,564 of
+16,566. Every paid result is paired against its comparison on the same items.
+
+## Conclusions (2026-12-15)
+
+**Established on real public data, measured:**
+1. A cheap decision model, used zero-shot with label names or attorney definitions as the options, beat a basic
+   trained text classifier on all three tasks:
+   - routing CLINC150: 96.7% against 90.4%, with 82% of "none of these" caught against 16%;
+   - routing Banking77: 91.8% against 89.4%;
+   - flagging all 33 CUAD clause types: median AUC 0.973 against 0.870.
+2. It is very cheap and fast: about $0.00003 per request and $0.0005 per contract, with a median 0.16 s per request.
+3. Splitting the work into a tree or into parts did not add accuracy on these tasks, and cost more. One question
+   with all the options was best.
+4. The contamination checks found no sign of memory, though they cannot rule it out.
+
+**Not established:** advantage over stronger free methods or over cheap chat models (holes 1–2); other decision
+models (3); the fuller tree design (4); performance on the owner's own documents.
+
+**Recommendation.** The useful finding is narrow and practical: for sorting text into known categories, or
+flagging known clause types, a decision model is a strong, very cheap first pass. If this is taken further:
+- the next steps are the free stronger-baseline check (hole 1) and a small cheap-chat-model comparison (hole 2),
+  before any claim that decision models are the best choice;
+- then a pilot on the owner's own non-sensitive documents.
+The original recommender (PairBench) remains stopped. No further spending is planned without a new written plan.
+
+**Spend for the redirect, measured per call:** D27 $0.019, D28 $0.016, D29 $0.855, D30 $0.121, about $1.01 in all.
+The key went from $3.504 to $2.497. The project total is about $51.65 ($50.64 + $1.01).

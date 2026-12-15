@@ -413,3 +413,30 @@ The free classifier's six hardest flags (AUC 0.70–0.78) are 0.90–0.98 for bo
 twentieth to a tenth of a cent per contract. Splitting the task into parts added no accuracy; it is only needed when
 a document exceeds the model's input limit.
 **Caveat:** CUAD has been public since 2021, so training-data contamination is possible and untested.
+
+## D30. Contamination checks (owner: "proceed", 2026-12-15; written before any spend)
+
+**Question:** were D28/D29's gains partly memory of public test data rather than reading?
+Model liquid/d1.3-ultra. Cap: key balance $2.634. Formula from measured per-call costs: about $0.11 in all.
+1. **CUAD title only (510 calls):** the same 33 questions, but the model sees only the contract's title, not its
+   text. Compared with a free classifier trained on titles only (5-fold), which measures what titles legitimately
+   reveal. If the model on titles alone scores far above the title-only free classifier, or near its full-text
+   score, that points to memory.
+2. **CLINC exact vs reworded (550 calls):** the same 550 requests, changed by fixed code only (lower-case; strip
+   the final ? or .; prefix "quick question: "). Labelled here as perturbed real text. Flat 151-option call as in
+   D28, paired against D28's answers (exact McNemar). Memorised exact strings would drop clearly.
+3. **Banking77 (3,080 calls):** a second routing dataset not yet used with the model. A flat 77-option call against
+   the free classifier's 89.4%. Also public (2020), so this checks consistency, not freshness.
+Judged by the owner from the numbers. No fixed pass mark.
+
+**Outcome (2026-12-15, runs/contam/report.txt):** measured spend $0.121; key remaining $2.497.
+1. **CUAD, title only** (502 of 510 answered): the model's median AUC was 0.707; the title-only free classifier's
+   was 0.692 (model higher on 21 of 33 flags, p = 0.163). Both are far below the model's 0.973 on full text. No
+   sign that the model knows CUAD's labels without reading.
+2. **CLINC, exact vs reworded** (550): 517 against 521 right (3 right only on the exact text, 7 only on the
+   reworded; p = 0.344). No drop, so no sign of memorised exact strings (a mild rewording; a weak test).
+3. **Banking77** (3,078 of 3,080 answered): the model was right 91.8%, the free classifier 89.4%, on the same
+   queries. The model alone was right on 206, the free classifier alone on 130 (McNemar p < 0.0001); both were
+   wrong on 121. The model's margin is real but smaller than on CLINC (+2.4 points against +6.3).
+Also checked, for free: CUAD's question-format labels agree with its yes/no answer sheet on 16,564 of 16,566
+(contract, flag) pairs.

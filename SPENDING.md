@@ -74,3 +74,4 @@ in flight when the first key ran out.
 - 2026-12-15: D27 CLINC tree: probe 0.000029, run 0.018993 (cap = balance 3.504). Key remaining 3.488.
 - 2026-12-15: D28 flat call: probe + run 0.015511 (cap = balance 3.488). Key remaining 3.47.
 - 2026-12-15: D29 CUAD: probe 0.000382; arm W 0.2673 (554 calls incl. retries); arm S 0.5875 (4421 calls incl. retries). Key remaining 2.634.
+- 2026-12-15: D30 contamination checks: CUAD titles 0.0440, CLINC reworded 0.0156, Banking77 0.0611 (total 0.1207). Key remaining 2.497.

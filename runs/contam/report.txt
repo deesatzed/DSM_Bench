@@ -1,0 +1,44 @@
+CUAD title only: 502 of 510 answered; measured cost $0.0440
+flag                                 free(title) model(title)  model(full text, D29)
+Most Favored Nation                        0.557        0.699                  0.968
+Competitive Restriction Exception          0.643        0.610                  0.904
+Non-Compete                                0.660        0.707                  0.964
+Exclusivity                                0.692        0.719                  0.971
+No-Solicit Of Customers                    0.687        0.748                  0.981
+No-Solicit Of Employees                    0.724        0.725                  0.998
+Non-Disparagement                          0.714        0.728                  0.968
+Termination For Convenience                0.688        0.628                  0.973
+Rofr/Rofo/Rofn                             0.606        0.702                  0.964
+Change Of Control                          0.667        0.554                  0.957
+Anti-Assignment                            0.679        0.635                  0.980
+Revenue/Profit Sharing                     0.711        0.756                  0.966
+Price Restrictions                         0.620        0.653                  0.901
+Minimum Commitment                         0.670        0.642                  0.951
+Volume Restriction                         0.694        0.621                  0.897
+Ip Ownership Assignment                    0.717        0.753                  0.980
+Joint Ip Ownership                         0.788        0.779                  0.987
+License Grant                              0.783        0.812                  0.994
+Non-Transferable License                   0.687        0.740                  0.967
+Affiliate License-Licensor                 0.698        0.844                  0.972
+Affiliate License-Licensee                 0.730        0.758                  0.979
+Unlimited/All-You-Can-Eat-License          0.607        0.691                  0.986
+Irrevocable Or Perpetual License           0.792        0.798                  0.991
+Source Code Escrow                         0.896        0.919                  1.000
+Post-Termination Services                  0.659        0.638                  0.895
+Audit Rights                               0.720        0.725                  0.991
+Uncapped Liability                         0.716        0.630                  0.979
+Cap On Liability                           0.727        0.624                  0.986
+Liquidated Damages                         0.648        0.592                  0.977
+Warranty Duration                          0.807        0.846                  0.974
+Insurance                                  0.641        0.723                  0.996
+Covenant Not To Sue                        0.708        0.693                  0.958
+Third Party Beneficiary                    0.578        0.592                  0.953
+median AUC: free on titles 0.692; model on titles 0.707; model on full text 0.973
+model(title) higher than free(title) on 21 of 33 flags (sign test p=0.163)
+
+CLINC exact vs reworded (same 550 requests; measured cost $0.0156)
+  exact:    517 right (94.0%); in-scope 96.7%; none-of-these caught 82.0%
+  reworded: 521 right (94.7%); in-scope 97.8%; none-of-these caught 81.0%
+  right only exact 3, right only reworded 7; exact McNemar p=0.344
+
+Banking77 flat 77-option call: 3078 of 3080 answered; 2827 right (91.8%); free classifier 89.4% (runs/free_baselines.txt); measured cost $0.0611; median seconds 0.16
