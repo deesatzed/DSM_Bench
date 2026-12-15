@@ -226,3 +226,10 @@ query. Full table and caveats in DECISIONS.md D27; graph in `runs/clinc_tree/202
 tree (517 vs 510 of 550 right; p = 0.265), cheaper ($0.0000282 vs $0.0000345 per query) and faster (0.16 vs 0.29 s).
 On this task the tree adds nothing; the decision model's own choice is what beat the free classifier. A tree would
 need a task where one question cannot hold every option, or where forks must read different evidence.
+
+**CUAD (D29, $0.855 measured):** on 501 contracts and 33 attorney flags, one decision call per contract (median
+AUC 0.973) and split-and-combine (0.974) both beat the free classifier (0.870) on all 33 flags. Splitting added no
+accuracy (p = 0.296) and doubled cost; it is needed only for documents over the model's input limit.
+**Where this leaves the tree idea (owner to judge):** across both real tasks, the measured value came from the
+decision model reading text against clear definitions, not from tree structure. Trees or splits were neutral in
+accuracy and cost more.

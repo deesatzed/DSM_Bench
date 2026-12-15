@@ -370,7 +370,7 @@ Neither curve is above and right of the other everywhere: at the highest catch r
 caught (at 84–91% in-scope), which flat does not. **Conclusion:** on CLINC150 the tree structure adds no measured
 accuracy, and costs more and takes longer than one flat call. What helped was the decision model itself, not the tree.
 
-## D29. CUAD: whole contract vs split-and-combine (owner chose a CUAD test 2026-12-15; plan written before any spend; NOT YET APPROVED)
+## D29. CUAD: whole contract vs split-and-combine (owner approved 2026-12-15; plan written before any spend)
 
 **Question:** on long, attorney-labelled contracts, does splitting each contract into parts beat reading it whole in
 one decision call, and do either beat the free classifier's per-flag scores (DATASETS.md)? This is the owner's
@@ -393,3 +393,23 @@ one decision call, and do either beat the free classifier's per-flag scores (DAT
 - **Judged by:** per-flag ROC AUC for W, S and the free classifier, shown as a pre-set graph (33 flags, three
   markers each), plus cost and seconds per contract. Owner judges; "beaten outright" means higher AUC on most
   flags at no more cost.
+
+**Outcome (2026-12-15, runs/cuad/2026-12-15T093253_W/report.txt and graph.png; S calls in runs/cuad/2026-12-15T093345_S):**
+probe: 33 questions fit in one call; limit 65,536 tokens or 250,000 bytes (9 contracts too long for arm W).
+Rate limits (HTTP 429) hit 44 W calls and 496 S part calls, plus 1 timeout; all were retried once, slowly, and
+all succeeded. Measured spend: W $0.267, S $0.588 (key balance 3.47 → 2.634).
+Compared on the 501 contracts arm W could read:
+
+| Method | Median AUC over 33 flags | Flags beating the free classifier | Cost per contract | Median seconds per contract |
+|---|---|---|---|---|
+| free classifier (5-fold) | 0.870 | — | $0 | — |
+| W, whole contract, 1 call | 0.973 | 33 of 33 | $0.000534 | 0.46 |
+| S, split into ≤8,000-char parts | 0.974 | 33 of 33 | $0.001063 | 0.32 (parts side by side) |
+
+S higher than W on 20 of 33 flags (sign test p = 0.296): no measured accuracy difference. S costs about twice as
+much (the 33 questions are re-sent with each part), but handles contracts of any length; W cannot read the 9 longest.
+The free classifier's six hardest flags (AUC 0.70–0.78) are 0.90–0.98 for both arms.
+**Conclusion:** the decision model reads attorney-defined flags far better than the free classifier, for about a
+twentieth to a tenth of a cent per contract. Splitting the task into parts added no accuracy; it is only needed when
+a document exceeds the model's input limit.
+**Caveat:** CUAD has been public since 2021, so training-data contamination is possible and untested.

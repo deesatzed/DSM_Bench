@@ -1,0 +1,44 @@
+contracts 510; W answered 501 (failed 9: ['422']); S answered in full 510 (failed part calls 0); compared on 501 contracts both arms answered
+providers: W ['Liquid', 'None'], S ['Liquid']
+measured spend incl. retries: W $0.2673 (554 calls), S $0.5875 (4421 calls)
+per contract (compared set): W $0.000534, median 0.46 s; S $0.001063, median 0.32 s with parts side by side (1.37 s one after another)
+
+flag                                 flagged   free      W      S
+Most Favored Nation                       28  0.736  0.968  0.968
+Competitive Restriction Exception         72  0.813  0.904  0.907
+Non-Compete                              113  0.842  0.964  0.963
+Exclusivity                              174  0.839  0.971  0.972
+No-Solicit Of Customers                   32  0.771  0.981  0.974
+No-Solicit Of Employees                   55  0.902  0.998  0.996
+Non-Disparagement                         37  0.879  0.968  0.969
+Termination For Convenience              177  0.758  0.973  0.979
+Rofr/Rofo/Rofn                            78  0.839  0.964  0.964
+Change Of Control                        114  0.840  0.957  0.959
+Anti-Assignment                          365  0.911  0.980  0.981
+Revenue/Profit Sharing                   159  0.870  0.966  0.967
+Price Restrictions                        15  0.701  0.901  0.907
+Minimum Commitment                       161  0.870  0.951  0.958
+Volume Restriction                        81  0.858  0.897  0.902
+Ip Ownership Assignment                  117  0.875  0.980  0.981
+Joint Ip Ownership                        42  0.907  0.987  0.985
+License Grant                            248  0.957  0.994  0.994
+Non-Transferable License                 134  0.914  0.967  0.974
+Affiliate License-Licensor                20  0.924  0.972  0.973
+Affiliate License-Licensee                55  0.877  0.979  0.976
+Unlimited/All-You-Can-Eat-License         17  0.836  0.986  0.984
+Irrevocable Or Perpetual License          65  0.934  0.991  0.989
+Source Code Escrow                        13  0.978  1.000  1.000
+Post-Termination Services                173  0.828  0.895  0.900
+Audit Rights                             205  0.918  0.991  0.992
+Uncapped Liability                       109  0.919  0.979  0.977
+Cap On Liability                         266  0.914  0.986  0.986
+Liquidated Damages                        57  0.756  0.977  0.976
+Warranty Duration                         73  0.952  0.974  0.975
+Insurance                                160  0.910  0.996  0.998
+Covenant Not To Sue                       97  0.867  0.958  0.966
+Third Party Beneficiary                   29  0.779  0.953  0.951
+
+median AUC: free 0.870, W 0.973, S 0.974
+W higher than free on 33 of 33 flags (sign test p=0.000)
+S higher than free on 33 of 33 flags (sign test p=0.000)
+S higher than W on 20 of 33 flags (sign test p=0.296)
