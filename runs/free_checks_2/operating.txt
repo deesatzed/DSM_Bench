@@ -1,0 +1,39 @@
+CUAD, 501 contracts, 33 flags. 'missed' = flagged by attorneys but not by the method; 'false alarms' = raised by the method on contracts attorneys did not flag.
+flag                                 flagged | model@0.5 missed/false | model@95%catch false | free@95%catch false
+Most Favored Nation                       28 |     7 / 12             |    78               |   307
+Competitive Restriction Exception         72 |    26 / 23             |   165               |   259
+Non-Compete                              113 |    15 / 45             |    53               |   220
+Exclusivity                              174 |     6 / 46             |    36               |   171
+No-Solicit Of Customers                   32 |     2 / 27             |    60               |   308
+No-Solicit Of Employees                   55 |     0 / 7              |     4               |   172
+Non-Disparagement                         37 |     8 / 29             |    60               |   260
+Termination For Convenience              177 |    14 / 25             |    68               |   232
+Rofr/Rofo/Rofn                            78 |    17 / 6              |   114               |   241
+Change Of Control                        114 |    30 / 17             |    67               |   205
+Anti-Assignment                          365 |    12 / 7              |     4               |    47
+Revenue/Profit Sharing                   159 |    23 / 17             |    57               |   195
+Price Restrictions                        15 |     5 / 47             |   199               |   336
+Minimum Commitment                       161 |    46 / 13             |    82               |   148
+Volume Restriction                        81 |    54 / 17             |   123               |   230
+Ip Ownership Assignment                  117 |    19 / 12             |    27               |   209
+Joint Ip Ownership                        42 |     7 / 3              |    15               |   174
+License Grant                            248 |    10 / 13             |     5               |    58
+Non-Transferable License                 134 |    11 / 35             |    61               |   114
+Affiliate License-Licensor                20 |     6 / 6              |    68               |   139
+Affiliate License-Licensee                55 |     7 / 12             |    28               |   228
+Unlimited/All-You-Can-Eat-License         17 |     9 / 2              |    49               |   270
+Irrevocable Or Perpetual License          65 |     4 / 6              |    13               |   152
+Source Code Escrow                        13 |     2 / 1              |     1               |    55
+Post-Termination Services                173 |    84 / 18             |   141               |   204
+Audit Rights                             205 |     9 / 13             |    12               |    99
+Uncapped Liability                       109 |     6 / 23             |    24               |   118
+Cap On Liability                         266 |    15 / 9              |     9               |   100
+Liquidated Damages                        57 |    15 / 8              |    55               |   316
+Warranty Duration                         73 |    24 / 9              |    36               |   106
+Insurance                                160 |     7 / 7              |     7               |   122
+Covenant Not To Sue                       97 |    25 / 6              |   143               |   191
+Third Party Beneficiary                   29 |     7 / 18             |    65               |   371
+
+TOTAL over 33 flags: 3541 flagged (contract, flag) pairs, 12992 not flagged
+  decision model at 0.5: missed 532 (15.0%), false alarms 539 (4.1% of unflagged)
+  catching 95% of each flag: false alarms decision model 1929 (14.8%); free TF-IDF 6357 (48.9%)

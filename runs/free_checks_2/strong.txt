@@ -1,0 +1,51 @@
+embedding model sentence-transformers/all-mpnet-base-v2; classifier: logistic regression on the embeddings
+
+CLINC150 full test: in-scope 96.5%, out-of-scope caught 46.2%
+same 550 as D28: embeddings in-scope 95.6%, caught 42.0%; decision model in-scope 96.7%, caught 82.0%
+  all 550 right: model 517, embeddings 472; model-only 54, embeddings-only 9; McNemar p=0.0000
+  embeddings cut-off curve (send to none below cut-off): cut in-scope/caught
+    0.1  95.6% / 46.0%
+    0.2  95.6% / 65.0%
+    0.3  95.1% / 77.0%
+    0.4  94.4% / 86.0%
+    0.5  93.1% / 89.0%
+    0.6  91.8% / 96.0%
+    0.7  87.6% / 97.0%
+
+Banking77 (3078 answered by the model): embeddings 93.8%, decision model 91.8%; model-only 70, embeddings-only 130; McNemar p=0.0000
+
+CUAD (501 contracts the model read whole), 5-fold; AUC embeddings vs decision model (D29 W)
+  Most Favored Nation                  embeddings 0.690  model 0.968
+  Competitive Restriction Exception    embeddings 0.770  model 0.904
+  Non-Compete                          embeddings 0.804  model 0.964
+  Exclusivity                          embeddings 0.800  model 0.971
+  No-Solicit Of Customers              embeddings 0.761  model 0.981
+  No-Solicit Of Employees              embeddings 0.836  model 0.998
+  Non-Disparagement                    embeddings 0.765  model 0.968
+  Termination For Convenience          embeddings 0.673  model 0.973
+  Rofr/Rofo/Rofn                       embeddings 0.775  model 0.964
+  Change Of Control                    embeddings 0.804  model 0.957
+  Anti-Assignment                      embeddings 0.887  model 0.980
+  Revenue/Profit Sharing               embeddings 0.788  model 0.966
+  Price Restrictions                   embeddings 0.600  model 0.901
+  Minimum Commitment                   embeddings 0.798  model 0.951
+  Volume Restriction                   embeddings 0.801  model 0.897
+  Ip Ownership Assignment              embeddings 0.861  model 0.980
+  Joint Ip Ownership                   embeddings 0.870  model 0.987
+  License Grant                        embeddings 0.934  model 0.994
+  Non-Transferable License             embeddings 0.858  model 0.967
+  Affiliate License-Licensor           embeddings 0.912  model 0.972
+  Affiliate License-Licensee           embeddings 0.850  model 0.979
+  Unlimited/All-You-Can-Eat-License    embeddings 0.703  model 0.986
+  Irrevocable Or Perpetual License     embeddings 0.878  model 0.991
+  Source Code Escrow                   embeddings 0.945  model 1.000
+  Post-Termination Services            embeddings 0.787  model 0.895
+  Audit Rights                         embeddings 0.849  model 0.991
+  Uncapped Liability                   embeddings 0.859  model 0.979
+  Cap On Liability                     embeddings 0.877  model 0.986
+  Liquidated Damages                   embeddings 0.720  model 0.977
+  Warranty Duration                    embeddings 0.937  model 0.974
+  Insurance                            embeddings 0.860  model 0.996
+  Covenant Not To Sue                  embeddings 0.812  model 0.958
+  Third Party Beneficiary              embeddings 0.738  model 0.953
+median AUC: embeddings 0.804, decision model 0.973; model higher on 33 of 33 flags (sign test p=0.0000)

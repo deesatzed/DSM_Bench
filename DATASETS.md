@@ -53,3 +53,24 @@ No-Solicit Of Customers 0.785, Third Party Beneficiary 0.792. Rare flags have lo
    might add value. The free classifier sets the bar: in-scope 91.0% at 15.2% caught, or any point on the cut-off table.
 3. On CUAD, the free classifier is weakest on rare, subtle flags. Those are the decision-model test, and the
    bar is the per-flag AUC above.
+
+## Free checks 2 (2026-12-15, no model calls): `scripts/free_checks_2.py`, outputs in `runs/free_checks_2/`
+
+**Stronger free baseline:** sentence embeddings (sentence-transformers/all-mpnet-base-v2; Apache-2.0 per its model
+card; run on this Mac) plus logistic regression, compared with the decision model on the same items.
+
+| Task | TF-IDF (basic) | Embeddings (stronger) | Decision model | Paired test, model vs embeddings |
+|---|---|---|---|---|
+| CLINC, same 550: in-scope / "none" caught | 90.4% / 16% | 95.6% / 42% | 96.7% / 82% | model right on 517 vs 472; p < 0.0001 |
+| Banking77, 3,078 | 89.4% | **93.8%** | 91.8% | **embeddings better**: 130 vs 70 right only for one side; p < 0.0001 |
+| CUAD, 501 contracts, median AUC | 0.870 | 0.804 | 0.973 | model higher on 33 of 33 flags |
+
+On CLINC, the embedding classifier's cut-off curve comes close to the model's: 93.1% in-scope with 89% caught,
+against the model's 95.3% with 89%. At 96% caught it is ahead (91.8% in-scope; the model reaches 91.1% only at 94% caught).
+The CUAD embedding baseline is crude (each contract is the mean and maximum of its 1,500-character pieces), so a
+better long-document method could do better.
+
+**CUAD at practical settings** (501 contracts × 33 flags: 3,541 flagged pairs, 12,992 not flagged):
+- decision model at its natural cut-off 0.5: missed 532 flagged pairs (15.0%); false alarms on 539 (4.1% of unflagged);
+- set to catch 95% of each flag: false alarms on 14.8% of unflagged pairs for the decision model, against
+  48.9% for the free TF-IDF classifier.

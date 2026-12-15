@@ -209,3 +209,21 @@ The original recommender (PairBench) remains stopped. No further spending is pla
 
 **Spend for the redirect, measured per call:** D27 $0.019, D28 $0.016, D29 $0.855, D30 $0.121, about $1.01 in all.
 The key went from $3.504 to $2.497. The project total is about $51.65 ($50.64 + $1.01).
+
+## Update after the review's free checks (2026-12-15, no spending)
+
+Hole 1 (weak baseline) was tested with a stronger free method: sentence embeddings + logistic regression
+(DATASETS.md, "Free checks 2"). It **changes the conclusion for short-text routing:**
+- **Banking77:** the free embedding classifier beat the decision model: 93.8% against 91.8% (p < 0.0001).
+- **CLINC150:** the decision model is still better overall (517 against 472 of 550 right, p < 0.0001), mostly
+  because it catches "none of these" requests (82% against 42%). With a cut-off, the free method comes close.
+- **CUAD contracts:** the decision model stays far ahead (median AUC 0.973 against 0.804 for embeddings and
+  0.870 for TF-IDF). In practice, to catch 95% of flagged clauses, the decision model raises false alarms on
+  14.8% of unflagged clauses, against 48.9% for the free classifier. At its natural setting it misses 15.0% of
+  flagged clauses, with 4.1% false alarms.
+
+**Revised conclusion.** The decision model's clear, measured advantage is in **reading long documents against
+written definitions** (contract flags) and in **recognising requests that fit no category**. For routing short
+messages into known categories with plenty of labelled examples, a free embedding classifier trained on those
+examples does as well or better, at no per-call cost. Holes 2–4 (cheap chat model, other decision models, the fuller
+tree design) remain open.

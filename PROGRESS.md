@@ -19,7 +19,8 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
       beats free on 33/33 flags; split = whole (p=0.296), split costs 2x but handles over-long contracts.
       Written up for the partner in FINAL_REPORT.md (2026-12-15). D30 contamination checks ($0.121): no sign of
       memory; Banking77 91.8% vs 89.4%. Independent review + conclusions in FINAL_REPORT.md. Open (not approved):
-      stronger free baseline, cheap chat-model comparison, other decision models, pilot on owner's own data.
+      cheap chat-model comparison, other decision models, pilot on owner's own data. Free checks 2 done: embeddings
+      beat the model on Banking77 (93.8 vs 91.8%); model still far ahead on CUAD (0.973 vs 0.804) and on 'none of these'.
 - [x] Salvage Phase 0: tag salvage-baseline.
 - [x] Salvage Phase 1 (D25): funnel NOT FEASIBLE as designed on public HELM data (70 models); see FUNNEL_REPLAY.md.
 - [x] D26 last attempt (v3, HELM lite, 95 models): NOT FEASIBLE. Project stopped 2026-12-14 by prior agreement.
