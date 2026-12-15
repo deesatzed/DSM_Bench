@@ -217,3 +217,7 @@ free classifier (DATASETS.md), at a measured cost and latency?
    classifier's cut-off curve drawn on it. "Beaten outright" means the tree's point is above and right of the
    free curve. Otherwise the owner judges the trade-off from the graph, alongside cost and seconds per query.
 8. **Data sent out:** CLINC queries only (public, CC BY 3.0, crowd-written, no personal data).
+
+**Stage 1 result (D27, run 2026-12-15, $0.019 measured):** the tree beat the free classifier outright on the pre-set
+graph. Top-2 walk: in-scope 96.4% vs 90.4%; out-of-scope caught 76% vs 16%; $0.0000345 and 0.29 s median per
+query. Full table and caveats in DECISIONS.md D27; graph in `runs/clinc_tree/2026-12-15T065111/graph.png`.

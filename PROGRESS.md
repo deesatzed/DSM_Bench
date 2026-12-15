@@ -10,7 +10,9 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
       Real public tasks found and profiled (DATASETS.md): CUAD (flagging), CLINC150 and Banking77 (routing);
       CFPB unusable (narratives removed Sept 2026). Free baselines done (scripts/free_baselines.py):
       CLINC tree 91.4-91.7% vs flat 91.0% in-scope; out-of-scope is the weak spot. Paid stage 1 plan drafted
-      in DESIGN_TREES.md, NOT approved. Open: Decisions API max options per choice question (unverified).
+      in DESIGN_TREES.md. D27 RUN 2026-12-15 ($0.019): tree beat the free classifier outright (in-scope 96.4% vs
+      90.4%; out-of-scope caught 76% vs 16%). Open: flat single decision call (151 options), generator-alone
+      baseline, contamination check, CUAD.
 - [x] Salvage Phase 0: tag salvage-baseline.
 - [x] Salvage Phase 1 (D25): funnel NOT FEASIBLE as designed on public HELM data (70 models); see FUNNEL_REPLAY.md.
 - [x] D26 last attempt (v3, HELM lite, 95 models): NOT FEASIBLE. Project stopped 2026-12-14 by prior agreement.

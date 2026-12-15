@@ -311,3 +311,33 @@ wrong (0.0-0.3%) but undecided 7-61%. Project stops.
 ## Open (need the owner's input)
 
 - None at the moment.
+
+## D27. Tree Stage 1 on CLINC150 (owner approved 2026-12-15; written before the run)
+
+The owner reopened paid work for this one test (the project stays stopped otherwise).
+- **Plan:** DESIGN_TREES.md "Stage 1 paid plan on CLINC150", as written, except for the cap.
+- **Model:** liquid/d1.3-ultra (owner pick, from the live catalog on 2026-12-15).
+- **Cap:** the key's remaining balance, measured just before the run: $3.504. The owner asked for the balance
+  rather than $0.50. Cost by formula is still 1,652 × $0.000108 = $0.18.
+- **If the probe shows a choice question can't take 11 or 16 options:** split the fork and continue (owner).
+- **Sample:** 550 CLINC test queries, seed 0, 3 per in-scope intent + 100 out-of-scope, drawn before any call.
+- **Prompts:** fixed and mechanical, built from the label names only. No tuning on test queries.
+- **Judged by:** the pre-set graph (in-scope accuracy against out-of-scope caught), with the free classifier's
+  curve drawn on the same 550 queries. Reported with cost and seconds per query. No pass mark.
+
+**Outcome (2026-12-15, runs/clinc_tree/2026-12-15T065111/report.txt and graph.png):** probe: 11- and 16-option
+choice questions both accepted, so no split was needed. 1,650 calls, 0 failed. Measured spend $0.0190.
+On the same 550 queries:
+
+| Method | In-scope accuracy (95% Wilson) | Out-of-scope caught (95% Wilson) | Cost per query | Median seconds per query |
+|---|---|---|---|---|
+| free classifier | 90.4% (87.4–92.8) | 16.0% (10.1–24.4) | $0 | — |
+| tree, top branch, 2 calls | 96.2% (94.0–97.6) | 69.0% (59.4–77.2) | $0.0000296 | 0.28 |
+| tree, top 2, 3 calls | 96.4% (94.3–97.8) | 76.0% (66.8–83.3) | $0.0000345 | 0.29 |
+
+Fork 1 (domain) right 98.9% of the time. **"Beaten outright" on the pre-set graph:** every point on the tree's
+cut-off curve is above and right of the free classifier's curve (e.g. at cut-off 0.6, tree 93.8% / 92% caught;
+free classifier 74.0% / 94%).
+**Not yet shown:** (1) tree against ONE flat decision call (151 options); this is the real tree-or-no-tree test.
+(2) Tree against a generator alone. (3) Possible training-data contamination: CLINC150 has been public since 2019.
+(4) Only 100 out-of-scope queries, hence the wide intervals.

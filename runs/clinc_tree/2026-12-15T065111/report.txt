@@ -1,0 +1,23 @@
+run 2026-12-15T065111: 550 queries (450 in-scope, 100 out-of-scope); 1650 calls, 0 failed or empty
+measured cost: total $0.018993; per query top branch $0.0000296, top 2 $0.0000345
+seconds per query (calls in sequence; fork-2 calls side by side for top 2): top branch median 0.28, top 2 median 0.29
+providers: ['Liquid']
+
+method                      in-scope acc  out-of-scope caught
+free classifier (cut 0)            90.4%               16.0%
+decision tree, top branch (2 calls)       96.2%               69.0%
+decision tree, top 2 (3 calls)       96.4%               76.0%
+
+fork 1 (domain) right, in-scope: 98.9%; 'none of these' chosen for out-of-scope: 69.0%
+
+cut-off curves (send to 'none' when the top probability is below the cut-off)
+cut   free: in-scope / caught    tree top 2: in-scope / caught
+0.0    90.4% /  16.0%           96.4% /  76.0%
+0.1    89.8% /  43.0%           96.4% /  76.0%
+0.2    87.1% /  67.0%           96.4% /  77.0%
+0.3    85.3% /  82.0%           96.4% /  80.0%
+0.4    81.6% /  91.0%           96.0% /  84.0%
+0.5    78.7% /  94.0%           94.9% /  87.0%
+0.6    74.0% /  94.0%           93.8% /  92.0%
+0.7    67.6% /  95.0%           90.9% /  97.0%
+0.8    61.1% /  97.0%           84.4% /  98.0%
