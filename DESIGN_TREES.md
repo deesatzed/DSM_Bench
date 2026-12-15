@@ -198,3 +198,22 @@ Always answering "does not work" scores 97.6% of venues and 50.0% of cases, so t
 2. Walk that tree offline with perfect fork answers taken from our answer files. The tree must reach the right
    end result for all 160 twin pairs, or the design is wrong.
 3. Only then, a small paid run with its pass rules written first, for the owner to approve.
+
+## Stage 1 paid plan on CLINC150: DRAFT, NOT APPROVED, nothing will run without the owner's written OK
+
+**Question:** can a decision-model tree route real requests (domain → intent, or "none of these") better than the
+free classifier (DATASETS.md), at a measured cost and latency?
+
+1. **Probe (2 calls):** one choice question with 11 options and one with 16, to learn whether the Decisions API
+   accepts that many. If not, fork 2 splits into two smaller forks and the plan is rewritten before going on.
+2. **Sample:** 550 CLINC test queries, fixed before the run with seed 0: 3 per in-scope intent (450) plus 100 out-of-scope.
+3. **Tree (hand-written, fixed prompts):** fork 1 picks one of 10 domains or "none of these". Fork 2 picks one of
+   that domain's 15 intents. Walks: top branch (2 calls per query); top 2 (adds fork 2 for the 2nd domain, 3 calls).
+4. **Model:** one decision model, picked by the owner from the live catalog (`?output_modalities=all`).
+5. **Recorded per call:** answer probabilities, seconds, cost, provider.
+6. **Cost by formula** (measured price per call from earlier runs, liquid $0.000108; arithmetic, not an estimate):
+   2 + 550 × 3 = 1,652 calls × $0.000108 = $0.18. **Hard cap $0.50**; the run stops if reached.
+7. **Judged by a pre-set graph, not a fixed cut-off:** in-scope accuracy against out-of-scope caught, with the free
+   classifier's cut-off curve drawn on it. "Beaten outright" means the tree's point is above and right of the
+   free curve. Otherwise the owner judges the trade-off from the graph, alongside cost and seconds per query.
+8. **Data sent out:** CLINC queries only (public, CC BY 3.0, crowd-written, no personal data).

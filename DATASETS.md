@@ -16,3 +16,40 @@ Files live in `data/public/` (git-ignored). No model calls made; nothing spent.
 - **CLINC150** has a real 2-level tree (domain → intent) and an out-of-scope class (the "escalate" analogue).
   Risk: short, crowd-written queries that strong models may already near-solve, which would leave little room to improve.
 - **Banking77** has many confusable intents, so there is room to improve, but no hierarchy: any tree over it would be ours.
+
+## Free baselines (done, no model calls): `scripts/free_baselines.py`, output `runs/free_baselines.txt`
+
+Classic text classifiers (TF-IDF + logistic regression) trained on this machine. They are the bar a paid
+decision-model tree must beat, and a free stand-in for "does splitting into forks cost accuracy?".
+
+**CLINC150** (test: 4,500 in-scope, 1,000 out-of-scope "none of these")
+
+| Method | Questions per query | In-scope accuracy | Out-of-scope caught | Overall |
+|---|---|---|---|---|
+| flat, one 151-way question | 1 | 91.0% | 15.2% | 77.2% |
+| tree, top branch (domain → intent) | 2 | 91.4% | 3.3% | 75.4% |
+| tree, top 2 domains | 3 | 91.7% | 5.5% | 76.0% |
+
+Fork 1 (domain) is right 96.5% of the time; fork 2 (intent, given the right domain) 94.8%.
+
+Catching "none of these" by sending low-confidence queries there trades in-scope accuracy for
+out-of-scope catches. No cut-off is chosen here:
+
+| Cut-off | 0.0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 |
+|---|---|---|---|---|---|---|---|
+| in-scope accuracy | 91.0% | 90.2% | 87.8% | 85.4% | 82.5% | 78.4% | 74.0% |
+| out-of-scope caught | 15.2% | 47.7% | 70.9% | 81.3% | 87.9% | 92.0% | 94.0% |
+
+**Banking77:** flat accuracy 89.4% (3,080 test queries).
+
+**CUAD** (5-fold cross-validation, 510 contracts, 33 flags): median ROC AUC 0.874. 6 of 33 flags are below 0.80:
+Most Favored Nation 0.731, Price Restrictions 0.701, Termination For Convenience 0.760, Liquidated Damages 0.757,
+No-Solicit Of Customers 0.785, Third Party Beneficiary 0.792. Rare flags have low average precision
+(Price Restrictions 0.051, with 15 of 510 flagged). Per-flag table in the output file.
+
+**What this says**
+1. Splitting routing into forks did not cost accuracy (91.0% flat vs 91.4–91.7% tree), so the tree shape is viable.
+2. The free classifier's weak spot is "none of these" (the escalation analogue). That is where a decision model
+   might add value. The free classifier sets the bar: in-scope 91.0% at 15.2% caught, or any point on the cut-off table.
+3. On CUAD, the free classifier is weakest on rare, subtle flags. Those are the decision-model test, and the
+   bar is the per-flag AUC above.

@@ -1,0 +1,56 @@
+CLINC150: train 15100 (oos 100), test 5500 (in-scope 4500, oos 1000); 10 domains x 15 intents
+
+[flat, 1 question] in-scope accuracy 91.0%  oos recall 15.2%  overall 77.2%
+[tree fork 1] domain accuracy (in-scope) 96.5%  oos recall 3.3%
+[tree fork 2] intent accuracy given the right domain 94.8%
+[tree, top 1 walk, 2 questions] in-scope accuracy 91.4%  oos recall 3.3%  overall 75.4%
+[tree, top 2 walk, 3 questions] in-scope accuracy 91.7%  oos recall 5.5%  overall 76.0%
+
+out-of-scope by cut-off on the flat model's top probability (send to 'none' below the cut-off):
+cut-off  in-scope acc  oos recall  overall
+    0.0         91.0%       15.2%    77.2%
+    0.1         90.2%       47.7%    82.4%
+    0.2         87.8%       70.9%    84.7%
+    0.3         85.4%       81.3%    84.6%
+    0.4         82.5%       87.9%    83.5%
+    0.5         78.4%       92.0%    80.9%
+    0.6         74.0%       94.0%    77.6%
+
+Banking77: train 10003, test 3080; flat accuracy 89.4%
+
+CUAD: 510 contracts, 33 yes/no flags; 5-fold cross-validation
+flag                                   flagged  ROC AUC     AP  (AP no-skill = share flagged)
+Most Favored Nation                         28    0.731  0.183  (0.055)
+Competitive Restriction Exception           76    0.816  0.457  (0.149)
+Non-Compete                                119    0.849  0.668  (0.233)
+Exclusivity                                180    0.843  0.760  (0.353)
+No-Solicit Of Customers                     34    0.785  0.333  (0.067)
+No-Solicit Of Employees                     59    0.902  0.607  (0.116)
+Non-Disparagement                           38    0.881  0.434  (0.075)
+Termination For Convenience                183    0.760  0.637  (0.359)
+Rofr/Rofo/Rofn                              85    0.847  0.568  (0.167)
+Change Of Control                          121    0.843  0.609  (0.237)
+Anti-Assignment                            374    0.912  0.960  (0.733)
+Revenue/Profit Sharing                     166    0.874  0.794  (0.325)
+Price Restrictions                          15    0.701  0.051  (0.029)
+Minimum Commitment                         165    0.864  0.697  (0.324)
+Volume Restriction                          82    0.854  0.580  (0.161)
+Ip Ownership Assignment                    124    0.878  0.719  (0.243)
+Joint Ip Ownership                          46    0.913  0.560  (0.090)
+License Grant                              255    0.957  0.961  (0.500)
+Non-Transferable License                   138    0.908  0.777  (0.271)
+Affiliate License-Licensor                  23    0.909  0.317  (0.045)
+Affiliate License-Licensee                  59    0.877  0.618  (0.116)
+Unlimited/All-You-Can-Eat-License           17    0.838  0.257  (0.033)
+Irrevocable Or Perpetual License            70    0.930  0.754  (0.137)
+Source Code Escrow                          13    0.978  0.602  (0.025)
+Post-Termination Services                  182    0.836  0.744  (0.357)
+Audit Rights                               214    0.921  0.892  (0.420)
+Uncapped Liability                         111    0.915  0.743  (0.218)
+Cap On Liability                           275    0.917  0.926  (0.539)
+Liquidated Damages                          61    0.757  0.368  (0.120)
+Warranty Duration                           75    0.951  0.778  (0.147)
+Insurance                                  166    0.908  0.819  (0.325)
+Covenant Not To Sue                        100    0.868  0.641  (0.196)
+Third Party Beneficiary                     32    0.792  0.281  (0.063)
+median ROC AUC 0.874; flags with AUC < 0.80: 6 of 33
