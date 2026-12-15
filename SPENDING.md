@@ -72,3 +72,4 @@ in flight when the first key ran out.
   rate-limited calls 0.016 + 0.014. Total reported 1.397. Key remaining 4.117 (expires 2026-12-16T16:15Z).
 - 2026-12-14: D24 Clef 2 smoke 0.006, trial 0.589 (cap 1.00). Key remaining 3.520.
 - 2026-12-15: D27 CLINC tree: probe 0.000029, run 0.018993 (cap = balance 3.504). Key remaining 3.488.
+- 2026-12-15: D28 flat call: probe + run 0.015511 (cap = balance 3.488). Key remaining 3.47.

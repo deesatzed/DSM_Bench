@@ -221,3 +221,8 @@ free classifier (DATASETS.md), at a measured cost and latency?
 **Stage 1 result (D27, run 2026-12-15, $0.019 measured):** the tree beat the free classifier outright on the pre-set
 graph. Top-2 walk: in-scope 96.4% vs 90.4%; out-of-scope caught 76% vs 16%; $0.0000345 and 0.29 s median per
 query. Full table and caveats in DECISIONS.md D27; graph in `runs/clinc_tree/2026-12-15T065111/graph.png`.
+
+**Tree vs one flat call (D28, $0.016 measured):** one decision call choosing from all 151 options did as well as the
+tree (517 vs 510 of 550 right; p = 0.265), cheaper ($0.0000282 vs $0.0000345 per query) and faster (0.16 vs 0.29 s).
+On this task the tree adds nothing; the decision model's own choice is what beat the free classifier. A tree would
+need a task where one question cannot hold every option, or where forks must read different evidence.

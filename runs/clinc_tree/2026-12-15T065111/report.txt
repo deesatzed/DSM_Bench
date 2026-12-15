@@ -21,3 +21,15 @@ cut   free: in-scope / caught    tree top 2: in-scope / caught
 0.6    74.0% /  94.0%           93.8% /  92.0%
 0.7    67.6% /  95.0%           90.9% /  97.0%
 0.8    61.1% /  97.0%           84.4% /  98.0%
+
+flat decision call (1 call, 151 options): 550 calls, 0 failed or empty; in-scope 96.7%, out-of-scope caught 82.0%; cost per query $0.0000282; median seconds 0.16
+cut   flat call: in-scope / caught
+0.0    96.7% /  82.0%
+0.1    96.7% /  82.0%
+0.2    96.7% /  82.0%
+0.3    96.7% /  82.0%
+0.4    96.4% /  84.0%
+0.5    95.8% /  87.0%
+0.6    95.3% /  89.0%
+0.7    94.0% /  91.0%
+0.8    91.1% /  94.0%

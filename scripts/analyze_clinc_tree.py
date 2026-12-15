@@ -19,7 +19,7 @@ NONE = "none_of_these"
 CUTS = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
 
 
-def main(run: Path):
+def main(run: Path, flat_run: Path | None = None):
     items = json.loads((run / "sample.json").read_text())
     calls = [json.loads(l) for l in open(run / "calls.jsonl")]
     by = {}
@@ -111,6 +111,30 @@ def main(run: Path):
         ax.plot([o for _, o in pts], [a for a, _ in pts], marker="o", label=name)
     for c, a, b in zip(CUTS, curves["free classifier"], curves["decision tree, top 2"]):
         lines.append(f"{c:.1f}   {a[0]:>6.1%} / {a[1]:>6.1%}          {b[0]:>6.1%} / {b[1]:>6.1%}")
+    if flat_run:
+        fc = {json.loads(l)["i"]: json.loads(l) for l in open(flat_run / "calls.jsonl")}
+        assert json.loads((flat_run / "sample.json").read_text()) == items, "flat run used a different sample"
+        fbad = sum(1 for c in fc.values() if not (c["answer"] or {}).get("probabilities"))
+        fl, fconf, fsec, fcost = [], [], [], []
+        for i in range(len(items)):
+            pr = (fc.get(i) or {}).get("answer", {}).get("probabilities") or {}
+            b = max(pr, key=pr.get) if pr else NONE
+            fl.append("oos" if b == NONE else b); fconf.append(pr.get(b, 0))
+            fsec.append((fc.get(i) or {}).get("seconds", 0))
+            fcost.append(float(((fc.get(i) or {}).get("usage") or {}).get("cost") or 0))
+        fl, fconf = np.array(fl), np.array(fconf)
+        a, o = point(fl)
+        lines.append(f"\nflat decision call (1 call, 151 options): {len(fc)} calls, {fbad} failed or empty; "
+                     f"in-scope {a:.1%}, out-of-scope caught {o:.1%}; cost per query ${np.mean(fcost):.7f}; "
+                     f"median seconds {np.median(fsec):.2f}")
+        pts = []
+        for c in CUTS:
+            q = np.where((fconf < c) & (fl != "oos"), "oos", fl)
+            pts.append(point(q))
+        lines.append("cut   flat call: in-scope / caught")
+        for c, x in zip(CUTS, pts):
+            lines.append(f"{c:.1f}   {x[0]:>6.1%} / {x[1]:>6.1%}")
+        ax.plot([o for _, o in pts], [a for a, _ in pts], marker="s", label="one flat decision call (151 options)")
     for k, p in preds.items():
         a, o = point(p)
         ax.scatter([o], [a], marker="*", s=160, label=f"tree, {k}, no cut-off", zorder=5)
@@ -123,4 +147,4 @@ def main(run: Path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None)

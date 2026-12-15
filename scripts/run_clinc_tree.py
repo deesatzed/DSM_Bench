@@ -148,10 +148,51 @@ def run(split=False):
     print(f"wrote {out}; measured spend ${spend.total:.6f}; cap hit: {spend.over()}")
 
 
+def flat_q(dom):
+    crit = {i: human(i) for v in dom.values() for i in v}
+    crit[NONE] = "None of these: the request fits no listed type."
+    return {"type": "choice", "criteria": crit, "instructions": "What is this customer asking for?"}
+
+
+def flat(sample_from: str, probe_only=False):
+    """D28: one call per query, choosing among all 150 intents + none of these."""
+    env = load_env(); key = env["OPENROUTER_API_KEY"]
+    d, dom = load(); q = flat_q(dom); spend = Spend(CAP)
+    r = call(key, q, d["val"][0][0], spend, retries=0)          # probe on a validation query
+    a = (r.get("answers") or {}).get("q") or {}
+    print(json.dumps({"probe": f"{len(q['criteria'])} options", "http": r["http"], "seconds": r["seconds"],
+                      "usage": r.get("usage"), "n_probs": len(a.get("probabilities") or {}),
+                      "error": r.get("error") and str(r["error"])[:300]}))
+    if probe_only or r["http"] != 200 or len(a.get("probabilities") or {}) != len(q["criteria"]):
+        print("stopping after probe"); return
+    items = json.loads((ROOT / sample_from / "sample.json").read_text())
+    out = ROOT / "runs" / "clinc_flat" / datetime.datetime.now().strftime("%Y-%m-%dT%H%M%S")
+    out.mkdir(parents=True); (out / "sample.json").write_text(json.dumps(items))
+    f = open(out / "calls.jsonl", "w"); flock = threading.Lock()
+
+    def one(idx):
+        if spend.over():
+            return
+        text, y = items[idx]
+        r = call(key, q, text, spend)
+        with flock:
+            f.write(json.dumps({"i": idx, "fork": 0, "truth": y, "http": r["http"], "seconds": r["seconds"],
+                                "usage": r.get("usage"), "provider": r.get("provider"),
+                                "answer": (r.get("answers") or {}).get("q") or {},
+                                "error": r.get("error") and str(r["error"])[:300]}) + "\n"); f.flush()
+
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(one, range(len(items))))
+    f.close()
+    print(f"wrote {out}; measured spend ${spend.total:.6f} (incl. probe); cap hit: {spend.over()}")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "probe":
         probe()
+    elif cmd == "flat":
+        flat("runs/clinc_tree/2026-12-15T065111")
     elif cmd == "run":
         run(split="split" in sys.argv[2:])
     else:

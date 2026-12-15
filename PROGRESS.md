@@ -13,6 +13,8 @@ Read this file, DECISIONS.md, and `git log` before doing anything after a restar
       in DESIGN_TREES.md. D27 RUN 2026-12-15 ($0.019): tree beat the free classifier outright (in-scope 96.4% vs
       90.4%; out-of-scope caught 76% vs 16%). Open: flat single decision call (151 options), generator-alone
       baseline, contamination check, CUAD.
+      D28 RUN ($0.016): one flat 151-option call matched the tree (517 vs 510 of 550 right, p=0.265), cheaper and
+      faster. On CLINC the tree adds nothing; the decision model is what helped.
 - [x] Salvage Phase 0: tag salvage-baseline.
 - [x] Salvage Phase 1 (D25): funnel NOT FEASIBLE as designed on public HELM data (70 models); see FUNNEL_REPLAY.md.
 - [x] D26 last attempt (v3, HELM lite, 95 models): NOT FEASIBLE. Project stopped 2026-12-14 by prior agreement.

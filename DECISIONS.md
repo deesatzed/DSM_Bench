@@ -342,7 +342,7 @@ free classifier 74.0% / 94%).
 (2) Tree against a generator alone. (3) Possible training-data contamination: CLINC150 has been public since 2019.
 (4) Only 100 out-of-scope queries, hence the wide intervals.
 
-## D28. Tree vs one flat call on CLINC150 (owner chose this next test 2026-12-15; plan written before any spend; NOT YET APPROVED)
+## D28. Tree vs one flat call on CLINC150 (owner approved 2026-12-15; plan written before any spend)
 
 **Question:** does the tree structure itself add value, or does one decision call choosing from all 151 options
 (150 intents + "none of these") do as well?
@@ -356,3 +356,16 @@ free classifier 74.0% / 94%).
    classifier's, plus cost and seconds per query. "Beaten outright" means above and right of the other curve.
    Otherwise the owner judges from the graph.
 5. **Data sent out:** CLINC queries only (public, CC BY 3.0).
+
+**Outcome (2026-12-15, runs/clinc_flat/2026-12-15T081835; report and graph in runs/clinc_tree/2026-12-15T065111):**
+the 151-option question was accepted. 550 calls, 0 failed. Measured spend $0.0155 (including the probe).
+
+| Method (same 550 queries) | In-scope accuracy | Out-of-scope caught | Cost per query | Median seconds |
+|---|---|---|---|---|
+| tree, top 2 (3 calls) | 96.4% | 76% | $0.0000345 | 0.29 |
+| one flat call (151 options) | 96.7% | 82% | $0.0000282 | 0.16 |
+
+Paired over all 550: tree right 510, flat right 517 (tree-only right 11, flat-only right 18; exact McNemar p = 0.265).
+Neither curve is above and right of the other everywhere: at the highest catch rates the tree reaches 97–98%
+caught (at 84–91% in-scope), which flat does not. **Conclusion:** on CLINC150 the tree structure adds no measured
+accuracy, and costs more and takes longer than one flat call. What helped was the decision model itself, not the tree.
